@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[실연본] Chosen과 Joseon 사이 — 완전판 강연 덱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#E4E4DE; --ground-2:#DBDBD3; --card:#F1F1EC;
+  --ink:#16191C; --ink-60:#5A6068; --ink-35:#8E949B;
+  --rule:#C4C5BC; --vault:#1F262D; --vault-2:#12181D;
+  --mineral:#2E6A63; --mineral-lt:#5AA096; --oxide:#7A2B20; --oxide-lt:#D9705E;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  background:#0A0E11;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+h1,h2,h3{font-family:'Song Myung',serif;font-weight:400;margin:0;letter-spacing:-.012em;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:0 0 auto;}
+.s{position:absolute;inset:0;background:var(--ground);padding:52px 66px 62px;display:none;flex-direction:column;overflow:hidden;}
+.s.on{display:flex;}
+.s.dark{background:var(--vault);color:#E7E7E1;}
+.s.dark h1,.s.dark h2,.s.dark h3{color:#F3F3EE;}
+.s.void{background:#0D1216;color:#D6D8D6;}
+
+/* furniture */
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mineral);margin-bottom:13px;}
+.dark .tag,.void .tag{color:var(--mineral-lt);}
+.void .tag{color:var(--oxide-lt);}
+.s h2{font-size:38px;line-height:1.26;}
+.s h2.big{font-size:48px;}
+.s h2.sm{font-size:31px;}
+.sub{font-size:17px;color:var(--ink-60);margin:10px 0 0;line-height:1.62;}
+.dark .sub,.void .sub{color:#A6ADB3;}
+.rule{height:2px;background:var(--ink);margin:16px 0 24px;}
+.dark .rule{background:var(--mineral);}
+.void .rule{background:var(--oxide);}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+.body.top{justify-content:flex-start;}
+.foot{position:absolute;left:66px;right:66px;bottom:22px;display:flex;justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-35);border-top:1px solid var(--rule);padding-top:9px;}
+.dark .foot,.void .foot{color:#6E757C;border-top-color:#333B43;}
+
+/* cover + dividers */
+.cover{justify-content:center;padding:0 92px;}
+.cover h1{font-size:60px;line-height:1.2;margin-bottom:18px;}
+.cover h1 em{font-style:normal;color:var(--mineral-lt);}
+.cover .lead{font-size:20px;color:#B9BEC2;font-weight:300;line-height:1.6;max-width:60ch;}
+.cover .meta{margin-top:40px;padding-top:20px;border-top:1px solid #384049;display:flex;gap:52px;
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8B9299;}
+.cover .meta b{display:block;color:#E4E4DE;font-weight:500;margin-top:5px;}
+.div-s{justify-content:center;padding-left:92px;}
+.div-s .pnum{font-family:'IBM Plex Mono',monospace;font-size:88px;color:var(--mineral-lt);line-height:1;margin-bottom:18px;}
+.div-s h2{font-size:52px;line-height:1.2;}
+.div-s .sub{font-size:19px;margin-top:16px;max-width:56ch;}
+
+/* layout */
+.cols{display:grid;gap:24px;}
+.c2{grid-template-columns:1fr 1fr;}
+.c3{grid-template-columns:repeat(3,1fr);}
+.c25{grid-template-columns:1.2fr 1fr;}
+.c52{grid-template-columns:1.6fr 1fr;}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:17px;}
+table.sm{font-size:15px;}
+th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-35);border-bottom:1.5px solid var(--ink);padding:0 12px 7px 0;}
+td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:1.5;}
+tr:last-child td{border-bottom:none;}
+td.k{font-family:'IBM Plex Mono',monospace;color:var(--mineral);font-weight:500;}
+td.big{font-size:21px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+td.c{white-space:nowrap;}
+.dark th,.void th{color:#7E858C;border-bottom-color:var(--mineral);}
+.dark td,.void td{border-bottom-color:#333B43;}
+.dark td.k,.void td.k{color:var(--mineral-lt);}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:19px;padding:8px 15px;background:var(--card);border:1px solid var(--rule);}
+.chip.sm{font-size:15px;padding:5px 11px;}
+.chip.hit{border-color:var(--mineral);color:var(--mineral);border-width:2px;font-weight:600;}
+.chip.miss{border-color:var(--oxide);color:var(--oxide);text-decoration:line-through;opacity:.75;}
+.dark .chip{background:#2A323A;border-color:#3D454D;color:#DDE1E3;}
+
+/* numbers */
+.numrow{display:grid;gap:18px;}
+.n4{grid-template-columns:repeat(4,1fr);}
+.n3{grid-template-columns:repeat(3,1fr);}
+.n2{grid-template-columns:repeat(2,1fr);}
+.num{background:var(--card);border:1px solid var(--rule);padding:20px 18px;}
+.num.no{border-color:var(--oxide);background:rgba(122,43,32,.06);}
+.num .v{font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:500;color:var(--mineral);line-height:1;}
+.num.no .v{color:var(--oxide);}
+.num .l{font-size:14px;color:var(--ink-60);margin-top:9px;line-height:1.45;}
+.dark .num{background:#2A323A;border-color:#3D454D;}
+.dark .num .v{color:var(--mineral-lt);}
+.dark .num .l{color:#A6ADB3;}
+
+/* cards, notes */
+.card{background:var(--card);border:1px solid var(--rule);padding:20px 22px;}
+.card h3{font-size:21px;margin-bottom:9px;}
+.card ul{margin:0;padding-left:18px;font-size:16px;line-height:1.68;color:var(--ink-60);}
+.card li b{color:var(--ink);}
+.dark .card{background:#2A323A;border-color:#3D454D;}
+.dark .card ul{color:#A6ADB3;}
+.dark .card li b{color:#F1F1EC;}
+.note{border-left:4px solid var(--mineral);background:rgba(46,106,99,.08);padding:15px 21px;font-size:17px;line-height:1.6;}
+.note b{color:var(--mineral);}
+.note.warn{border-left-color:var(--oxide);background:rgba(122,43,32,.07);}
+.note.warn b{color:var(--oxide);}
+.dark .note,.void .note{background:rgba(90,160,150,.13);border-left-color:var(--mineral-lt);color:#DDE1E3;}
+.dark .note b,.void .note b{color:var(--mineral-lt);}
+.void .note.warn{background:rgba(217,112,94,.12);border-left-color:var(--oxide-lt);}
+.void .note.warn b{color:var(--oxide-lt);}
+
+/* identifier dissection */
+.idx{font-family:'IBM Plex Mono',monospace;font-size:40px;letter-spacing:-.01em;
+  text-align:center;margin:6px 0 18px;line-height:1.3;}
+.idx.md{font-size:32px;}
+.idx.sm2{font-size:26px;}
+.idx i{font-style:normal;padding:2px 4px;border-bottom:3px solid transparent;}
+.idx .g1{color:var(--mineral);border-bottom-color:var(--mineral);}
+.idx .g2{color:var(--oxide);border-bottom-color:var(--oxide);}
+.idx .g3{color:#8A7448;border-bottom-color:#9A8455;}
+.idx .g4{color:#3F5E86;border-bottom-color:#3F5E86;}
+.idx .g0{color:var(--ink-35);}
+.dark .idx .g1,.void .idx .g1{color:var(--mineral-lt);border-bottom-color:var(--mineral-lt);}
+.dark .idx .g2,.void .idx .g2{color:var(--oxide-lt);border-bottom-color:var(--oxide-lt);}
+.dark .idx .g3{color:#C4A96A;border-bottom-color:#C4A96A;}
+.dark .idx .g4{color:#7FA3CC;border-bottom-color:#7FA3CC;}
+.dark .idx .g0{color:#7E858C;}
+.legend{display:grid;gap:8px;font-size:15.5px;line-height:1.5;}
+.legend .row{display:flex;gap:12px;align-items:flex-start;}
+.legend .sw{width:14px;height:14px;flex:0 0 14px;margin-top:5px;}
+.legend .sw.g1{background:var(--mineral);}
+.legend .sw.g2{background:var(--oxide);}
+.legend .sw.g3{background:#9A8455;}
+.legend .sw.g4{background:#3F5E86;}
+.legend .sw.g0{background:var(--ink-35);}
+.legend b{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+.dark .legend{color:#B9BEC2;}
+.dark .legend b{color:#F1F1EC;}
+
+
+/* record links */
+a.rl{color:inherit;text-decoration:none;border-bottom:1px solid rgba(46,106,99,.45);
+  transition:border-color .15s,color .15s;}
+a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--mineral);
+  background:rgba(46,106,99,.10);outline:none;}
+.dark a.rl,.void a.rl,.screen a.rl{border-bottom-color:rgba(90,160,150,.5);}
+.dark a.rl:hover,.dark a.rl:focus-visible,.void a.rl:hover,.void a.rl:focus-visible,
+.screen a.rl:hover,.screen a.rl:focus-visible{color:var(--mineral-lt);
+  border-bottom-color:var(--mineral-lt);background:rgba(90,160,150,.14);}
+td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
+@media print{a.rl{border-bottom:none;color:inherit;}}
+
+/* source line */
+.src{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-35);
+  margin:14px 0 0;border-top:1px solid var(--rule);padding-top:8px;line-height:1.65;}
+.src b{color:var(--mineral);font-weight:500;}
+.dark .src,.void .src{color:#6E757C;border-top-color:#333B43;}
+.dark .src b,.void .src b{color:var(--mineral-lt);}
+
+/* quote */
+.say{font-family:'Song Myung',serif;font-size:33px;line-height:1.56;}
+.say.lg{font-size:42px;}
+.say span{color:var(--mineral-lt);}
+.light .say span{color:var(--mineral);}
+
+/* code screen */
+.screen{background:var(--vault-2);border:1px solid #333B43;padding:24px 26px;font-family:'IBM Plex Mono',monospace;
+  font-size:17px;color:#C9CDD1;line-height:1.85;}
+.screen .q{color:var(--mineral-lt);}
+.screen .r{color:#8B9299;}
+.screen .x{color:var(--oxide-lt);}
+.redact{display:block;background:#0A0E11;border:1px solid #3A424A;padding:38px 26px;text-align:center;}
+.redact .bar{display:inline-block;background:var(--oxide);height:26px;width:min(500px,72%);}
+.redact .cap{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;color:#7E858C;margin-top:18px;}
+
+/* ladder */
+.ladder{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule);font-size:15px;}
+.ladder li{position:relative;padding:5px 0 5px 20px;border-bottom:1px solid var(--rule);}
+.ladder li:last-child{border-bottom:none;}
+.ladder li::before{content:'';position:absolute;left:-5px;top:13px;width:8px;height:8px;background:var(--ground);border:2px solid var(--rule);border-radius:50%;}
+.ladder li.m::before{background:var(--mineral);border-color:var(--mineral);}
+.ladder .yr{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-35);display:inline-block;min-width:70px;}
+.ladder .nm{font-family:'Song Myung',serif;font-size:16px;}
+.ladder li.m .nm{color:var(--mineral);}
+
+/* strata bars */
+.strata{display:flex;flex-direction:column;gap:5px;}
+.st{display:flex;align-items:center;gap:14px;padding:7px 14px;background:var(--card);border-left:4px solid var(--rule);font-size:15px;}
+.st .d{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink-35);min-width:22px;}
+.st .nm{flex:1;font-weight:500;}
+.st .who{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;}
+.st.ai{border-left-color:var(--mineral);}
+.st.ai .who{color:var(--mineral);}
+.st.mid{border-left-color:#9A8455;}
+.st.mid .who{color:#8A7448;}
+.st.hu{border-left-color:var(--oxide);}
+.st.hu .who{color:var(--oxide);}
+.st.none{background:var(--vault);border-left-color:#000;color:#D6D8D6;}
+.st.none .who{color:#9AA1A8;}
+.st.none .d{color:#6E757C;}
+
+/* steps */
+.step{display:flex;gap:18px;align-items:flex-start;margin-bottom:16px;}
+.step .n{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#fff;background:var(--mineral);
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:0 0 32px;}
+.step h3{font-size:21px;margin-bottom:4px;}
+.step p{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink-60);}
+.step p b{color:var(--ink);}
+.dark .step p{color:#A6ADB3;}
+.dark .step p b{color:#F1F1EC;}
+
+/* notes panel */
+#notes{position:fixed;right:0;top:0;bottom:0;width:400px;background:#12181D;color:#C9CDD1;
+  padding:26px 26px 90px;overflow-y:auto;display:none;z-index:80;border-left:1px solid #333B43;
+  font-size:14.5px;line-height:1.7;}
+#notes.on{display:block;}
+#notes h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--mineral-lt);
+  text-transform:uppercase;margin:0 0 14px;}
+#notes b{color:#F1F1EC;}
+.nt{display:none;}
+
+/* ui */
+#ui{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  z-index:99;background:rgba(12,16,20,.92);padding:7px 14px;border:1px solid #333B43;}
+#ui button{background:none;border:1px solid #4A525A;color:#C9CDD1;cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:5px 11px;}
+#ui button:hover,#ui button:focus-visible{border-color:var(--mineral-lt);color:var(--mineral-lt);}
+#count{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8B9299;min-width:64px;text-align:center;}
+#part{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--mineral-lt);min-width:120px;}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--mineral);z-index:100;transition:width .2s;}
+
+@media print{
+  @page{size:1280px 720px;margin:0;}
+  body{overflow:visible;display:block;background:#fff;}
+  #ui,#notes,#bar{display:none;}
+  #stage{transform:none!important;width:1280px;height:auto;}
+  .s{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;page-break-after:always;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- ══════════ 표지 ══════════ -->
+<section class="s" data-part="여는 장면">
+  <div class="tag">여기가 어디인가</div>
+  <div class="body">
+    <div class="say lg light" style="color:var(--ink)">
+      03371<br>서울특별시 은평구<br>통일로62길 7 <span>(녹번동 7-1)</span>
+    </div>
+    <p class="sub" style="margin-top:28px">이 동네 이름이 무슨 뜻일까요? — <b>두 가지 설이 있습니다.</b></p>
+  </div>
+  <div class="foot"><span>여는 장면</span><span>01</span></div>
+  <aside class="nt">천천히 읽으십시오. 청중이 자기 위치를 확인하는 시간입니다.</aside>
+</section>
+
+<section class="s dark div-s" data-part="1부 흩어진 이름들">
+  <div class="pnum">01</div>
+  <h2>흩어진 이름들</h2>
+  <p class="sub">한국 기록은 어디에, 어떤 모습으로 있나</p>
+</section>
+
+<section class="s dark" data-part="1부 흩어진 이름들">
+  <div class="tag">오늘 보여드릴 것</div>
+  <h2>직접 확인한 것만 말씀드리겠습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="numrow n4">
+      <div class="num"><div class="v">8</div><div class="l">조사한 아카이브</div></div>
+      <div class="num"><div class="v">200+</div><div class="l">확인된 기록<br>문서번호·참조코드 포함</div></div>
+      <div class="num"><div class="v">10</div><div class="l">검색 장벽 층위</div></div>
+      <div class="num"><div class="v">3</div><div class="l">국가기록원 소장<br>어문규범 원본</div></div>
+    </div>
+    <div class="note" style="margin-top:24px">
+      오늘 나오는 <b>모든 문서번호는 여러분이 그대로 검색창에 넣어 재현할 수 있습니다.</b> 확인하지 못한 항목은 <b>“확인 중”이라고 말씀드리겠습니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>1부 · 흩어진 이름들</span><span>02</span></div>
+  <aside class="nt">시민 강연에서 신뢰를 얻는 가장 빠른 방법은 <b>모르는 것을 모른다고 먼저 밝히는 것</b>입니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 1층 독음">
+  <div class="tag">1층 · 독음 — 근본 질문</div>
+  <h2 class="sm">왜 미국 문서에 일본식 이름이 들어갔을까요</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16.5px;line-height:2">
+      <span class="q">1910.8.29</span> <span class="r">조선총독부 설치 · 영문 공식 명칭</span> <span class="q">Government-General of Chosen</span><br>
+      <span class="r">&nbsp;&nbsp;&nbsp;&nbsp;↓ 총독부가 영문 통계·보고서·지도를 대량 생산</span><br>
+      <span class="q">1910~1945</span> <span class="r">『조선총독부관보』 35년간 발행</span><br>
+      <span class="r">&nbsp;&nbsp;&nbsp;&nbsp;↓ 연합군이 그 자료를 그대로 수집·활용</span><br>
+      <span class="q">1940년대</span> <span class="r">미군 지도·정보문서가</span> <span class="x">Keijo · Fusan · Heijo</span> <span class="r">채택</span><br>
+      <span class="r">&nbsp;&nbsp;&nbsp;&nbsp;↓ 그대로 카탈로그에 색인</span><br>
+      <span class="x">오늘</span> <span class="r">우리가 검색해도 안 나옴</span>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>미군이 한국을 몰라서가 아닙니다.</b> 그들이 참고할 수 있었던 <b>거의 유일한 근대적 자료가 총독부가 만든 것</b>이었기 때문입니다.
+    </div>
+    <p class="src">근거 · 일제강점기 영문 표기 <b>Government-General of Chōsen</b> · 『조선총독부관보』 1910.8.29~1945.8.30 · TNA <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20925/25277" target="_blank" rel="noopener">FO 925/25277</a></b> Annual report on administration of Chosen(1927) · <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20925/25280" target="_blank" rel="noopener">FO 925/25280</a></b></p>
+  </div>
+  <div class="foot"><span>2부 · 1층 독음</span><span>03</span></div>
+  <aside class="nt"><b>이 슬라이드가 1층의 인과를 완성합니다.</b> “일본식 이름이 왜 미국 문서에 있나”는 시민이 가장 먼저 떠올리는 의문인데, 답은 <b>식민지가 만든 자료가 유일한 근대 자료였다</b>는 것입니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 1층 독음">
+  <div class="tag">1층 · 독음 — 이 한 줄에 규칙이 다 있습니다</div>
+  <h2 class="sm">외금강이 <span style="color:var(--mineral-lt)">Soto Kongo</span>가 되는 과정</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>한자</th><th>일본어 읽기</th><th>어떤 읽기</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td class="big">外</td><td>そと <b>soto</b></td><td><b>훈독(訓読)</b> — 뜻으로 읽기</td><td rowspan="2" style="font-size:22px;vertical-align:middle"><b>Soto Kongo</b></td></tr>
+        <tr><td class="big">金剛</td><td>コンゴウ <b>kongo</b></td><td><b>음독(音読)</b> — 소리로 읽기</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:20px">
+      <b>한 단어 안에서 읽는 방식이 섞였습니다.</b> 外는 뜻으로, 金剛은 소리로.<br>
+      앞에서 “한자를 아시면 짐작할 수 있다”고 말씀드렸는데 — <b>여기서는 그 규칙이 반만 통합니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      그리고 같은 사진첩에 <b>영어 번역</b>도 함께 붙어 있습니다 — <span class="mono">"Mt Outer Diamond"</span>. <b>金剛을 뜻으로 옮기면 Diamond</b>가 되니까요.<br>
+      <b>한 산에 이름이 넷입니다</b> — 금강산 · <span class="mono">Kongo-San</span> · <span class="mono">Soto Kongo</span> · <span class="mono">Mt Outer Diamond</span>.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      봉우리 이름도 마찬가지입니다 — <b>玉女峰</b>이 <span class="mono">Gyokujo</span>, <b>天仙臺</b>가 <span class="mono">Tensendai</span>. <b>전부 일본식 음독입니다.</b>
+    </div>
+    <p class="src">근거 · TNA <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=CN%201/14/12" target="_blank" rel="noopener">CN 1/14/12</a>~18</b>(1934) 제목 원문 · 훈독·음독 혼용은 일본어 지명 표기의 일반적 현상</p>
+  </div>
+  <div class="foot"><span>2부 · 1층 독음</span><span>04</span></div>
+  <aside class="nt"><b>1층에서 가장 강력한 한 장입니다.</b> 규칙을 가르친 뒤 <b>“그런데 규칙이 반만 통하는 경우도 있다”</b>로 깊이를 더합니다. 시민에게 “그래서 여러 개를 넣어봐야 한다”는 결론이 자연스럽게 옵니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 3층 개명">
+  <div class="tag">1946년 10월 2일</div>
+  <div class="body">
+    <div class="cols c2" style="align-items:center">
+      <div>
+        <p class="mono" style="color:var(--oxide-lt);font-size:15px;letter-spacing:.1em">일제 지명</p>
+        <div class="say" style="font-size:44px;margin:10px 0">竹添町</div>
+        <p class="sub">갑신정변 당시 일본공사<br><b style="color:#F1F1EC">다케조에 신이치로</b></p>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--mineral-lt);font-size:15px;letter-spacing:.1em">되찾은 이름</p>
+        <div class="say" style="font-size:44px;margin:10px 0"><span>忠正路</span></div>
+        <p class="sub">을사늑약에 항의해 자결한<br><b style="color:#F1F1EC">충정공 민영환</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 3층 개명</span><span>05</span></div>
+  <aside class="nt"><b>여기서 한 박자 쉬십시오.</b> 청중이 소화할 시간이 필요합니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 4-B 한 서랍의 140년">
+  <div class="tag">4-B ② · 결정적 장면</div>
+  <h2 class="sm">같은 항구인데, 시대마다 이름이 다릅니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <ul class="ladder">
+      <li class="m"><span class="yr">1860–1912</span><span class="nm">Tsau-liang-hai (Chosan Harbour) … <b>Fusan</b> harbour</span><br>
+        <span style="font-size:13.5px;color:var(--ink-35);padding-left:2px"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/B3" target="_blank" rel="noopener">OCB 1/1259/B3</a> · B9 · B11 · B14 — <b>초량(草梁)의 중국식 표기 + 조산 + 후산</b>이 한 제목에</span></li>
+      <li class="m"><span class="yr">1912–1957</span><span class="nm"><b>Fusan</b> harbour</span><br>
+        <span style="font-size:13.5px;color:var(--ink-35);padding-left:2px"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/C1" target="_blank" rel="noopener">OCB 1/1259/C1</a>~C20 — <b>일제강점기. 일본식 독음으로 통일</b></span></li>
+      <li class="m"><span class="yr">1957–1980</span><span class="nm">Korea — <b>Pusan hang</b></span><br>
+        <span style="font-size:13.5px;color:var(--ink-35);padding-left:2px"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/D2" target="_blank" rel="noopener">OCB 1/1259/D2</a> · D5 — <b>해방 후. ‘부산항’을 소리 그대로</b></span></li>
+      <li><span class="yr">1990</span><span class="nm">Ports on the South Coast of Korea</span><br>
+        <span style="font-size:13.5px;color:var(--ink-35);padding-left:2px"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/E7" target="_blank" rel="noopener">OCB 1/1259/E7</a></span></li>
+      <li class="m"><span class="yr">1994–2003</span><span class="nm">Korea — <b>Pusan and Masan</b></span><br>
+        <span style="font-size:13.5px;color:var(--ink-35);padding-left:2px"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/F2" target="_blank" rel="noopener">OCB 1/1259/F2</a> · F3 · F5 · F10 · F18 · F19</span></li>
+    </ul>
+    <div class="note warn" style="margin-top:16px">
+      <b>영국 해군이 이름을 바꾼 게 아닙니다.</b> <b>한반도에서 일어난 일이 해도 제목에 그대로 찍힌 겁니다.</b>
+    </div>
+    <p class="src">근거 · TNA <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1259/B3" target="_blank" rel="noopener">OCB 1/1259/B3</a>·B9·B11·B14</b>(1860–1912) · <b>C1~C20</b>(1912–1957) · <b>D2·D5</b>(1957–1980) · <b>E7</b>(1990) · <b>F2·F3·F5·F10·F18·F19</b>(1994–2003)</p>
+  </div>
+  <div class="foot"><span>2부 · 4-B 한 서랍의 140년</span><span>06</span></div>
+  <aside class="nt"><b>오늘 강연에서 가장 강력한 한 장일 수 있습니다.</b> 1층·2층·3층이 <b>한 서랍 안에서 한꺼번에</b> 보입니다. 천천히 짚어 내려가십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 4-A 이름이 연 문">
+  <div class="tag">4-A ② · 1945년 8월</div>
+  <h2 class="sm">해방 소식이 전단으로 떨어졌습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:15.5px;line-height:1.9">
+      <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=846/2.2.150" target="_blank" rel="noopener">846/2.2.150</a></span> <span class="r">P.O.W camp - Keijo, Korea.</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="x">Orders and instructions to POW's dropped by American aircraft</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="x">following defeat of Japan</span> <span class="r">(1945.8)</span><br><br>
+      <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=846/2.2.152" target="_blank" rel="noopener">846/2.2.152</a></span> <span class="r">P.O.W camp - Keijo, Korea.</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="x">First news of cessation of hostilities in the Far East</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="x">and reaction of people of Korea</span> <span class="r">(1945)</span>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>미군기가 경성 포로수용소 상공에서 전단을 떨어뜨렸습니다.</b> 일본이 항복했다는 소식과 지시사항이었죠.<br>
+      그리고 마지막 줄을 보십시오 — <b>“and reaction of people of Korea”.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>1945년 8월, 조선 사람들이 어떻게 반응했는지를 <span style="color:#F1F1EC">포로수용소에 갇혀 있던 외국인이 기록해두었습니다.</span></b><br>
+      우리가 아는 <b>그 광복의 순간</b>을, <b>바깥에서 본 눈</b>이 적어놓은 겁니다.
+    </div>
+    <p class="src">근거 · <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=846/2.2.150" target="_blank" rel="noopener">846/2.2.150</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=846/2.2.151" target="_blank" rel="noopener">846/2.2.151</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=846/2.2.152" target="_blank" rel="noopener">846/2.2.152</a></b> — TNA Discovery 통합 카탈로그 수록(영국 내 다른 소장기관 자료 포함) · <b>소장처(heldBy) 확인 필요</b></p>
+  </div>
+  <div class="foot"><span>2부 · 4-A 이름이 연 문</span><span>07</span></div>
+  <aside class="nt"><b>강연에서 가장 뭉클한 대목이 될 수 있습니다.</b> “and reaction of people of Korea” 한 줄에서 3초 쉬십시오. 다만 <b>소장처를 아직 확인하지 못했다는 점</b>은 반드시 함께 말씀하십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 5층 인명">
+  <div class="tag">5층 · 인명 — 실전</div>
+  <h2 class="sm">할아버지 성함을 찾으신다면, 이렇게 넣어보십시오</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <table class="sm">
+        <thead><tr><th>성</th><th>넣어볼 철자</th></tr></thead>
+        <tbody>
+          <tr><td><b>이</b></td><td class="k">Lee · Yi · Rhee · Ri · Li</td></tr>
+          <tr><td><b>김</b></td><td class="k">Kim · Gim</td></tr>
+          <tr><td><b>박</b></td><td class="k">Park · Pak · Bak</td></tr>
+          <tr><td><b>최</b></td><td class="k">Choi · Choe</td></tr>
+          <tr><td><b>정</b></td><td class="k">Chung · Jung · Jeong</td></tr>
+          <tr><td><b>강</b></td><td class="k">Kang · Gang</td></tr>
+          <tr><td><b>조</b></td><td class="k">Cho · Jo</td></tr>
+        </tbody>
+      </table>
+      <div class="card"><h3>그리고 세 가지를 더</h3><ul>
+        <li><b>성과 이름을 바꿔서도</b> 넣어보십시오 — <span class="mono">Lyul, Kim</span> 같은 사례가 있습니다</li>
+        <li><b>이름을 붙여서도, 띄어서도</b> — <span class="mono">Taejoon</span> / <span class="mono">Tai Joon</span> / <span class="mono">Tae-joon</span></li>
+        <li><b>도착 연도와 배 이름</b>을 아신다면 그걸로 검색하는 게 더 빠릅니다 — <span class="mono">Korea Maru</span> · <span class="mono">Shinyo Maru</span> · <span class="mono">Siberia</span></li>
+      </ul></div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>하와이 이민 1세대 도항 기록은 호놀룰루 승객 명부에 연도별로 남아 있습니다.</b>
+    </div>
+
+    <p class="src">명부 근거 · NARA 호놀룰루 승객 명부 — <b><a class="rl" href="https://catalog.archives.gov/id/102048912" target="_blank" rel="noopener">102048912</a></b>(1903.7.7 SS Peking – 1905.10.23 SS Siberia) · <b><a class="rl" href="https://catalog.archives.gov/id/99904546" target="_blank" rel="noopener">99904546</a></b>(Volume 2: 1904.7.16 – 1905.4.10) · <b><a class="rl" href="https://catalog.archives.gov/id/99905083" target="_blank" rel="noopener">99905083</a></b>(Volume 7: 1908.3.18 – 1909.2.8) · <b><a class="rl" href="https://catalog.archives.gov/id/102051834" target="_blank" rel="noopener">102051834</a></b>(1909.9.25 SS Mongolia – 1910.9.10 SS China) · <b><a class="rl" href="https://catalog.archives.gov/id/102063788" target="_blank" rel="noopener">102063788</a></b>(1926.12.29 President Taft – 1927.9.29 Korea Maru)</p>
+  </div>
+  <div class="foot"><span>2부 · 5층 인명</span><span>08</span></div>
+  <aside class="nt"><b>가장 개인적인 슬라이드입니다.</b> 강연 후 질문이 가장 많이 나오는 대목이니, 5부 배포자료에도 같은 표가 있다고 안내하십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 5층 인명">
+  <div class="tag">5층 · 인명 — 그 곁가지에서 나온 것</div>
+  <h2 class="sm">한국 이름이 일본 이름 사이에 끼어 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:24px;line-height:1.6;text-align:center;margin:6px 0 20px">
+      <span style="color:var(--ink-60)">Nitahara, Gunkichi</span> — <span style="color:var(--mineral-lt)">Park, Choon Sik</span>
+    </div>
+    <p class="sub" style="font-size:18px;text-align:center">
+      <b style="color:#F1F1EC">니타하라 군키치</b>부터 <b style="color:#F1F1EC">박춘식</b>까지. <b style="color:#F1F1EC">네 개 릴에 걸친 명부</b>입니다.
+    </p>
+    <div class="note warn" style="margin-top:22px">
+      <b>알파벳 순으로 정렬했더니 이렇게 됐습니다.</b> <span class="mono">N</span>itahara 다음에 <span class="mono">P</span>ark가 오니까요.<br>
+      <b>한국인과 일본인이 한 명부에 섞여 있습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>이게 5층이 어려운 진짜 이유입니다.</b> 이름이 여러 개인 것도 문제지만, <b>정렬 기준이 알파벳이면 국적이 아예 사라집니다.</b><br>
+      <b>‘한국인 명부’라는 것이 따로 없을 수 있습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>그래서 성씨 철자를 아는 것이 결정적입니다.</b> <span class="mono">Park</span> · <span class="mono">Pak</span> · <span class="mono">Bak</span> — 어느 철자로 적혔느냐에 따라 <b>명부의 다른 위치</b>에 놓입니다.
+    </div>
+    <p class="src">근거 · NARA <b>NAID <a class="rl" href="https://catalog.archives.gov/id/472647978" target="_blank" rel="noopener">472647978</a> · <a class="rl" href="https://catalog.archives.gov/id/472648980" target="_blank" rel="noopener">472648980</a> · <a class="rl" href="https://catalog.archives.gov/id/472649982" target="_blank" rel="noopener">472649982</a> · <a class="rl" href="https://catalog.archives.gov/id/472650984" target="_blank" rel="noopener">472650984</a></b> “Nitahara, Gunkichi - Park, Choon Sik” (1 of 4 ~ 4 of 4) — <b>내용 미확인, 제목만</b></p>
+  </div>
+  <div class="foot"><span>2부 · 5층 인명</span><span>09</span></div>
+  <aside class="nt"><b>5층에서 가장 실감 나는 한 장입니다.</b> “할아버지 성함이 일본 사람 이름 사이에 있을 수 있습니다” — 청중이 자기 일로 받아들입니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 5층 인명">
+  <div class="tag">5층 · 다시 생각해보면</div>
+  <div class="body">
+    <div class="say lg">
+      한국인이 <span>안 찍힌 게</span> 아닙니다.<br><br>
+      <span>우리가 그 철자를</span><br>
+      <span>모르고 있었을 뿐입니다.</span>
+    </div>
+    <p class="sub" style="margin-top:30px;font-size:19px">
+      <b style="color:#F1F1EC">Choi · Chun · Sue · Soon · Youn · Yu</b> — 색인 칸 이름이 될 만큼 많습니다.<br>
+      <b style="color:#F1F1EC">문제는 기록이 없는 것이 아니라, 우리가 그 문을 여는 열쇠를 몰랐다는 것입니다.</b>
+    </p>
+  </div>
+  <div class="foot"><span>2부 · 5층 인명</span><span>10</span></div>
+  <aside class="nt"><b>5층의 착지점입니다.</b> 앞에서 “이름이 여덟 개다”로 겁을 준 것을 여기서 완전히 뒤집으십시오. 천천히, 한 문장씩.</aside>
+</section>
+
+<section class="s" data-part="2부 · 5층 인명">
+  <div class="tag">5-C ① · 이런 제목입니다</div>
+  <h2 class="sm"><a class="rl" href="https://archive.org/details/howtyengsikibeca00tyen" target="_blank" rel="noopener">How <span style="color:var(--mineral)">Tyeng Siki</span> became a Christian</a></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="note warn">
+      <b><span class="mono">Tyeng</span>이 누구일까요.</b> <span class="mono">Chung</span>도 <span class="mono">Jeong</span>도 <span class="mono">Chong</span>도 아닙니다.<br>
+      <b>19세기 선교사들이 쓰던 표기</b>로 보입니다 — <b>다만 확정하지는 못했습니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>같은 시기 문헌에서 평양은 <span class="mono">Pyeng Yang</span>으로 적혔습니다.</b> <span class="mono">Pyongyang</span>도 <span class="mono">Heijo</span>도 아니죠.<br>
+      <b>「어느 정도 규칙이 있었다」는 뜻입니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>오늘 배운 철자 목록으로는 이 자료가 안 걸립니다.</b><br>
+      <span class="mono">Tyeng</span>으로 검색해야 나오는데, <b>그 철자를 모르면 넣을 수가 없습니다.</b>
+    </div>
+    <p class="src">근거 · archive.org <b>howtyengsikibeca00tyen</b> — 「How Tyeng Siki became a Christian」 · 식별자 끝의 <span class="mono">tyen</span>은 <b>저자 항목</b>으로 보이므로 저자 성씨도 같은 표기 · <b>내용·저자 미확인</b> · <span class="mono">Tyeng Korea</span> 검색 <b>총 1건</b></p>
+  </div>
+  <div class="foot"><span>2부 · 5층 인명</span><span>11</span></div>
+  <aside class="nt"><b>「그 철자를 모르면 넣을 수가 없습니다」</b>가 이 구간의 핵심입니다. 5층의 벽이 한 겹 더 있다는 뜻이죠.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 5층 인명">
+  <div class="tag">5-C ② · Pyeng Yang이 열어준 것</div>
+  <h2 class="sm">선교사 <span style="color:var(--mineral-lt)">개인 앨범</span>이 나옵니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>자료</th><th>무엇인가</th></tr></thead>
+      <tbody>
+        <tr><td><b>Old Korea Images</b> — 「Main Street of <b>Pyengyang</b> Flooded」</td><td>연작 컬렉션</td></tr>
+        <tr><td><a class="rl" href="https://archive.org/details/alicebuttsalbum126uns_6r4" target="_blank" rel="noopener"><b>Alice Butts Album, 1907–40</b></a><br><span style="font-size:13px;color:var(--ink-35)">「Pyeng Yang flood, summer of 1923」</span></td><td style="color:var(--mineral-lt)"><b>한 사람의 앨범 33년치</b></td></tr>
+        <tr><td>1920–1929 — Pyeng Yang Flood Damage · Flood of 1923</td><td>수해 기록 다수</td></tr>
+        <tr><td><b>Monument in honor of massacre of French Priests</b><br><span style="font-size:13px;color:var(--ink-35)">수도원 경내 (1920년대)</span></td><td><b>병인박해 순교 기념비</b></td></tr>
+        <tr><td>「Souvenir. From Japanese Wishers. <b>Pyeng Yang. July 1916</b>」<br><span style="font-size:13px;color:var(--ink-35)">각인된 핀 + 신문 스크랩</span></td><td><b>물건</b>까지</td></tr>
+        <tr><td>Quarto centennial papers — Korea Mission of the Presbyterian Church</td><td>선교 25주년 문집</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>1923년 평양 수해가 여러 곳에 남아 있습니다.</b> 선교사들이 각자 찍어 각자 앨범에 붙인 거죠.<br>
+      <b>「Alice Butts Album, 1907–40」</b> — <b>한 사람이 33년을 모은 앨범</b>입니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>앞에서 배운 인명 열쇠가 여기서도 통합니다.</b> <span class="mono">Alice Butts</span>로 검색하면 <b>그 앨범 전체</b>가 열리겠죠.
+    </div>
+    <div class="note warn" style="margin-top:12px">
+      <b>그리고 「프랑스 신부 학살 기념비」 사진이 1920년대에 찍혔습니다.</b><br>
+      <b>6-P에서 본 병인박해 순교자 전기와 이어집니다</b> — 문헌은 프랑스에, <b>기념비 사진은 미국 선교사 앨범에</b>.
+    </div>
+    <p class="src">근거 · archive.org <b>oldkoreaimagesol02unse_5</b> · <b>alicebuttsalbum126uns_6r4</b> · 19201929pyengyan1063unse · 192019294x6pyeng1081unse · <b>192019294x6monum1081unse</b> · pinengravedsouve00unse · quartocentennial00rhod — <b>전부 제목만 확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 5층 인명</span><span>12</span></div>
+  <aside class="nt"><b>「한 사람이 33년을 모은 앨범」</b>에서 잠시 멈추십시오. 5부 「기증」으로 이어지는 대목입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6층 · 언어 — 왜 하필 프랑스인가</div>
+  <h2 class="sm">조선에 가장 오래 머문 서양인은 선교사였습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>시기</th><th>일</th><th>남은 기록</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1830년대~</td><td>파리외방전교회 선교사들이 조선에 잠입</td><td><b>Annales de la propagation de la foi</b> (1834~1974)</td></tr>
+        <tr><td class="c">1866</td><td><b>병인양요</b> — 프랑스 함대의 강화도 침공</td><td>Compte-rendu des travaux (1871)</td></tr>
+        <tr><td class="c">1874</td><td>달레가 조선 교회사를 정리</td><td><b>Histoire de l'Église de Corée</b> — 언어·제도·풍속 서설 포함</td></tr>
+        <tr><td class="c">1890년대</td><td>쿠랑이 주한 공사관에서 조선 책을 목록화</td><td><b>Bibliographie coréenne</b> (1894–97)</td></tr>
+        <tr><td class="c">1900</td><td>서울의 모습을 사진으로</td><td><b>Souvenir de Séoul, Corée</b></td></tr>
+        <tr><td class="c">1905</td><td>러일전쟁 종군</td><td>Journal d'un correspondant de guerre</td></tr>
+        <tr><td class="c">1929</td><td>서영해가 파리에서 조선을 소설로</td><td><b>Autour d'une vie coréenne</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:18px">
+      <b>선교 → 전쟁 → 학문 → 망명.</b> 100년에 걸친 네 갈래 접촉이 프랑스어 자료를 만들었습니다.<br>
+      <b>그리고 그 전부가 <span class="mono">Corée</span>라는 한 단어 아래 모여 있습니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>13</span></div>
+  <aside class="nt">시민 청중은 “왜 파리에?”를 반드시 궁금해합니다. 이 한 장이 그 답입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6-I ① · 결과</div>
+  <h2 class="big"><a class="rl" href="https://www.europeana.eu/en/search?query=Chemulpo" target="_blank" rel="noopener">58건</a> <span style="color:var(--mineral)">— 거의 전부 한국</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>Corea (앞 슬라이드)</h3><ul>
+        <li>6,121건</li>
+        <li class="mono" style="color:var(--oxide)">한국 관련 절반 이하</li>
+        <li>재즈 · 무도병 · 식물학명</li>
+      </ul></div>
+      <div class="card"><h3>Chemulpo</h3><ul>
+        <li><b>58건</b></li>
+        <li class="mono" style="color:var(--mineral)"><b>거의 전부 한국</b></li>
+        <li>1904년 <b>제물포 해전</b> 중심</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>건수는 백 분의 일인데 정확도는 압도적입니다.</b><br>
+      <b>많이 나오는 것보다 맞는 것이 나오는 게 낫습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      2부에서 <b>“1,681건이면 자기 탓을 하게 된다”</b>고 말씀드렸죠. <b>58건은 끝까지 볼 수 있는 숫자입니다.</b>
+    </div>
+    <p class="src">비교 · Europeana <span class="mono">Corea</span> <b>6,121건</b>(정확도 낮음) vs <span class="mono">Chemulpo</span> <b>58건</b>(정확도 높음) — 검색 당일 실측</p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>14</span></div>
+  <aside class="nt"><b>이 슬라이드가 6층 전체의 실용적 결론입니다.</b> 시민이 가장 오래 기억할 조언이 될 겁니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6-I ⑥ · 생각지도 못한 곳</div>
+  <h2 class="sm">조선에서 캔 풀이 <span style="color:var(--mineral)">유럽 식물원</span>에 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>학명</th><th>소장</th></tr></thead>
+      <tbody>
+        <tr><td><b>Smilax oldhamii</b> Miq.<br><span style="font-size:13px;color:var(--ink-35)">청미래덩굴 — <b>올덤</b>이 채집</span></td><td>큐 왕립식물원 🇬🇧</td></tr>
+        <tr><td><b>Corydalis wilfordi</b> Regel<br><span style="font-size:13px;color:var(--ink-35)">현호색 — <b>윌포드</b>가 채집</span></td><td>큐 🇬🇧 · 베를린-달렘 🇩🇪</td></tr>
+        <tr><td><b>Festuca ovina</b> subsp. <b>coreana</b><br><span style="font-size:13px;color:var(--ink-35)">종소명이 <b>coreana</b> — ‘조선의’</span></td><td>큐 🇬🇧</td></tr>
+        <tr><td><b>Aquilegia fauriei</b> H.Lév. &amp; Vaniot<br><span style="font-size:13px;color:var(--ink-35)">하늘매발톱 — <b>포리</b> 신부가 채집</span></td><td>파리 자연사박물관 🇫🇷</td></tr>
+        <tr><td><b>Adenophora tetraphylla</b></td><td>파리 자연사박물관 🇫🇷</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>표본에는 채집 장소와 날짜가 적혀 있습니다.</b> 그래서 <b>“몇 년에 조선 어디에 서양인이 있었는지”</b>를 알려줍니다.<br>
+      <b>포리 신부는 파리외방전교회 선교사</b>였습니다 — 앞에서 본 그 선교회죠.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>종소명에 <span class="mono">coreana</span> · <span class="mono">koreana</span>가 붙은 식물이 많습니다.</b> 그 자체가 <b>검색어</b>가 됩니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>기록은 문서와 사진만이 아닙니다.</b> 말린 풀 한 장도 <b>날짜와 장소를 지닌 기록</b>입니다.
+    </div>
+    <p class="src">근거 · Europeana · <b>큐 왕립식물원</b>(Smilax oldhamii K000441988 · Corydalis wilfordi K000653567 · Festuca ovina subsp. coreana K000913240 등) · <b>베를린-달렘 식물원</b> · <b>파리 자연사박물관</b>(Aquilegia fauriei P00195384 · Adenophora tetraphylla P00236913) — <b>채집지·채집일 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>15</span></div>
+  <aside class="nt"><b>강연에서 가장 뜻밖의 슬라이드가 될 겁니다.</b> “말린 풀도 기록”이라는 말이 5부의 “무엇이든 기록이 된다”로 이어집니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6층 언어">
+  <div class="tag">6-J ⑨ · 그중 한 그루</div>
+  <h2 class="sm"><span style="color:var(--mineral-lt)">Abies koreana</span> — 구상나무</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <p class="sub" style="font-size:19px">
+      <b style="color:#F1F1EC">한라산 · 지리산 · 덕유산</b>에만 자생하는 <b style="color:#F1F1EC">한국 고유종</b>입니다.<br>
+      그 표본이 <b style="color:#F1F1EC">벨기에 메이서 식물원</b>에 있습니다.
+    </p>
+    <div class="note warn" style="margin-top:22px">
+      <b>학명에 <span class="mono">koreana</span>가 붙은 건 “다른 데 없다”는 뜻입니다.</b><br>
+      <b>이 나무가 한국에만 있다는 사실이, 라틴어 이름 안에 적혀 있는 겁니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      오늘 우리는 <b>“한국 기록이 어디에 흩어져 있나”</b>를 찾아다녔습니다.<br>
+      그런데 <b>이 나무는 이름 자체가 소속을 말합니다.</b> — <b>7층이 필요 없는 유일한 경우</b>죠.
+    </div>
+    <p class="src">근거 · Europeana · <b>메이서 식물원(Meise Botanic Garden, 벨기에)</b> 소장 <b>Abies koreana</b> — <b>채집지·채집일 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>16</span></div>
+  <aside class="nt"><b>6-J를 닫는 가장 좋은 방식입니다.</b> “이름 자체가 소속을 말한다” — 7층 전체와 대비되는 한 줄입니다. 조용히.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-J ⑪ · 오늘 배운 것</div>
+  <h2 class="sm">건수가 <span style="color:var(--mineral-lt)">적을수록</span> 정확했습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>검색어</th><th>건수</th><th>정확도</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Corea</td><td class="c">6,121</td><td style="color:var(--oxide-lt)">◇ 절반 이하</td></tr>
+        <tr><td class="k">fauriei</td><td class="c">356</td><td style="color:var(--oxide-lt)">◇ 일본·대만 섞임</td></tr>
+        <tr><td class="k">oldhamii</td><td class="c">296</td><td style="color:var(--oxide-lt)">◇ 대만 종 다수</td></tr>
+        <tr><td class="k"><b>coreana</b></td><td class="c"><b>270</b></td><td style="color:var(--mineral-lt)">◆ 거의 전부</td></tr>
+        <tr><td class="k"><b>koreana</b></td><td class="c"><b>208</b></td><td style="color:var(--mineral-lt)">◆ 거의 전부</td></tr>
+        <tr><td class="k">Fusan</td><td class="c">124</td><td style="color:var(--oxide-lt)">◇ 배 이름</td></tr>
+        <tr><td class="k"><b>Chemulpo</b></td><td class="c"><b>58</b></td><td style="color:var(--mineral-lt)">◆ 거의 전부</td></tr>
+        <tr><td class="k"><b>wilfordi</b></td><td class="c"><b>31</b></td><td style="color:var(--mineral-lt)">◆ 거의 전부</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>수천 건 나오면 의심하십시오.</b> 좋은 검색어는 <b>수십에서 수백</b> 사이에서 나왔습니다.<br>
+      <b>예외는 Fusan 하나뿐</b>인데, 그건 <b>배 이름</b> 때문이었죠.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>2부에서 “1,681건이 0건보다 나쁘다”고 말씀드렸는데</b> — <b>여기서 숫자로 확인됩니다.</b><br>
+      <b>많이 나오는 것이 잘 찾은 것이 아닙니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>17</span></div>
+  <aside class="nt"><b>6-J 전체의 요약표입니다.</b> 여덟 줄을 천천히 훑으면서 “적을수록 정확하다”를 눈으로 보여주십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6층 언어">
+  <div class="tag">6-J 정리</div>
+  <div class="body">
+    <div class="say lg">
+      조선의 풀과 벌레와 조개가<br>
+      <span>일곱 나라 박물관에</span><br>
+      <span>이름을 남기고 있습니다.</span>
+    </div>
+    <p class="sub" style="margin-top:30px;font-size:19px">
+      영국 · 네덜란드 · 이탈리아 · 핀란드 · 독일 · 프랑스 · 스페인.<br>
+      <b style="color:#F1F1EC">그 이름 안에 <span class="mono">coreana</span>가 들어 있습니다.</b>
+    </p>
+    <p class="sub" style="margin-top:20px;font-size:18px">
+      <b style="color:#F1F1EC">누가 언제 어디서 캤는지가 라벨에 적혀 있습니다.</b><br>
+      <b style="color:#F1F1EC">그것도 기록입니다.</b>
+    </p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>18</span></div>
+  <aside class="nt">조용히, 천천히. <b>“그것도 기록입니다”</b>에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-L ② · 왜 이 기록이 특별한가</div>
+  <h2 class="sm">개성 회담을 <span style="color:var(--mineral-lt)">북쪽에서</span> 본 눈입니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>우리가 아는 개성 회담</h3><ul>
+        <li>유엔군 측 기록</li>
+        <li>미국 · 영국 신문</li>
+        <li>남측 자료</li>
+      </ul></div>
+      <div class="card"><h3>메러이가 본 개성 회담</h3><ul>
+        <li><b>사회주의 진영 기자</b>로서</li>
+        <li><b>북측 취재 구역</b>에서</li>
+        <li class="mono" style="color:var(--mineral-lt);margin-top:8px">반대편의 시선</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>4-A에서 보신 것과 같은 구조입니다.</b> 1945년 광복을, <b>포로수용소에 갇힌 외국인이 바깥에서 본 눈</b>으로 적었듯이 —<br>
+      <b>1951년 개성을, 헝가리 기자가 반대편에서 적었습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그리고 이 사람은 나중에 생각이 바뀌었습니다.</b> 1956년 망명 후 <b>반공 지식인</b>이 되었고, <b>그 시절을 회고하는 글</b>도 남겼습니다.<br>
+      <b>같은 사람이 쓴 두 시기의 기록</b>이 있는 셈이죠.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>다만 『Korea szíve』의 내용은 확인하지 못했습니다.</b> 헝가리어이고, 아직 번역본을 찾지 못했습니다.<br>
+      <b>헝가리어를 하시는 분이 계시다면 — 이건 그분의 몫입니다.</b>
+    </div>
+    <p class="src">근거 · Méray는 <b>1951.7.21 개성 파견 지시</b>를 받고 정전회담 취재 · <b>『Korea szíve』(1953)</b>는 그 시기 산물 · 1956년 망명 후 회고록은 <b><a class="rl" href="https://digitalarchive.wilsoncenter.org/document/123154" target="_blank" rel="noopener">윌슨센터 디지털아카이브</a></b>에 영역 수록 — <b>『Korea szíve』 원문 내용은 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>19</span></div>
+  <aside class="nt"><b>강연에서 가장 강력한 “숙제 넘기기”가 될 수 있습니다.</b> 청중 중 한 명이 헝가리어를 알 수도 있습니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6-L ③ · 이렇게 찾았습니다</div>
+  <h2 class="sm">여섯 단계를 되짚어보면</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="step"><div class="n">1</div><div class="t"><h3>제물포로 검색</h3><p>도시 이름 전략을 검증하려던 것뿐이었습니다</p></div></div>
+    <div class="step"><div class="n">2</div><div class="t"><h3>부산도 넣어봄</h3><p>전략의 한계를 확인 — 배 이름이 나왔죠</p></div></div>
+    <div class="step"><div class="n">3</div><div class="t"><h3>식물 표본이 나옴</h3><p>Port Hamilton 검색의 <b>부산물</b></p></div></div>
+    <div class="step"><div class="n">4</div><div class="t"><h3>coreana · koreana로 확장</h3><p>일곱 나라 → 스무 나라</p></div></div>
+    <div class="step"><div class="n">5</div><div class="t"><h3>Corée 넣다가 자동 번역에 걸림</h3><p>실수였는데 <b>헝가리·덴마크가 나왔습니다</b></p></div></div>
+    <div class="step"><div class="n">6</div><div class="t"><h3>「Korea szíve」의 정체 확인</h3><p><b>개성 정전회담 종군기자의 책</b></p></div></div>
+    <div class="note warn" style="margin-top:16px">
+      <b>처음부터 이걸 찾으려던 게 아니었습니다.</b> 검색어 전략을 검증하다가, 실수로 걸린 결과에서, 여섯 단계 만에 여기까지 왔습니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>이게 오늘 말씀드리고 싶은 전부입니다.</b><br>
+      <b>목표를 정하고 찾는 것이 아니라, 하나를 열면 다음이 보이는 것</b> — 그게 발굴입니다.
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>20</span></div>
+  <aside class="nt"><b>2부 전체를 닫는 가장 좋은 방식입니다.</b> 여섯 단계를 손가락으로 짚어가며 말씀하십시오. 5부 「누구나 발굴자」로 그대로 이어집니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-M ④ · 정리</div>
+  <h2 class="sm">사람 이름으로 찾은 것들</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>이름</th><th>넣었더니</th><th>어느 나라</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><b><a class="rl" href="https://www.europeana.eu/en/search?query=Vr%C3%A1z%20Korea" target="_blank" rel="noopener">Vráz</a></b></td><td><b>대한제국 사진 66건</b></td><td>🇨🇿 체코</td></tr>
+        <tr><td class="k"><b>Méray Tibor</b></td><td><b>개성 정전회담 종군기</b></td><td>🇭🇺 헝가리</td></tr>
+        <tr><td class="k"><b>Seu Ring-Hai</b></td><td><b>서영해의 프랑스어 저서</b></td><td>🇫🇷 프랑스</td></tr>
+        <tr><td class="k"><b>Rossetti</b></td><td>『Corea e Coreani』 · <b>1905 로마 사진 추정</b></td><td>🇮🇹 이탈리아</td></tr>
+        <tr><td class="k"><b>fauriei · wilfordi</b></td><td>식물 표본 수백 점</td><td>🇬🇧🇫🇷🇦🇹 등</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:18px">
+      <b>지명은 나라마다 철자가 갈렸지만, 사람 이름은 하나였습니다.</b><br>
+      <b>Vráz는 어디서나 Vráz입니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그래서 이렇게 하십시오.</b> 자료 하나를 찾으셨으면 <b>찍은 사람 · 쓴 사람 · 모은 사람의 이름</b>을 확인하고,<br>
+      <b>그 이름으로 다시 검색하십시오.</b> — <b>한 건이 컬렉션 전체로 열립니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>21</span></div>
+  <aside class="nt"><b>6층 전체의 실용 결론입니다.</b> “지명보다 사람 이름” — 오늘 강연에서 가장 써먹기 쉬운 조언일 수 있습니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-N ② · 이 책이 뜻하는 것</div>
+  <h2 class="sm">서양이 조선을 <span style="color:var(--mineral-lt)">350년 전부터</span> 적어왔습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <ul class="ladder">
+      <li class="m"><span class="yr"><b>1653</b></span><span class="nm">하멜 일행 <b>제주도 표착</b></span></li>
+      <li><span class="yr">1653–66</span><span class="nm">조선 억류 <b>13년</b></span></li>
+      <li class="m"><span class="yr">1666</span><span class="nm">일본으로 <b>탈출</b></span></li>
+      <li class="m"><span class="yr">1668</span><span class="nm">네덜란드어 원본 간행</span></li>
+      <li class="m"><span class="yr"><b>1672</b></span><span class="nm"><b>독일어판</b> — 뮌헨 소장본</span></li>
+      <li><span class="yr">1860s~</span><span class="nm">오늘 다룬 나머지 자료들이 여기서 시작</span></li>
+    </ul>
+    <div class="note warn" style="margin-top:16px">
+      <b>제주도가 앞에서 <span class="mono">Quelpaert</span>였던 것을 기억하십니까.</b> <b>네덜란드 배 이름</b>에서 온 말이었죠.<br>
+      <b>하멜도 네덜란드 사람입니다.</b> — <b>두 이야기가 이어집니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그리고 이 책은 유럽 여러 나라 말로 번역됐습니다.</b> 네덜란드어 · 독일어 · 프랑스어 · 영어.<br>
+      <b>각 나라 도서관에 각 나라 말 판본이 있을 겁니다.</b> — <b>조약 판본과 같은 구조죠.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>다만 저는 독일어판 하나만 확인했습니다.</b> 나머지는 <b>찾아보지 못했습니다.</b>
+    </div>
+    <p class="src">배경 · 하멜(Hendrick Hamel) 일행 <b>1653년 제주 표착</b> · <b>13년 억류</b> 후 1666년 탈출 · 1668년 네덜란드어 원본 · <b>1672년 독일어판</b>(뮌헨) — <b>다른 언어 판본의 소재는 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>22</span></div>
+  <aside class="nt"><b>Quelpaert와 하멜을 연결하는 순간</b>이 청중에게 가장 잘 꽂힙니다. 앞 슬라이드를 되짚으며 말씀하십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6-O ③ · 곁가지</div>
+  <h2 class="sm">같은 검색에서 나온 것들</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>연도</th><th>자료</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>1848</b></td><td><b>La Corée, étude d'hydrographie et de géographie</b> / M. O. Mac Carthy<br><span style="font-size:13px;color:var(--ink-35)">조선 <b>수로지·지리 연구</b> — <b>병인양요 18년 전</b></span></td></tr>
+        <tr><td class="c">1848</td><td><b>Narrative of the voyage of H.M.S. "Samarang"</b> (1843–46)<br><span style="font-size:13px;color:var(--ink-35)">영국 함정의 <b>조선 연안 측량</b> 항해기</span></td></tr>
+        <tr><td class="c">1868</td><td><b>Vie de monseigneur Berneux</b> — 베르뇌 주교 전기<br><span style="font-size:13px;color:var(--ink-35)"><b>병인박해 순교</b> 2년 뒤 간행</span></td></tr>
+        <tr><td class="c">1914</td><td>La hiérarchie catholique en Chine, en Corée et au Japon <b>(1307–1914)</b></td></tr>
+        <tr><td class="c">1840</td><td>Catalogue des livres imprimés, des manuscrits et des ouvrages <b>chinois, tartares, japonais</b><br><span style="font-size:13px;color:var(--ink-35)">동양서 목록 — <b>조선본이 섞여 있을 가능성</b></span></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>1848년 수로지가 눈에 띕니다.</b> 병인양요(1866)보다 <b>18년 앞선</b> 조선 연안 연구죠.<br>
+      <b>프랑스가 그때 이미 조선 해안을 조사하고 있었다는 뜻입니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>다만 전부 제목만 확인했습니다.</b> 내용은 열어보지 못했습니다.
+    </div>
+    <p class="src">근거 · Gallica <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k15089659" target="_blank" rel="noopener">bpt6k15089659</a></b>(La Corée, 수로지·지리, 1848) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k9053386" target="_blank" rel="noopener">bpt6k9053386</a></b>(Samarang 항해기 1843–46, 1848) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k63496887" target="_blank" rel="noopener">bpt6k63496887</a></b>(베르뇌 주교 전기, 1868) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k5438467t" target="_blank" rel="noopener">bpt6k5438467t</a></b>(1914) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k96164016" target="_blank" rel="noopener">bpt6k96164016</a></b>(동양서 목록, 1840) — <b>전부 내용 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>23</span></div>
+  <aside class="nt"><b>1848년 수로지는 병인양요 연구자에게 특히 값집니다.</b> 짚고 넘어가시되 “제목만 봤다”를 반드시 붙이십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-P ② · 그리고 이 책</div>
+  <h2 class="sm">달레 『한국천주교회사』 <span style="color:var(--mineral-lt)">1874년 원본</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16px;line-height:1.9">
+      <span class="q">Histoire de l'Église de Corée</span><br>
+      &nbsp;&nbsp;<span class="x">précédée d'une introduction sur l'histoire,</span><br>
+      &nbsp;&nbsp;<span class="x">les institutions, la langue…</span><br>
+      &nbsp;&nbsp;<span class="r">(1874) — <a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k5739458w" target="_blank" rel="noopener">bpt6k5739458w</a></span>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>6층에서 달레를 언급했었죠.</b> <b>그 책의 1874년 원본이 여기 있습니다.</b> 전문 공개로요.<br>
+      제목을 보십시오 — <b>「역사 · 제도 · 언어에 관한 서설을 앞에 붙인」</b>. 교회사만이 아닙니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>달레는 조선에 온 적이 없습니다.</b> <b>선교사들이 보낸 편지와 보고를 파리에서 모아 쓴 책</b>이죠.<br>
+      그러니 이 책의 <b>재료가 된 편지들</b>이 어딘가에 있다는 뜻입니다 — <b>파리외방전교회 문서고</b>겠죠.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>이게 오늘 여러 번 본 구조입니다.</b> <b>출판된 것 뒤에 출판되지 않은 것이 있습니다.</b><br>
+      <b>리델 주교 서한집(1890)도 마찬가지고요.</b>
+    </div>
+    <p class="src">근거 · Gallica <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k5739458w" target="_blank" rel="noopener">bpt6k5739458w</a></b> 「Histoire de l'Église de Corée」(1874) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k58150727" target="_blank" rel="noopener">bpt6k58150727</a></b> 「La Corée et les missionnaires français」(Adrien Launay, 1901) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k5806906c" target="_blank" rel="noopener">bpt6k5806906c</a></b> 「Nos missionnaires」(1886) — <b>파리외방전교회 문서고 소장 원자료는 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>24</span></div>
+  <aside class="nt"><b>“출판된 것 뒤에 출판되지 않은 것”</b>은 5부로 이어지는 좋은 문장입니다. 달레의 재료가 아직 문서고에 있다는 점을 강조하십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-Q ② · 그래서 순서가 이렇습니다</div>
+  <h2 class="sm">국내 먼저, <span style="color:var(--mineral-lt)">해외는 그 다음</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="step"><div class="n">1</div><div class="t"><h3>국내 연구사부터</h3>
+      <p>「병인양요 연구의 사학사적 검토」(2017) 같은 글이 <b>무엇이 밝혀졌는지</b> 알려줍니다.<br><b>이미 아는 것을 다시 찾는 헛수고를 막아줍니다.</b></p></div></div>
+    <div class="step"><div class="n">2</div><div class="t"><h3>번역본이 있는지 확인</h3>
+      <p>쥐베르 기록처럼 <b>이미 우리말로 나와 있을 수 있습니다.</b><br>번역본으로 <b>어느 대목인지</b> 먼저 짚으십시오.</p></div></div>
+    <div class="step"><div class="n">3</div><div class="t"><h3>그 다음 해외 원본</h3>
+      <p>번역본에 없는 부분 · 번역이 애매한 부분 · <b>사진과 도판</b>을 원본에서 확인합니다.</p></div></div>
+    <div class="step"><div class="n">4</div><div class="t"><h3>조선 측 기록과 겹치기</h3>
+      <p>승정원일기 · 일성록 · 추안급국안. <b>같은 날짜를 양쪽에서</b> 찾아보십시오.</p></div></div>
+    <div class="note warn" style="margin-top:16px">
+      <b>제가 이 순서를 지키지 않았습니다.</b> Gallica부터 뒤졌죠.<br>
+      <b>그래서 「쥐베르 기록 번역본」이 있다는 걸 마지막에야 알았습니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>여러분은 저처럼 하지 마십시오.</b> <b>1번부터 하시면 시간을 아낍니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>25</span></div>
+  <aside class="nt"><b>자기 실수를 방법론으로 바꾸는 자리입니다.</b> 이 슬라이드가 강연 전체에서 가장 실용적일 수 있습니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6층 언어">
+  <div class="tag">6-R ② · 양쪽을 겹쳐보면</div>
+  <h2 class="sm">1866년 가을, 강화도</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>프랑스 측</th><th>조선 측</th></tr></thead>
+      <tbody>
+        <tr><td>해군성이 <b>나폴레옹 3세 명령서</b> 전달<br><span style="font-size:13px;color:var(--ink-35)">「내륙 진공은 위험하니 하지 말 것」</span></td><td>—</td></tr>
+        <tr><td>극동함대 <b>산둥 즈푸항 출항</b></td><td>—</td></tr>
+        <tr><td>—</td><td><b>부평에 이양선 출현</b> 보고<br><span style="font-size:13px;color:var(--ink-35)">제너럴 셔먼호 충격이 가시기 전</span></td></tr>
+        <tr><td>강화부 점령 · <b>강화도 정찰</b><br><span style="font-size:13px;color:var(--ink-35)">풍습·생산물·산업 정보 수집</span></td><td>순무영 설치</td></tr>
+        <tr><td>로즈 제독, <b>요구조건 제시</b></td><td><b>격문</b>으로 응답 · <b>무응답 후 무력대응 준비</b></td></tr>
+        <tr><td><b>정족산성 패배</b> — 부상 30여 명<br><span style="font-size:13px;color:var(--ink-35)">화약 부족으로 무기 버리고 퇴각</span></td><td><b>양헌수</b> 장군 승리<br><span style="font-size:13px;color:var(--ink-35)">사거리 100보 화승총 · 지형 이용</span></td></tr>
+        <tr><td>철수 — <b>외규장각 약탈</b><br><span style="font-size:13px;color:var(--ink-35)">서적 수천 권 · 국왕 인장 · 은괴 19만 프랑</span></td><td>강화읍 <b>파괴·방화</b> 피해</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>같은 전투인데 한쪽은 「부상 30여 명」, 한쪽은 「승리」로 적혀 있습니다.</b><br>
+      <b>둘 다 봐야 그날이 보입니다.</b>
+    </div>
+    <p class="src">출처 · <b><a class="rl" href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i302700&code=kc_age_30" target="_blank" rel="noopener">우리역사넷</a></b>(국사편찬위) 「병인양요」 · 한국민족문화대백과사전 · <b>날짜는 자료마다 음·양력 표기가 달라 병기하지 않음</b> — 개별 확인 필요</p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>26</span></div>
+  <aside class="nt"><b>「둘 다 봐야 그날이 보입니다」</b>가 이 구간의 핵심 문장입니다. 표를 좌우로 짚어가며 말씀하십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6층 언어">
+  <div class="tag">6-R ③ · 그리고 세 번째 기록</div>
+  <h2 class="sm">달력 뒷면에 <span style="color:var(--mineral-lt)">43일</span>을 적은 사람</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:21px;line-height:1.6;margin:6px 0 20px">
+      <span style="color:var(--mineral-lt)">병인양요 일록(日錄)</span><br>
+      <span style="font-size:16px;color:var(--ink-60)">62쪽 필사본 · 음력 9월 1일 ~ 10월 20일</span>
+    </div>
+    <div class="note">
+      <b>1989년에 발견됐습니다.</b> 병인양요 <b>43일간의 전개를 날짜별로</b> 적은 개인 기록입니다.
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>그런데 첫 장을 보면 이렇게 적혀 있습니다 — 「大淸咸豊元年」.</b><br>
+      <b>1851년 청나라 연호로 만든 달력</b>이라는 뜻이죠.<br>
+      <b>종이가 귀해서, 15년 전 달력을 뒤집어 그 뒷면에 적은 겁니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>프랑스에는 해군성 명령서와 종군 기록이 있었습니다.</b><br>
+      <b>조선 정부에는 순무영 장계가 있었고요.</b><br>
+      <b>그리고 이름 모를 누군가는, 헌 달력 뒷면에 43일을 적었습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>오늘 강연이 하려던 말이 이겁니다.</b><br>
+      <b>기록은 정부와 군대만 남기는 것이 아닙니다.</b>
+    </div>
+    <p class="src">출처 · 1989년 서지학자 <b>선영길</b> 발굴·입수 보도 · <b>62쪽 필사본</b>, 병인년 음력 9월 1일~10월 20일 <b>43일간</b> · 표지 「大淸咸豊元年 歲次辛亥 時憲書」(<b>1851년 달력</b>) — <b>현 소장처·공개 여부 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>27</span></div>
+  <aside class="nt"><b>2부 전체에서 가장 조용하고 강한 슬라이드가 될 수 있습니다.</b> 마지막 두 문장은 외워서, 화면 안 보고 말씀하십시오. 5부로 그대로 이어집니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-K 이탈리아">
+  <div class="tag">6-K′ ② · 모체를 찾았습니다</div>
+  <h2 class="big"><a class="rl" href="https://www.europeana.eu/item/9200195/BibliographicResource_3000005842515_source" target="_blank" rel="noopener">Album 1073</a></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <p class="sub" style="font-size:21px;text-align:center;margin:6px 0 20px">
+      <b style="color:#F1F1EC">Giappone e Corea — 1905</b><br>
+      <span style="font-size:16px;color:var(--ink-60)">일본과 조선</span>
+    </p>
+    <div class="note warn">
+      <b>낱장을 세다가 앨범 자체가 나왔습니다.</b> 이 사진들은 흩어진 것이 아니라 <b>한 권에 묶여 있던 것</b>입니다.
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>그래서 제목이 「일본과 조선」입니다.</b> 찍은 사람은 <b>두 나라를 한 여정으로</b> 다녔던 거죠.<br>
+      <b>조선 사진만 따로 찾으면 절반만 보게 됩니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>이게 오늘 배운 「서랍을 찾아라」의 완성형입니다.</b><br>
+      한 장 → 번호 훑기 → 열세 장 → <b>앨범 한 권.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>Central Institute for the Union Catalogue</b>(이탈리아 국립도서목록중앙연구소) 소장 <b>「Album 1073 Giappone e Corea 1905」</b> — <b>수록 총 매수·촬영자 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-K 이탈리아</span><span>28</span></div>
+  <aside class="nt"><b>「앨범 한 권」에서 목소리를 낮추십시오.</b> 낱장이 아니라 묶음을 찾았다는 것이 이 구간의 핵심입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-A 유라시아">
+  <div class="tag">🇯🇵 일본 — 구체적으로 무엇이</div>
+  <h2 class="sm">감시 기록이 곧 독립운동 기록입니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:23px;line-height:1.6">
+      『<span style="color:var(--mineral)">不逞團關係雜件</span> — 朝鮮人의 部 — 在滿洲의 部』<br>
+      <span style="font-size:16px;color:var(--ink-60)">불령단관계잡건 · 조선인의 부 · 재만주의 부 — 일본 외무성 외교사료관 소장</span>
+    </div>
+    <div class="note" style="margin-top:22px">
+      <b>이 문서철에 「조선혁명선언」(1923년 1월)이 들어 있습니다.</b> 신채호가 쓴 의열단 선언문입니다.<br><br>
+      일제가 <b>‘불령선인(不逞鮮人)’ — 말 안 듣는 조선인</b>을 감시하려고 모은 자료인데, <b>그 감시 기록이 오늘 독립운동사의 1차 사료가 되었습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>검색어는 <span class="mono">不逞團關係雜件</span>입니다.</b> ‘의열단’으로도 ‘조선혁명선언’으로도 이 철에는 닿지 못합니다. — <b>가해자가 붙인 제목으로 찾아야 하는 기록</b>입니다.
+    </div>
+    <p class="src">출처 · 「조선혁명선언」, 1923년 1월, 『불령단관계잡건 – 조선인의 부 – 재만주의 부』 36 · <b>일본 외무성 외교사료관 소장</b> (<a class="rl" href="https://contents.history.go.kr/mobile/mid/hm_120_0040?tabId=e" target="_blank" rel="noopener">국사편찬위원회 「사료로 본 한국사」</a> 수록)</p>
+  </div>
+  <div class="foot"><span>2부 · 6-A 유라시아</span><span>29</span></div>
+  <aside class="nt"><b>강연에서 가장 서늘한 대목입니다.</b> “감시 기록이 곧 독립운동 기록”이라는 역설 — 한 박자 쉬고 넘어가십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-A 유라시아">
+  <div class="tag">🇷🇺 러시아 — 그리고 새로운 식별자</div>
+  <h2 class="sm">러시아 문서보관소는 세 토막으로 주소를 씁니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="idx md"><i class="g1">ф.</i><i class="g2">5446</i><i class="g0">, </i><i class="g1">оп.</i><i class="g3">57</i><i class="g0">, </i><i class="g1">д.</i><i class="g4">1552</i></div>
+    <div class="legend">
+      <div class="row"><span class="sw g2"></span><div><b>ф. (фонд · 폰드)</b> — <b>전종.</b> 만든 기관 단위. 미국의 <span class="mono">RG</span>, 영국의 레터코드에 해당</div></div>
+      <div class="row"><span class="sw g3"></span><div><b>оп. (опись · 오피시)</b> — <b>목록.</b> 그 기관 안의 분류</div></div>
+      <div class="row"><span class="sw g4"></span><div><b>д. (дело · 델로)</b> — <b>건.</b> 실제로 꺼내 오는 서류철</div></div>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>우리 국가기록원의 ‘철–건’ 구조와 거의 같습니다.</b> 소비에트 기록관리 체계는 <b>기관 → 목록 → 건</b>의 3단으로 짜여 있고, 이건 오늘 8-A에서 본 어느 체계보다 <b>한국 방식에 가깝습니다.</b>
+    </div>
+    <p class="src">실례 · <b>ГАРФ</b>(러시아국립문서보관소) <a class="rl" href="https://statearchive.ru/" target="_blank" rel="noopener">ф.5446, оп.57</a> · <b>ГАХК</b>(하바롭스크주국립문서보관소) <a class="rl" href="https://statearchive.ru/" target="_blank" rel="noopener">ф.П-2, оп.1, д.1552</a> / <a class="rl" href="https://statearchive.ru/" target="_blank" rel="noopener">ф.П-35, оп.1, д.1332</a> / <a class="rl" href="https://statearchive.ru/" target="_blank" rel="noopener">ф.П-399, оп.1, д.336</a> — 1937년 고려인 강제이주 연구에 인용된 참조코드</p>
+  </div>
+  <div class="foot"><span>2부 · 6-A 유라시아</span><span>30</span></div>
+  <aside class="nt">8-A(식별자 해부)를 여기서 한 번 더 확장합니다. <b>“한국 방식과 가장 닮은 체계가 러시아”</b>라는 점이 의외성 있는 대목입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-A 유라시아">
+  <div class="tag">🇲🇳 몽골 — 한 사람의 이름으로</div>
+  <h2 class="sm">울란바토르에 조선인 의사가 있었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="idx sm2"><i class="g1">이태준</i> <i class="g0">·</i> <i class="g2">李泰俊</i> <i class="g0">·</i> <i class="g3">Ли Тэ Жүн</i></div>
+    <table class="sm" style="margin-top:14px">
+      <tbody>
+        <tr><td class="c">1911</td><td><b>세브란스의학교</b> 졸업 · 김필순·안창호와 인연</td></tr>
+        <tr><td class="c">1914</td><td>몽골로 건너가 <b>동의의국(同義醫局)</b> 설립</td></tr>
+        <tr><td class="c">—</td><td>몽골 마지막 칸 <b>복드 칸의 주치의</b></td></tr>
+        <tr><td class="c">1919</td><td>당시 몽골 최고 훈장 <b>에르데니인 오치르</b> 수훈</td></tr>
+        <tr><td class="c">—</td><td><b>의열단</b> 가입 · 상하이 임시정부에 <b>운영 자금 조달</b></td></tr>
+        <tr><td class="c"><b>1921</b></td><td>순국 — 향년 <b>38세</b></td></tr>
+        <tr><td class="c">2025</td><td>울란바토르에 <b>이태준 기념관</b> 개관</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>몽골 기록에서 그는 <span class="mono">Ли Тэ Жүн</span> 입니다.</b> 키릴 문자죠. <span class="mono">이태준</span>으로도 <span class="mono">Lee Tae-jun</span>으로도 안 나옵니다.<br>
+      <b>5층(인명)과 6층(언어)이 겹친 자리</b>입니다 — 그리고 <b>유해는 아직 찾지 못해 가묘</b>만 있습니다.
+    </div>
+    <p class="src">출처 · <a class="rl" href="https://search.i815.or.kr/publication/yeoljeon/detail.do?id=9-KS0001-000" target="_blank" rel="noopener">독립기념관 한국독립운동정보시스템</a> · 여운형 『몽고사막여행기』(자이승 산기슭 안장 추정) · 몽골 표기 <b>Ли Тэ Жүн</b>(키릴)</p>
+  </div>
+  <div class="foot"><span>2부 · 6-A 유라시아</span><span>31</span></div>
+  <aside class="nt"><b>가장 이야기다운 슬라이드입니다.</b> 몽골 왕의 주치의였던 조선 청년이 독립운동 자금을 대다 38세에 죽었고, 유해는 아직 못 찾았습니다. 5부 「함께 이어갈 목록」과 연결하셔도 좋습니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6층 언어">
+  <div class="tag">6층 · 언어 — 오늘 조사하다 새로 찾은 것</div>
+  <h2 class="sm">1899년 조선 사진 열세 점이 스웨덴에 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>스웨덴어 제목</th><th>뜻</th><th>항목</th></tr></thead>
+      <tbody>
+        <tr><td class="k">gata, fotografi</td><td><b>거리</b></td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849363" target="_blank" rel="noopener">1849363</a></td></tr>
+        <tr><td class="k">byggnad, fotografi</td><td><b>건물</b> (6점)</td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849365" target="_blank" rel="noopener">1849365</a> · <a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849366" target="_blank" rel="noopener">1849366</a> · <a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849374" target="_blank" rel="noopener">1849374</a></td></tr>
+        <tr><td class="k">bro, fotografi</td><td><b>다리</b></td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849367" target="_blank" rel="noopener">1849367</a></td></tr>
+        <tr><td class="k">by, stad, hamn</td><td><b>마을 · 도시 · 항구</b></td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849368" target="_blank" rel="noopener">1849368</a></td></tr>
+        <tr><td class="k">parad, fotografi</td><td><b>행렬</b> (2점)</td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849380" target="_blank" rel="noopener">1849380</a> · <a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849381" target="_blank" rel="noopener">1849381</a></td></tr>
+        <tr><td class="k">gruppbild · porträtt</td><td><b>단체사진 · 인물</b></td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849371" target="_blank" rel="noopener">1849371</a> · <a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849373" target="_blank" rel="noopener">1849373</a></td></tr>
+        <tr><td class="k">trädgård, fotografi</td><td><b>정원</b></td><td><a class="rl" href="https://www.europeana.eu/item/91627/SMVK_EM_fotografi_1849372" target="_blank" rel="noopener">1849372</a></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:18px">
+      <b>제목에 ‘Korea’도 ‘Corea’도 없습니다.</b> 전부 <b>스웨덴어 보통명사</b>입니다 — 거리, 건물, 다리, 행렬.<br>
+      <span class="mono">Seoul</span>로도 <span class="mono">Keijo</span>로도 <span class="mono">Chosen</span>으로도 <b>절대 나오지 않습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>1899년입니다.</b> 대한제국 시기 조선의 거리와 사람들을 찍은 사진이, <b>스웨덴 국립민족학박물관</b>에 있습니다. 오늘 이 강연을 준비하며 처음 확인했습니다.
+    </div>
+    <p class="src">출처 · <b><a class="rl" href="https://www.europeana.eu/en/search?query=Corea" target="_blank" rel="noopener">Europeana</a></b> · Museum of Ethnography(스웨덴 국립민족학박물관) 소장 · 1899년 · 컬렉션 91627 SMVK_EM · 총 13점</p>
+  </div>
+  <div class="foot"><span>2부 · 6층 언어</span><span>32</span></div>
+  <aside class="nt"><b>6층의 가장 강한 사례입니다.</b> 앞선 프랑스 자료는 그래도 <span class="mono">Corée</span>라는 한국 관련 단어가 제목에 있었지만, <b>이건 제목에 한국이라는 말이 아예 없습니다.</b> 언어의 벽이 어디까지 갈 수 있는지 보여줍니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-A 유라시아">
+  <div class="tag">🇫🇷 선교사들이 만든 것</div>
+  <h2 class="sm">프랑스 신부들이 <span style="color:var(--mineral)">한국어 문법책</span>을 썼습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>자료</th><th>연도</th><th>만든 이</th></tr></thead>
+      <tbody>
+        <tr><td><b>Grammaire coréenne</b> — 한국어 문법</td><td class="c">—</td><td><b>파리외방전교회 조선 선교사들</b></td></tr>
+        <tr><td><b>Corée</b> — 조선 지도</td><td class="c"><b>1886</b></td><td>같은 선교회</td></tr>
+        <tr><td><b>Carte mandarine de l'île Quelpaert (Corée)</b><br><span style="font-size:13px;color:var(--ink-35)"><b>제주도</b> 지도 · <b>필사본</b></span></td><td class="c">1901</td><td><b>Lacrouts · Mousset</b> 신부</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b><span class="mono">Quelpaert</span>가 제주도입니다.</b> 네덜란드 배 이름에서 온 서양식 명칭이죠.<br>
+      <b>4층(외래 명명)이 여기서 또 나옵니다</b> — 원산이 Port Lazareff였듯, 제주는 <b>Quelpaert</b>였습니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>그리고 <span class="mono">manuscript</span>입니다 — 필사본이죠.</b> 9층에서 본 그 문제입니다.<br>
+      <b>인쇄본이 아니면 기계가 못 읽습니다. 사람이 펼쳐야 합니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:12px">
+      <b>제주도를 찾으신다면 <span class="mono">Quelpaert</span>를 넣어보십시오.</b> <span class="mono">Jeju</span>로는 안 나옵니다.
+    </div>
+    <p class="src">근거 · Gallica <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/bpt6k852890z" target="_blank" rel="noopener">bpt6k852890z</a></b>(Grammaire coréenne, 파리외방전교회) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/btv1b8439367w" target="_blank" rel="noopener">btv1b8439367w</a></b>(Corée, 1886, 지도) · <b><a class="rl" href="https://gallica.bnf.fr/ark:/12148/btv1b53158011n" target="_blank" rel="noopener">btv1b53158011n</a></b>(Carte mandarine de l'île Quelpaert, 1901, <b>필사 지도</b>)</p>
+  </div>
+  <div class="foot"><span>2부 · 6-A 유라시아</span><span>33</span></div>
+  <aside class="nt"><b>Quelpaert 한 단어가 청중에게 가장 오래 남습니다.</b> “제주도의 옛 서양 이름”은 아는 분이 드뭅니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-N 스웨덴">
+  <div class="tag">6-N ① · 제목이 이렇습니다</div>
+  <h2 class="sm">낱말만 나열돼 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>등재된 제목</th><th>무슨 사진인가</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><a class="rl" href="https://www.europeana.eu/en/search?query=korean%20sorgekostym" target="_blank" rel="noopener">man, korean, <b>sorgekostym</b></a></td><td><b>상복 입은 남자</b></td></tr>
+        <tr><td class="k"><b>gunga</b>, flickor</td><td><b>그네 타는 소녀들</b></td></tr>
+        <tr><td class="k"><b>nyår</b>, barn</td><td><b>설날의 아이들</b></td></tr>
+        <tr><td class="k">fågel, pojke, <b>duvhök</b></td><td><b>참매와 소년</b> — 매사냥으로 보임</td></tr>
+        <tr><td class="k"><b>tempelinteriör</b>, Buddhatempel</td><td>절 내부</td></tr>
+        <tr><td class="k"><a class="rl" href="https://www.europeana.eu/en/search?query=djonk%20Korea" target="_blank" rel="noopener">båt, <b>djonk</b></a></td><td>정크선</td></tr>
+        <tr><td class="k"><b>måltid</b></td><td>식사</td></tr>
+        <tr><td class="k">gevär, man</td><td>총을 든 남자</td></tr>
+        <tr><td class="k"><b>flygekorre</b> · <b>lokatt</b> · <b>stenbock</b></td><td><b>날다람쥐 · 스라소니 · 산양</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>제목에 <span class="mono">Korea</span>도 <span class="mono">Chosen</span>도 없습니다.</b> 있는 건 <b>스웨덴어 낱말</b>뿐이죠.<br>
+      <b>「한국 자료」로는 절대 안 걸립니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      한 장에만 <span class="mono">korean</span>이 들어 있습니다 — <b>상복 입은 남자</b> 사진이요. <b>우연히 걸리는 겁니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>스웨덴 민족학박물관(Museum of Ethnography, Stockholm)</b> SMVK_EM_fotografi 계열 — 1501586·1501587·1501590~1501592·1501598 · 1817518~1817564 · 1818949 · 1837947·1837948 · 1842344 · 1849735 · 1938238 · 2092939~2092992 등 · <b>일부에 1935·1936 연도 표기</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-N 스웨덴</span><span>34</span></div>
+  <aside class="nt"><b>「그네」와 「설날」과 「매사냥」</b>을 천천히 읽어주십시오. 청중이 “저게 우리 사진이구나” 하고 알아차리는 순간이 옵니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-O 북유럽">
+  <div class="tag">6-O ① · 무엇이 있나</div>
+  <h2 class="sm">주로 <span style="color:var(--mineral)">민간인</span>입니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14.5px;line-height:1.85">
+      <span class="x">Koreanska flyktingar</span> <span class="r">— 한국인 피난민</span><br>
+      <span class="x">Koreanska flyktingar i båt</span> <span class="r">— 배를 탄 피난민</span><br>
+      <span class="x">Flyktingar. En man bär ett spädbarn</span> <span class="r">— 갓난아기를 안은 남자</span><br>
+      <span class="x">Koreanska flyktingar bär på säckar</span> <span class="r">— 자루를 진 피난민</span><br>
+      <span class="x">En koreansk pojke med trasig halmhatt</span> <span class="r">— 찢어진 밀짚모자를 쓴 소년</span><br>
+      <span class="x">En liten koreansk flicka äter från en tallrik</span> <span class="r">— 접시로 밥 먹는 어린 소녀</span><br>
+      <span class="x">Koreansk kvinna ammar sitt spädbarn stående på en gata</span><br>
+      &nbsp;&nbsp;<span class="r">— 길에 서서 아기에게 젖을 물린 여인</span><br>
+      <span class="x">En äldre koreansk man med käpp</span> <span class="r">— 지팡이 짚은 노인</span><br>
+      <span class="x">Civilbefolkning bland sönderbombade hus</span> <span class="r">— 폭격 맞은 집들 사이의 주민들</span><br>
+      <span class="x">En kvinnlig sydkoreansk soldat skyldrar gevär</span> <span class="r">— 총을 든 여군</span>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>전투 사진이 아닙니다.</b> <b>피난민 · 아이 · 노인 · 젖 먹이는 어머니</b>입니다.<br>
+      <b>스웨덴 사람이 본 것은 전선이 아니라 사람이었습니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      북한군 포로 사진도 있습니다 — <span class="mono">Nordkoreanska fångar bakom taggtråd</span>(철조망 뒤의 포로).<br>
+      호주·뉴질랜드 병사 사진까지 있고요. <b>참전 각국이 한 화면에 들어옵니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>북유럽박물관재단(Nordic Museum Foundation, 스톡홀름)</b> nomu_photo NMA 계열 — 검색어 <span class="mono">Koreakriget</span> <b>1,308건</b> · NMA0091332~NMA0094081 구간 확인</p>
+  </div>
+  <div class="foot"><span>2부 · 6-O 북유럽</span><span>35</span></div>
+  <aside class="nt"><b>제목만 천천히 읽으셔도 됩니다.</b> 「길에 서서 아기에게 젖을 물린 여인」에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-P 독일">
+  <div class="tag">6-P ① · 동독이 남긴 것</div>
+  <h2 class="sm">드레스덴 폐허에서 <span style="color:var(--mineral)">시위</span>가 있었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:15px;line-height:1.9">
+      <span class="x">Dresden. Trümmerstraßen im Zentrum —</span><br>
+      <span class="x">Massendemonstration gegen den US-Krieg in Korea, 1951</span><br>
+      <span class="r">드레스덴 도심 폐허 거리 — 한국에서의 미국 전쟁에 반대하는 대중시위, 1951</span><br><br>
+      <span class="x">Zwickau, Teilnehmer am Protestmeeting gegen den USA-Krieg in Korea</span><br>
+      <span class="r">츠비카우, 항의집회 참가자들</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>1951년 드레스덴입니다.</b> 도시가 아직 <b>폐허</b>인 채로 남아 있던 때죠 — 1945년 폭격의 잔해 위에서<br>
+      <b>한국전쟁 반대 집회</b>가 열렸습니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>동독 정부의 선전 맥락에서 찍힌 사진</b>으로 보입니다. 그대로 「여론」으로 읽으면 안 됩니다.<br>
+      <b>다만 「한국전쟁이 동독 거리의 구호가 되었다」는 사실 자체는 남습니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>독일 사진자료관(Deutsche Fotothek)</b> 및 중계 제공자 — 드레스덴 1951 시위 사진 다수 · 츠비카우 항의집회 · <b>산악사문서센터</b> 「Krieg in Korea! Der Frieden in Gefahr!」 · <b>촬영 경위·주최는 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-P 독일</span><span>36</span></div>
+  <aside class="nt"><b>「폐허 위에서 다른 전쟁을 반대했다」</b>는 대비가 강합니다. 다만 선전 맥락을 반드시 함께 말씀하십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-P 독일">
+  <div class="tag">6-P ③ · 그러다 이걸 발견했습니다</div>
+  <h2 class="sm">목록에 <span style="color:var(--oxide-lt)">번역 오류</span>가 박혀 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16px;line-height:1.9">
+      <span class="r">독일어 원문 —</span><br>
+      &nbsp;&nbsp;<span class="q">Dresden. <b>Trümmerstraßen</b> im Zentrum</span><br>
+      &nbsp;&nbsp;<span class="r">드레스덴. 도심의 <b>폐허가 된 거리</b></span><br><br>
+      <span class="r">같은 사진의 영어 제목 —</span><br>
+      &nbsp;&nbsp;<span class="x">Dresden. <b>Crimson streets</b> in the center</span><br>
+      &nbsp;&nbsp;<span class="r">드레스덴. 도심의 <b>진홍빛 거리</b></span>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b><span class="mono">Trümmer</span>는 「잔해·폐허」입니다.</b> <span class="mono">Crimson</span>(진홍빛)이 아닙니다.<br>
+      <b>기계가 잘못 옮긴 것이 그대로 목록에 올라갔습니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>3부에서 기계번역이 어떻게 실패하는지 보여드렸죠.</b> 그건 제가 해본 실험이었습니다.<br>
+      <b>이건 실제 목록에 박혀 있는 것입니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>폐허가 진홍빛이 되면</b> — 1945년 폭격의 잔해 위에서 열린 집회가, <b>그냥 붉은 거리의 집회</b>가 됩니다.<br>
+      <b>사진은 그대로인데 뜻이 달라집니다.</b>
+    </div>
+    <p class="src">확인 · 동일 사진이 <b>여러 제공자</b>를 통해 등재되며, 일부는 독일어 원제, 일부는 <b>오역된 영어 제목</b>으로 노출 · <span class="mono">Trümmer</span> = 잔해·폐허 · <b>오역 발생 지점은 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-P 독일</span><span>37</span></div>
+  <aside class="nt"><b>3부의 AI 실험과 반드시 연결하십시오.</b> “제가 만든 예가 아니라 실제 목록에 있는 것”이 핵심입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-Q 동유럽">
+  <div class="tag">6-Q ① · 제목만 읽어도</div>
+  <h2 class="sm">각국이 <span style="color:var(--mineral)">북한을 돕고</span> 있었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14.5px;line-height:1.85">
+      <span class="x">Aid to Korea</span> · <span class="x">Aid to North Korea</span> <span class="r">— 한국 원조 · 북한 원조</span><br>
+      <span class="x">Collections for Korea</span> · <span class="x">Collection for North Korea</span> <span class="r">— 모금</span><br>
+      <span class="x">Czechoslovak Help to Korea</span> <span class="r">— 체코슬로바키아의 지원</span><br>
+      <span class="x">2000 CSR Automobile nach Korea</span> <span class="r">— 체코 자동차 2,000대</span><br>
+      <span class="x">Friendship-Present for Korea</span> <span class="r">— 우호 선물</span><br>
+      <span class="x">Pay-Deductions for Korea</span> <span class="r">— <b>급여 공제</b></span><br>
+      <span class="x">Blood Flown to Korea?</span> <span class="r">— <b>혈액 공수</b></span><br>
+      <span class="x">Polish-Korea Report</span> <span class="r">— 폴란드 보고</span><br>
+      <span class="x">The "Korea Stamp" and "Korea Week" in a Budapest Factory</span><br>
+      &nbsp;&nbsp;<span class="r">— 부다페스트 공장의 <b>「한국 우표」와 「한국 주간」</b></span>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>「급여 공제」를 보십시오.</b> 노동자 월급에서 떼어 <b>한국으로 보냈다</b>는 뜻입니다.<br>
+      <b>부다페스트 공장에는 「한국 주간」이 있었고요.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>동유럽 노동자들의 일상에 한국이 들어와 있었습니다.</b> 우리는 잘 모르는 이야기죠.
+    </div>
+    <p class="src">근거 · Europeana · <b>열린사회아카이브(Open Society Archives, 중앙유럽대학·부다페스트)</b> 10891_osa 계열 <b>335건</b> — <b>내용 미확인, 제목만</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-Q 동유럽</span><span>38</span></div>
+  <aside class="nt"><b>「급여 공제」와 「한국 주간」</b>을 천천히 읽으십시오. 청중이 가장 놀라는 대목이 될 겁니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-B 기관과 분류">
+  <div class="tag">🇯🇵 헌정자료실 — 뜻밖의 보고(寶庫)</div>
+  <h2 class="sm">총독을 지낸 사람의 <span style="color:var(--mineral)">일기와 편지</span>가 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>설치</b></td><td><b>1949년</b> — 막말·메이지유신 이후 정치사료 수집 목적<br><span style="font-size:13px;color:var(--ink-35)">1938년 귀족원·중의원의 헌법제정 50주년 사업이 전쟁으로 중단됐던 것을 이어받음</span></td></tr>
+        <tr><td><b>현재 형태</b></td><td>1986년 <b>구 헌정자료실 + 현대정치사자료실</b> 통합</td></tr>
+        <tr><td><b>무엇이</b></td><td>정치가·군인·관료·실업가가 <b>개인적으로 소장하던 일기 · 서한 · 집무용자료 · 메모</b><br>원자료 + <b>마이크로필름 · 마이크로피슈</b>(1매 약 90컷)</td></tr>
+        <tr><td><b>정리 방식</b></td><td><b>구 소장자별</b>로 구분 — 주제별이 아닙니다</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>마지막 줄이 핵심입니다.</b> <b>‘조선’이라는 서랍이 없습니다.</b> 사람 이름으로 정리돼 있으니까요.<br>
+      <b>조선총독부 학무국장을 지낸 사람의 문서철</b>을 찾아야 조선 기록이 나옵니다 — <b>5층(인명)과 7층(귀속)이 겹칩니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      실제로 이 자료실을 쓴 연구가 있습니다 — <b>「일본 국회도서관 헌정자료실 및 공공문서관 소장 이왕가 관련 문서의 현황과 연구」</b>(<a class="rl" href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001870503" target="_blank" rel="noopener">이승엽, 『藏書閣』 31, 2014</a>).<br>
+      수상·원로 · 궁내성·추밀원 관계자 · <b>조선총독을 비롯한 조선통치 관계자</b>의 개인 문서에서 이왕가 기술을 찾아낸 연구입니다.
+    </div>
+    <p class="src">출처 · 국사편찬위 『해외사료총서』 일본편 <b>헌정자료실</b> 해제 · <a class="rl" href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001870503" target="_blank" rel="noopener">이승엽(2014) 『藏書閣』 31, 80–106쪽</a> · 미야기현·톳토리현 공문서관 사례 포함</p>
+  </div>
+  <div class="foot"><span>2부 · 6-B 기관과 분류</span><span>39</span></div>
+  <aside class="nt"><b>“사람 이름으로 정리된 아카이브”</b>는 시민에게 낯선 개념입니다. 천천히 설명하시고, 5층과 연결하십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-B 기관과 분류">
+  <div class="tag">🇰🇷 국내 소장 지도 ①</div>
+  <h2 class="sm">기관마다 가져온 것이 다릅니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>기관</th><th>무엇을 갖고 있나</th></tr></thead>
+      <tbody>
+        <tr><td><b>국가기록원</b></td><td><b>관문서의 중심 소장처</b> — 총독부기록물 CJA 계열</td></tr>
+        <tr><td><b>국사편찬위원회</b></td><td>고문서 · <b>NARA의 한국관계 문서</b></td></tr>
+        <tr><td><b>국가보훈부</b><br><span style="font-size:13px;color:var(--ink-35)">당시 국가보훈처</span></td><td><b>독립운동 관계 자료</b></td></tr>
+        <tr><td><b>외교안보연구원</b></td><td>한국 외무부 자료 · <b>미국 외교문서</b></td></tr>
+        <tr><td><b>통일원 자료실</b></td><td><b>북한 노획문서 소장처</b></td></tr>
+        <tr><td><b>국회도서관</b></td><td>의정 관계 자료 · <b>미 국무부 문서</b></td></tr>
+        <tr><td><b>서울대학교 도서관</b></td><td>고문서 · 공간(公刊)자료 중심</td></tr>
+        <tr><td><b>국립중앙도서관</b></td><td><b>해방 직후 정기간행물</b> 등 국내자료</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>‘북한 노획문서’를 보십시오.</b> 8층에서 본 <b>NARA RG 242 〈선별노획문서〉</b>의 국내 대응처입니다. — <b>워싱턴까지 안 가셔도 됩니다.</b>
+    </div>
+    <p class="src">출처 · 국사편찬위원회 『해외사료총서』 「Ⅴ. 정리와 활용을 위하여」 — 한국현대사 관련 자료 소장 기관 개관</p>
+  </div>
+  <div class="foot"><span>2부 · 6-B 기관과 분류</span><span>40</span></div>
+  <aside class="nt"><b>시민에게 가장 실용적인 한 장입니다.</b> “해외 아카이브는 어렵다”는 부담을 여기서 덜어주십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-C 기록 해부">
+  <div class="tag">기록 해부 ② · 일본</div>
+  <h2 class="sm">『불령단관계잡건』 — 감시가 만든 사료</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>정식 제목</b></td><td>不逞團關係雜件 — 朝鮮人의 部 — 在滿洲의 部</td></tr>
+        <tr><td><b>제목의 뜻</b></td><td><b>‘불령(不逞)’ = 말을 듣지 않는.</b> 일제가 붙인 말입니다</td></tr>
+        <tr><td><b>만든 곳</b></td><td>일본 외무성 — <b>재외 한인 감시 목적</b></td></tr>
+        <tr><td><b>구조</b></td><td>‘조선인의 부’ 아래 <b>지역별</b>로 나뉨 — 재만주 · 재시베리아 · 재상해 등</td></tr>
+        <tr><td><b>담긴 것</b></td><td>독립운동 단체 동향 · 인물 · <b>선언문 원본</b></td></tr>
+        <tr><td><b>대표 수록</b></td><td><b>「조선혁명선언」(1923.1)</b> — 신채호가 쓴 의열단 선언</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:18px">
+      <b>감시하려고 모은 것이 오늘 1차 사료가 되었습니다.</b> 일제가 베껴 보관하지 않았다면 「조선혁명선언」 원본은 남지 않았을 수도 있습니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>검색어는 <span class="mono">不逞團關係雜件</span>입니다.</b> ‘의열단’으로도 ‘조선혁명선언’으로도 이 철에는 닿지 못합니다 — <b>가해자가 붙인 제목으로 찾아야 하는 기록.</b>
+    </div>
+    <p class="src">출처 · 『불령단관계잡건 – 조선인의 부 – 재만주의 부』 36, <b>일본 외무성 외교사료관 소장</b> (<a class="rl" href="https://contents.history.go.kr/mobile/mid/hm_120_0040?tabId=e" target="_blank" rel="noopener">국사편찬위원회 「사료로 본 한국사」</a> 수록) · JACAR 레퍼런스코드 <b>B</b>로 시작</p>
+  </div>
+  <div class="foot"><span>2부 · 6-C 기록 해부</span><span>41</span></div>
+  <aside class="nt"><b>강연에서 가장 서늘한 대목입니다.</b> “감시 기록이 곧 독립운동 기록”이라는 역설 — 한 박자 쉬고 넘어가십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-D 이웃의 기록">
+  <div class="tag">🇰🇿 기록 ① · 한글 신문</div>
+  <h2 class="sm">국경 밖에서 68년간 한글로 찍은 신문이 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:25px;line-height:1.7;text-align:center;margin:4px 0 18px">
+      선봉 <span style="color:var(--mineral)">→</span> 레닌기치 <span style="color:var(--mineral)">→</span> 고려일보
+    </div>
+    <table class="sm">
+      <thead><tr><th>시기</th><th>제호</th><th>어디서</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>1923.3.1</b></td><td><b>『선봉』</b> — 한글 <b>가로쓰기</b> 신문으로 창간</td><td>블라디보스토크</td></tr>
+        <tr><td class="c"><b>1938.5.15</b></td><td><b>『레닌기치』</b> 창간호 — <b>순한글</b></td><td>카자흐스탄 크질오르다</td></tr>
+        <tr><td class="c">~1990.12.31</td><td>주 6회 일간 · 전 소련에서 <b>유일하게 구독 가능한 한글 신문</b></td><td>지사 — 타슈켄트·크질오르다·두샨베·비슈케크</td></tr>
+        <tr><td class="c"><b>1991.5~</b></td><td><b>『고려일보』</b>(Корё ильбо)</td><td>알마티 — <b>지금도 발간</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>창간 경위가 기록으로 남아 있습니다.</b> 강제이주 직후 『선봉』 편집진 중 <b>유일한 생존자 황동훈</b>이 우즈베키스탄 공산당에 발행을 건의했으나 거절당했고, <b>엄사일</b>이 카자흐스탄 크질오르다 지역 공산당에 다시 건의해 <b>군(郡) 단위 수준으로 허가</b>가 났습니다.
+    </div>
+    <p class="src">출처 · <a class="rl" href="https://encykorea.aks.ac.kr/Contents/Item/E0017241" target="_blank" rel="noopener">한국민족문화대백과사전 「레닌기치」</a> · 세계한민족문화대전 · 편집국·당생활선전부·농업부·문화문예부·국제보도부·공업부 등 <b>60여 명 체제</b> · 주필 노겐치 · 부주필 윤수찬</p>
+  </div>
+  <div class="foot"><span>2부 · 6-D 이웃의 기록</span><span>42</span></div>
+  <aside class="nt"><b>“유일한 생존자”라는 말에 한 박자 두십시오.</b> 편집진이 어떻게 됐는지를 그 한 단어가 말해줍니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-D 이웃의 기록">
+  <div class="tag">🇰🇿 기록 ③ · 무대가 없던 극장</div>
+  <div class="body">
+    <div class="say lg">
+      무대가 없었습니다.<br>
+      <span>트럭 짐칸을 간이 무대로 삼아</span><br>
+      집단농장을 순회하며 공연했습니다.
+    </div>
+    <p class="sub" style="margin-top:30px;font-size:18px">
+      연해주에서 중앙아시아로 강제이주당한 고려인들의 콜호즈를 <b style="color:#F1F1EC">고려극장</b>이 돌았습니다. 그 기록이 『레닌기치』 지면에 남아 있습니다.<br><br>
+      <b style="color:#F1F1EC">그리고 지금도 알마티에 있습니다.</b> 세계에서 유일한 <b style="color:#F1F1EC">한국어 극장</b>입니다.
+    </p>
+    <p class="src">출처 · <a class="rl" href="https://www.nahf.or.kr/web/portal/webzine/774/65144" target="_blank" rel="noopener">동북아역사재단 웹진 「카자흐스탄 알마티에서 만난 고려극장」</a> — 『레닌기치』 보도 기반 · 2014년 현지 확인</p>
+  </div>
+  <div class="foot"><span>2부 · 6-D 이웃의 기록</span><span>43</span></div>
+  <aside class="nt"><b>강연에서 가장 감정이 실리는 대목입니다.</b> 천천히 읽으시고, “지금도 있습니다”에서 한 번 쉬십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-D 이웃의 기록">
+  <div class="tag">6-D · 그런데 반전이 하나 있습니다</div>
+  <div class="body">
+    <div class="say lg">
+      조선총독부가 만든 기록의 상당수는<br>
+      <span>일본이 아니라 한국에 있습니다.</span>
+    </div>
+    <p class="sub" style="margin-top:32px;font-size:19px">
+      총독부 <b style="color:#F1F1EC">문서과</b>가 보관하던 자료가 <b style="color:#F1F1EC">미군정을 거쳐 한국 정부로 인수</b>되었고, <b style="color:#F1F1EC">1969년 정부기록보존소</b>(현 국가기록원) 설치와 함께 이관됐습니다.
+    </p>
+    <p class="src">출처 · <b><a class="rl" href="https://www.archives.go.kr/next/newsearch/searchGuideDetail.do?guideSeq=441" target="_blank" rel="noopener">국가기록원 기록물 검색가이드</a></b> — “총독부기록물은 조선총독부 문서과에서 보관하던 자료를 미군정을 거쳐 한국 정부가 인수한 뒤, 1969년 정부기록보존소가 설치되면서 이관된 기록물과 이후 중앙·지방행정기관에서 수집된 기록물로 구성”</p>
+  </div>
+  <div class="foot"><span>2부 · 6-D 이웃의 기록</span><span>44</span></div>
+  <aside class="nt"><b>강연에서 가장 의외성 있는 대목입니다.</b> 청중은 “총독부 기록 = 일본에 있다”고 생각합니다. 여기서 <b>국가기록원 소속으로서 말할 수 있는 자리</b>가 다시 한 번 열립니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-E 반출과 환수">
+  <div class="tag">6-E ② · 또 다른 경로</div>
+  <h2 class="sm">이토 히로부미가 ‘대출’해 간 책 938책</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>시기</th><th>무슨 일이</th></tr></thead>
+      <tbody>
+        <tr><td class="c">통감부 시기</td><td>이토 히로부미가 <b>‘대출’ 형식</b>으로 조선 책을 반출</td></tr>
+        <tr><td class="c"><b>1911.5</b></td><td>궁내성이 총독부에 공문 — <b>“대출 도서를 완전히 양도해 달라”</b></td></tr>
+        <tr><td class="c">—</td><td>양도 요청 사유 ① <b>이왕공족실록 편찬 참고자료</b> ② <b>일본 제실도서에 없는 책 보완</b></td></tr>
+        <tr><td class="c">—</td><td>총독부 회신 — <b>“24종 200책은 양도 가능, 나머지는 총독부에도 필요”</b></td></tr>
+        <tr><td class="c"><b>2011</b></td><td>환수 — <b>66종 938책</b>이 이토 반출분</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:18px">
+      <b>‘대출’이 100년 만에 반환됐습니다.</b> 그리고 그 대출과 양도 협의가 <b>전부 공문으로 남아 있습니다</b> — 언제, 누가, 무슨 이유로 요청했고 어떻게 답했는지까지요.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>흩어진 채 돌아온 책도 있습니다.</b> 『영남인물고(嶺南人物考)』는 <b>2011년 환수 7책 + 규장각 기존 소장 10책</b>이 합쳐져야 완질이 됩니다.
+    </div>
+    <p class="src">출처 · <a class="rl" href="https://www.cha.go.kr/cop/bbs/selectBoardArticle.do?nttId=30643&bbsId=BBSMSTR_1008&mn=NS_01_09_01" target="_blank" rel="noopener">국가유산청 「일본 궁내청에서 환수된 한국 고도서」</a> — 1911.5 궁내성 공문 및 조선총독부 회신 근거</p>
+  </div>
+  <div class="foot"><span>2부 · 6-E 반출과 환수</span><span>45</span></div>
+  <aside class="nt"><b>“대출”이라는 단어에 힘을 주십시오.</b> 반납 없는 대출이 100년 갔다는 사실이 이 슬라이드의 핵심입니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-F 해외사료총서">
+  <div class="tag">6-F ③ · 러시아 편</div>
+  <h2 class="sm">러시아 문서보관소는 이렇게 나뉩니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>약칭</th><th>기관</th><th>총서에 실린 목록</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><b>ЦАМО</b></td><td>러시아 <b>국방부 중앙문서보관소</b></td><td>한국 관련 자료 목록 <b>Ⅰ(1945년 이전)</b> · <b>Ⅱ(1946년)</b><br>소련군정문서 · 남조선 정세 보고서(1946~47)</td></tr>
+        <tr><td class="k"><b>РГАСПИ</b></td><td>러시아 <b>국립 사회정치사 문서보관소</b></td><td>한국 관련 자료 목록 Ⅰ(1947년 이전)<br><b>북한 인물 자료 Ⅰ·Ⅱ·Ⅲ</b></td></tr>
+        <tr><td class="k"><b>ГАРФ</b></td><td>러시아국립문서보관소</td><td>(6-B에서 본 강제이주 계통)</td></tr>
+        <tr><td class="k"><b>ГАХК</b></td><td>하바롭스크주국립문서보관소</td><td>(집행 현장 기록)</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:18px">
+      <b>앞서 두 곳만 말씀드렸는데, 실제로는 넷 이상입니다.</b> 그리고 <b>‘해방 직후 한반도 북부 공업 상황에 대한 소련 민정청의 조사 보고’</b> 같은 문서까지 번역돼 실려 있습니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>번역·역주·탈초까지 돼 있습니다.</b> 필사문서 탈초를 러시아 연구자가 맡고, 번역을 한국 연구자가 한 권도 있습니다 — <b>키릴 필기체를 못 읽어도 읽을 수 있다는 뜻입니다.</b>
+    </div>
+    <p class="src">출처 · <a class="rl" href="https://db.history.go.kr/diachronic/level.do?itemId=fs&types=o&tabType=LEVEL_VALUE" target="_blank" rel="noopener">『해외사료총서』</a> 러시아 관련 권차 — 역주·해제 전현수 · 필사문서탈초 세르게이 먀낀꼬프, 빅또르 깐드라쉰 · 번역 전현수·김규종·강인구·기광서 · 교열 이재훈</p>
+  </div>
+  <div class="foot"><span>2부 · 6-F 해외사료총서</span><span>46</span></div>
+  <aside class="nt"><b>“키릴 필기체를 못 읽어도 된다”</b>가 시민에게 가장 중요한 정보입니다. 6-A에서 심어둔 언어 장벽을 여기서 낮춰줍니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-F 해외사료총서">
+  <div class="tag">6-F ⑥ · 먼저 간 사람들 — 연구문헌</div>
+  <h2 class="sm">논문 각주가 가장 빠른 지름길입니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>문헌</th><th>연도</th><th>무엇을 얻나</th></tr></thead>
+      <tbody>
+        <tr><td><b>「시베리아철도와 고려인들의 이주과정」</b><br><span style="font-size:13px;color:var(--ink-35)">스탈린시대의 강제이주를 중심으로</span></td><td class="c">2006</td><td><b>러시아 문서보관소 참조코드</b>가 각주에</td></tr>
+        <tr><td><b>「‘전면적 집단화’ 시기 러시아 연해주 수청(水淸) 지방 한인농촌사회의 제문제」</b></td><td class="c">2008</td><td><b>마을 단위 사료</b> 소재</td></tr>
+        <tr><td>「연해주 한민족의 경제활동과 삼각협력」</td><td class="c">2012</td><td>현지 통계·자료 계통</td></tr>
+        <tr><td><b>『현대 고려인 인물 연구』</b></td><td class="c">2022</td><td><b>인명 대조</b> — 5층의 해법</td></tr>
+        <tr><td>『고려인문학』 제1~3권</td><td class="c">2013</td><td>『레닌기치』 문예면 수록작</td></tr>
+        <tr><td>『Colors of Arirang』 — 중앙아시아·시베리아·연해주·사할린</td><td class="c">2017</td><td>현지 답사 기록</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>제가 3부에서 “러시아 자료는 논문 각주에서 참조코드를 얻으라”고 말씀드렸죠.</b> 그 각주들이 <b>이 문헌들에 있습니다.</b><br>
+      전부 <b>국립중앙도서관에서 검색됩니다</b> — 상당수는 온라인으로 열립니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>순서를 다시 정리하면</b> — <b>①</b> 국내 논문에서 <span class="mono">ф–оп–д</span> 참조코드를 얻고 → <b>②</b> 그 코드로 현지 문서보관소에 문의하거나 → <b>③</b> 이미 번역된 『해외사료총서』를 먼저 확인.
+    </div>
+    <p class="src">확인 · <a class="rl" href="https://www.nl.go.kr/NL/contents/search.do" target="_blank" rel="noopener">국립중앙도서관</a> 검색 <span class="mono">고려인 강제이주 연해주</span> <b>8건</b> · 학위논문·학술기사·단행본 혼재 · <b><a class="rl" href="https://db.history.go.kr/diachronic/level.do?itemId=fs&types=o&tabType=LEVEL_VALUE" target="_blank" rel="noopener">db.history.go.kr</a>·국가기록원 쪽은 같은 검색어로 0건</b> — 연구문헌은 도서관 쪽에 있습니다</p>
+  </div>
+  <div class="foot"><span>2부 · 6-F 해외사료총서</span><span>47</span></div>
+  <aside class="nt"><b>“어디서 시작하나”에 대한 가장 현실적인 답입니다.</b> 아카이브보다 <b>도서관이 먼저</b>인 경우가 많습니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-G 우리가 만든 해답">
+  <div class="tag">6-G ④ · 8층 — 우리 식별자</div>
+  <h2 class="sm">참조코드가 스스로 내력을 말합니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="idx"><i class="g1">2022</i><i class="g0">-</i><i class="g2">US</i><i class="g0">-</i><i class="g3">02</i><i class="g0">-</i><i class="g4">AV</i><i class="g0">-D-00207</i></div>
+    <div class="legend">
+      <div class="row"><span class="sw g1"></span><div><b>2022</b> — <b>수집연도.</b> 생산연도가 아닙니다</div></div>
+      <div class="row"><span class="sw g2"></span><div><b>US</b> — 수집 국가</div></div>
+      <div class="row"><span class="sw g3"></span><div><b>02</b> — 일련</div></div>
+      <div class="row"><span class="sw g4"></span><div><b>AV</b> — <b>매체.</b> 시청각</div></div>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>오늘 본 어떤 식별자보다 많은 정보를 담고 있습니다.</b> NAID는 아무 뜻이 없었고, 895.00은 주제를 담았는데, 이건 <b>수집연도·국가·매체를 한꺼번에</b> 말해줍니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>주의 한 가지.</b> 앞의 <b>2022는 수집한 해</b>지 <b>만들어진 해가 아닙니다.</b> 1950년 자료가 2022-로 시작할 수 있습니다 — <b>연대로 찾으실 땐 생산일 필드를 쓰셔야 합니다.</b>
+    </div>
+    <p class="src">형식 · <span class="mono">[수집연도]-[국가]-[일련]-[매체]-[구분]-[번호]</span> · 상세 URL <span class="mono">/searchDetail.do?archRfcd=&lt;코드&gt;</span>로 <b>안정적 인용 가능</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-G 우리가 만든 해답</span><span>48</span></div>
+  <aside class="nt">8-A(식별자 해부)의 마지막 사례이자 <b>가장 잘 설계된 예</b>입니다. “우리도 이렇게 만들 수 있다”로 연결하십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-G 국내 아카이브">
+  <div class="tag">6-G′ ③ · 그리고 이 기능</div>
+  <h2 class="sm">이제 <span style="color:var(--mineral-lt)">시민이 직접 만듭니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>필사</h3><ul>
+        <li>손으로 쓰인 자료를</li>
+        <li>이용자가 <b>옮겨 적는</b> 기능</li>
+        <li class="mono" style="margin-top:8px;color:var(--mineral-lt)">9층을 시민이 넘는 것</li>
+      </ul></div>
+      <div class="card"><h3>이용자 아카이브</h3><ul>
+        <li>이용자가 <b>자료 구축 과정에</b></li>
+        <li><b>직접 참여</b></li>
+        <li class="mono" style="margin-top:8px;color:var(--mineral-lt)">목록을 함께 만드는 것</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>「필사」를 보십시오.</b> 9층에서 말씀드렸죠 — <b>손으로 쓴 것은 기계가 못 읽습니다.</b><br>
+      <b>그래서 사람이 읽어 옮기는 겁니다. 누구나 할 수 있고요.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      오늘 제목이 <b>「누구나 발굴자가 된다」</b>였습니다.<br>
+      <b>이미 그렇게 만들어 둔 곳이 있습니다.</b>
+    </div>
+    <p class="src">근거 · 6·25전쟁 아카이브 서비스 플랫폼 — 안내·검색·연구·참여·연계 5개 대주제 13개 중주제 · <b>「필사」·「이용자 아카이브」</b> 기능 · <b>6·25전쟁 전투정보 검색</b> · 학예사 기획 「아카이브 전시」</p>
+  </div>
+  <div class="foot"><span>2부 · 6-G 국내 아카이브</span><span>49</span></div>
+  <aside class="nt"><b>5부로 넘어가는 가장 좋은 다리입니다.</b> “이미 그렇게 만들어 둔 곳이 있습니다”에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-S 이탈리아 영상">
+  <div class="tag">6-S ② · 그리고 이 한 편</div>
+  <h2 class="sm">이탈리아 적십자도 <span style="color:var(--mineral-lt)">한국에</span> 있었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:20px;line-height:1.6;margin:6px 0 20px">
+      <span style="color:var(--mineral-lt)">The activity of the Italian red cross in Korea</span><br>
+      <span style="font-size:16px;color:var(--ink-60)">1952</span>
+    </div>
+    <div class="note warn">
+      <b>앞에서 스웨덴 야전병원을 보셨죠.</b> <b>이탈리아 적십자도 한국에 있었습니다.</b><br>
+      그리고 그 활동이 <b>극장 뉴스영화로 이탈리아 전역에 상영</b>됐습니다.
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>앞서 에스토니아 해양박물관에서 본 것을 기억하십니까.</b><br>
+      1904년 제물포 해전에서 다친 바랴크호 수병을 그린 <b>이탈리아 적십자</b> 삽화였죠.<br>
+      <b>1904년과 1952년, 같은 이름이 두 번 나옵니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>다만 이번에도 제목만 확인했습니다.</b> 어디에 몇 명이 있었는지는 모릅니다.<br>
+      <b>국내에 이탈리아 적십자 관련 연구가 있는지부터 보셔야 합니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · 치네치타 루체 <b>euscreenXL_IL5000040143</b>(1952) — <b>영상 내용·활동 규모 미확인</b> · 대조: 에스토니아 해양박물관 소장 1904년 바랴크호 부상 수병 삽화(이탈리아 적십자)</p>
+  </div>
+  <div class="foot"><span>2부 · 6-S 이탈리아 영상</span><span>50</span></div>
+  <aside class="nt"><b>1904년과 1952년을 연결하는 순간</b>이 이 구간의 핵심입니다. 앞 슬라이드를 되짚으며 말씀하십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-T 스위스">
+  <div class="tag">6-T ① · 파견의 전 과정</div>
+  <h2 class="sm">회의록부터 <span style="color:var(--mineral)">인원 감축</span>까지</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14px;line-height:1.85">
+      <span class="x">Séances du Conseil fédéral des 3 et 10 juillet 1950</span><br>
+      &nbsp;&nbsp;<span class="r">— 1950년 7월 3일·10일 연방각의 <b>회의</b> (개전 직후)</span><br>
+      <span class="x">Betrifft: Neutrale Militärmission nach Korea</span><br>
+      &nbsp;&nbsp;<span class="r">— 「한국으로 보낼 중립국 군사사절단에 관하여」</span><br>
+      <span class="x">Die schweizerische Mitwirkung bei der Durchführung des Waffenstillstandes in Korea</span><br>
+      &nbsp;&nbsp;<span class="r">— 정전 이행에 대한 스위스의 참여</span><br>
+      <span class="x">Bestand der Schweizerischen Delegation in der Neutralen Überwachungskommission in Panmunjo…</span><br>
+      &nbsp;&nbsp;<span class="r">— <b>판문점 중립국감독위원회 스위스 대표단 인원 현황</b></span><br>
+      <span class="x">Neutrale Überwachungskommission in Korea; Reduktion der Mannschaftsbestände</span><br>
+      &nbsp;&nbsp;<span class="r">— <b>인원 감축</b>, 2차 협상</span>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>보내기로 정하고 → 보내고 → 줄이는 것까지</b> 서류가 이어집니다.<br>
+      <b>한 나라가 남의 전쟁에 관여하기로 결정하는 과정 전체</b>가 남아 있는 겁니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>그리고 스위스 대표단은 지금도 판문점에 있습니다.</b> 1953년부터요.<br>
+      <b>이 서류가 그 시작입니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>스위스 연방문서보관소(Swiss Federal Archives, Bern)</b> — 검색어 <span class="mono">Swiss Federal Archives Corée</span> <b>132건</b> · <b>제목만 확인, 내용 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-T 스위스</span><span>51</span></div>
+  <aside class="nt"><b>「지금도 판문점에 있습니다」</b>에서 한 박자 쉬십시오. 1953년 서류와 오늘이 이어지는 순간입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-U 네덜란드">
+  <div class="tag">6-U ① · 떠남과 돌아옴</div>
+  <h2 class="sm">공항 · 훈련장 · 항구</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14px;line-height:1.85">
+      <span class="x">Aankomst Korea-vrijwilligers op Schiphol</span> <span class="r">(1951)</span><br>
+      &nbsp;&nbsp;<span class="r">— 스히폴 공항 도착</span><br>
+      <span class="x">Generaal Calmeyer bij de Korea-vrijwilligers op oefenterrein Waalsdorp</span><br>
+      &nbsp;&nbsp;<span class="r">— 발스도르프 <b>훈련장</b></span><br>
+      <span class="x">Legerpredikant Ds. Meerburg met Korea-vrijwilligers van Schiphol naar Korea</span><br>
+      &nbsp;&nbsp;<span class="r">— <b>군종목사</b>가 배웅 · <b>9장 연속</b></span><br>
+      <span class="x">Korea-vrijwilligers met de Zuiderkruis op weg naar een haven in Korea</span><br>
+      &nbsp;&nbsp;<span class="r">— 「자위더크뢰이스」호로 한국의 항구로</span><br>
+      <span class="x">Pakketjes voor Korea-vrijwilligers … Hr. Ms. "Van Ga…"</span><br>
+      &nbsp;&nbsp;<span class="r">— <b>소포</b>를 군함에 실어 보냄</span><br>
+      <span class="x">Aankomst Korea-vrijwilligers (gewonden) te Rotterdam</span><br>
+      &nbsp;&nbsp;<span class="r">— <b>부상자</b>가 로테르담에 도착</span>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>마지막 줄을 보십시오 — 「부상자」입니다.</b><br>
+      <b>보내는 사진과 돌아오는 사진이 같은 목록에</b> 있습니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>군종목사 배웅 사진만 9장 연속입니다.</b> 한 장면을 여러 각도로 찍은 거죠 — <b>옆 훑기가 통할 자리입니다.</b>
+    </div>
+    <p class="src">근거 · Europeana · <b>네덜란드 국립문서보관소(National Archives of the Netherlands)</b> archief.nl 사진 계열 · <b>국제사회사연구소</b>(1951 스히폴) · <b>네덜란드 영상음향연구소</b> — 검색어 <span class="mono">Korea vrijwilligers</span> <b>130건</b> · <b>제목만 확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-U 네덜란드</span><span>52</span></div>
+  <aside class="nt"><b>「보내는 사진과 돌아오는 사진이 같은 목록에」</b>에서 잠시 멈추십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-U 네덜란드">
+  <div class="tag">6-U ② · 그런데 이 두 줄</div>
+  <h2 class="sm">수리남과 인도네시아에서 <span style="color:var(--mineral-lt)">왔습니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:17px;line-height:1.9">
+      <span class="x">Korea-vrijwilligers uit <b>Suriname</b> op Schiphol</span><br>
+      &nbsp;&nbsp;<span class="r">— 수리남에서 온 한국 지원병, 스히폴 공항</span><br><br>
+      <span class="x">Aankomst Korea vrijwilligers uit <b>Indonesië</b></span><br>
+      &nbsp;&nbsp;<span class="r">— 인도네시아에서 온 한국 지원병 도착</span>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>수리남은 남미, 인도네시아는 동남아입니다.</b> 둘 다 <b>당시 네덜란드의 식민지·자치령</b>이었죠.
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>「네덜란드군」이라고 하면 유럽 사람만 떠올리게 됩니다.</b> 그런데 제목이 다르게 말합니다.<br>
+      <b>남미와 동남아에서 온 사람들이 한국에 왔습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>다만 사진을 보지 않았습니다.</b> 몇 명인지, 어떤 처지였는지, 왜 지원했는지 — <b>아무것도 모릅니다.</b><br>
+      <b>제목 두 줄이 전부입니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>이건 우리가 찾아야 할 이야기입니다.</b> 참전국 명단에는 「네덜란드」한 줄로만 적히니까요.<br>
+      <b>명단이 지운 것을 사진 제목이 남겼습니다.</b>
+    </div>
+    <p class="src">근거 · 네덜란드 국립문서보관소 — 「Korea-vrijwilligers uit <b>Suriname</b> op Schiphol」 · 「Aankomst Korea vrijwilligers uit <b>Indonesië</b>」 · <b>이미지·인원·경위 전부 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-U 네덜란드</span><span>53</span></div>
+  <aside class="nt"><b>오늘 발굴에서 가장 뜻밖의 한 장입니다.</b> 「명단이 지운 것을 사진 제목이 남겼습니다」 — 천천히.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-U 네덜란드">
+  <div class="tag">6-U′ ① · 순서를 지켰더니</div>
+  <h2 class="sm">사진 제목의 <span style="color:var(--mineral)">한 낱말</span>이 열쇠였습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:15.5px;line-height:1.9">
+      <span class="r">유러피아나 제목에 이렇게 적혀 있었습니다 —</span><br>
+      &nbsp;&nbsp;<span class="x">Aankomst van Nederlandse Korea-vrijwilligers</span><br>
+      &nbsp;&nbsp;<span class="x">(<b>Van Heutsz</b>-stoottroepers) op Schiphol</span> <span class="r">(1951)</span>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b><span class="mono">Van Heutsz</span>가 부대 이름입니다.</b> <b>판 회츠 연대</b>죠.<br>
+      1950년 7월 1일 창설돼 한국전쟁에 참전했고, <b>지금도 운용 중</b>입니다.
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>그리고 이 이름은 사람 이름입니다.</b> <b>판 회츠(J. B. van Heutsz)</b> — <b>네덜란드령 동인도 총독</b>이었습니다.<br>
+      <b>인도네시아를 지배한 사람의 이름을 딴 부대</b>가 한국에 온 겁니다.
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>제가 「국내 연구부터 보라」고 말씀드렸죠.</b> 이번엔 지켰고, <b>바로 나왔습니다.</b><br>
+      <b>사진 제목의 낯선 낱말 하나를 그냥 넘기지 않은 것</b>이 전부였습니다.
+    </div>
+    <p class="src">확인 · <a class="rl" href="https://ko.wikipedia.org/wiki/%ED%8C%90_%ED%9A%8C%EC%B8%A0_%EC%97%B0%EB%8C%80" target="_blank" rel="noopener">위키백과 「판 회츠 연대」</a> — 네덜란드 왕립육군 보병연대, <b>1950년 7월 1일 창설</b>, 이름은 <b>네덜란드령 동인도 총독 J. B. 판 회츠</b>에서 유래 · 현재도 운용(아프가니스탄 ISAF 참가)</p>
+  </div>
+  <div class="foot"><span>2부 · 6-U 네덜란드</span><span>54</span></div>
+  <aside class="nt"><b>「낯선 낱말 하나를 그냥 넘기지 않은 것」</b>이 핵심입니다. 4부 시연에서 그대로 재현하실 수 있습니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-V 명단이 지운 것">
+  <div class="tag">6-V ③ · 오늘 세 번 나온 이야기</div>
+  <div class="body">
+    <div class="say lg">
+      명단은 <span>한 줄</span>이지만<br>
+      사람은 <span>한 사람씩</span>입니다.
+    </div>
+    <table class="sm" style="margin-top:26px">
+      <tbody>
+        <tr><td class="k">참전국 명단</td><td>「네덜란드」 한 줄</td><td style="color:var(--mineral-lt)">→ <b>수리남 · 인도네시아</b></td></tr>
+        <tr><td class="k">전사자 통계</td><td>「20명」</td><td style="color:var(--mineral-lt)">→ <b>카투사 기록</b></td></tr>
+        <tr><td class="k">부대 이름</td><td>「판 회츠 연대」</td><td style="color:var(--mineral-lt)">→ <b>동인도 총독</b></td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:26px;font-size:19px">
+      <b style="color:#F1F1EC">세 번 다 「한 줄」을 열었더니 사람이 나왔습니다.</b><br>
+      <b style="color:#F1F1EC">목록은 줄이기 위해 만들어집니다. 발굴은 그 줄을 다시 펴는 일입니다.</b>
+    </p>
+  </div>
+  <div class="foot"><span>2부 · 6-V 명단이 지운 것</span><span>55</span></div>
+  <aside class="nt"><b>2부 전체를 닫는 문장이 될 수 있습니다.</b> 「목록은 줄이기 위해 만들어집니다」에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-W 이름이 적힌 명부">
+  <div class="tag">6-W ① · 현(縣)마다 한 권씩</div>
+  <h2 class="sm">일본 지방 단위로 <span style="color:var(--mineral)">나뉘어</span> 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:15px;line-height:1.85">
+      <span class="q">복강현</span> <span class="r">후쿠오카</span> &nbsp;·&nbsp; <span class="q">병고현</span> <span class="r">효고</span> &nbsp;·&nbsp; <span class="q">암수현</span> <span class="r">이와테</span><br>
+      <span class="q">궁성현</span> <span class="r">미야기</span> &nbsp;·&nbsp; <span class="q">추전현</span> <span class="r">아키타</span> &nbsp;·&nbsp; <span class="q">자성현</span> <span class="r">이바라키</span><br>
+      <span class="q">회목현</span> <span class="r">도치기</span> &nbsp;·&nbsp; <span class="q">장야현</span> <span class="r">나가노</span> &nbsp;·&nbsp; <span class="q">기부현</span> <span class="r">기후</span><br>
+      <span class="q">정강현</span> <span class="r">시즈오카</span> &nbsp;·&nbsp; <span class="q">내량현</span> <span class="r">나라</span><br><br>
+      <span class="x">— 각 「○○현 노무자 명부」</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>열한 곳이 확인됐습니다.</b> 그리고 하나는 제목이 이렇습니다 —<br>
+      <b>「복강현노무자명부(조선인노무자에관한조)」</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>「명부(名簿)」입니다.</b> 통계가 아니라 <b>이름이 적힌 문서</b>죠.<br>
+      <b>강제동원되어 일본 각 현에서 일한 사람들의 이름</b>입니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>제목이 한자 독음 그대로입니다.</b> 「복강현」이라고 적혀 있죠 — <b>「후쿠오카」로 검색하면 안 나옵니다.</b><br>
+      <b>1층(일본식 독음)이 국내 목록 안에서 뒤집혀 나타난 겁니다.</b>
+    </div>
+    <p class="src">근거 · <a class="rl" href="https://www.archives.go.kr/" target="_blank" rel="noopener">국가기록원</a> — 검색어 <span class="mono">노무자</span> <b>20건</b>(교차 병합 27건) · 현별 명부 <b>11종 확인</b> · <b>제목만 확인, 수록 인원·내용 미확인</b> · 현 이름은 <b>한자 독음에 근거한 대응 추정</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-W 이름이 적힌 명부</span><span>56</span></div>
+  <aside class="nt"><b>「복강현으로 적혀 있으니 후쿠오카로는 안 나옵니다」</b> — 1층이 국내에서 반대로 작동한 사례입니다. 강조하십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-W 이름이 적힌 명부">
+  <div class="tag">6-W ③ · 그리고 1953년</div>
+  <h2 class="sm">전쟁 중에도 <span style="color:var(--oxide)">노무자</span>가 있었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14.5px;line-height:1.9">
+      <span class="x">일인노무자와 대체된 한국인 노무자에 대한 처우개선의 건</span> <span class="r">(1953)</span><br><br>
+      <span class="x">미군에서 사용되는 <b>10만 노무자</b>는 <b>1일 22환</b>,</span><br>
+      <span class="x">국군관계 노무자 <b>3만</b>은 <b>9환</b>을 받고 있으나</span><br>
+      <span class="x">전시근로동원법에 의하여 <b>200환</b>을 급여하여야 함</span> <span class="r">(제58회 국회, 1953)</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>13만 명입니다.</b> 미군 쪽 10만, 국군 쪽 3만.<br>
+      <b>법이 정한 200환인데 22환과 9환을 받고 있었습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>이건 국회 회의록입니다.</b> 누군가 국회에서 이 문제를 제기했다는 뜻이죠.<br>
+      <b>기록이 남았다는 건 문제 삼은 사람이 있었다는 뜻입니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>참전국 명단에 이 13만 명은 없습니다.</b> 군인이 아니었으니까요.<br>
+      <b>「명단이 지운 것」은 밖에만 있는 게 아니었습니다.</b>
+    </div>
+    <p class="src">근거 · 국가기록원 — 제58회 국회 관련 문서(1953) · 제36회(1955) 「미군에 종사하는 노무자를 일반 노무자에 지급하는 임금과 동하게 대우개선 하여야 할 것」 · 노무동원 기간 3개월→6개월 개정 요구 · <b>제목만 확인, 실제 인원·처우 결과 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-W 이름이 적힌 명부</span><span>57</span></div>
+  <aside class="nt"><b>「참전국 명단에 이 13만 명은 없습니다」</b>에서 멈추십시오. 6-V와 정확히 맞물립니다.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-W 이름이 적힌 명부">
+  <div class="tag">6-W″ ② · 세 낱말이 갈립니다</div>
+  <h2 class="sm">이입 · 이주 · <span style="color:var(--mineral-lt)">본부알선내지이입</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>제목의 낱말</th><th>붙어 있는 지역</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><b>이입</b>(移入) 조선인노무자명부</td><td>경기도 <b>광주군</b> — 44명</td></tr>
+        <tr><td class="k"><b>이주</b>(移住) 조선인노무자명부</td><td>경기도 <b>포천군</b> — 67명</td></tr>
+        <tr><td class="k"><b>본부알선내지이입</b> 조선인노무자명부</td><td>강원도 <b>화천군</b></td></tr>
+        <tr><td class="k"><b>계약기간갱신이입</b> 조선인노무자명부 송부의 건</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>낱말이 다릅니다.</b> <b>이입 · 이주 · 본부알선 · 계약기간갱신.</b><br>
+      <b>이건 행정 용어입니다</b> — 어떤 절차로 데려갔는지에 따라 <b>서류 이름이 달랐다</b>는 뜻이죠.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그래서 <span class="mono">이입</span>으로만 검색하면 <span class="mono">이주</span> 명부를 놓칩니다.</b><br>
+      <b>네 낱말을 다 넣어보셔야 합니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>「내지(內地)」라는 말도 보십시오.</b> 일본 본토를 가리키던 말입니다.<br>
+      <b>목록의 낱말이 그 시대의 말</b>이라는 게 여기서도 나옵니다.
+    </div>
+    <p class="src">확인 · <span class="mono">이입</span>·<span class="mono">이주</span>·<span class="mono">본부알선내지이입</span>·<span class="mono">계약기간갱신이입</span> <b>네 가지 표제어 확인</b> · <b>절차별 구분 여부는 추정</b>이며 원본 확인 필요</p>
+  </div>
+  <div class="foot"><span>2부 · 6-W 이름이 적힌 명부</span><span>58</span></div>
+  <aside class="nt"><b>「이입」과 「이주」의 차이</b>는 청중이 바로 못 알아챕니다. 천천히 짚어주십시오.</aside>
+</section>
+
+<section class="s" data-part="2부 · 6-W 이름이 적힌 명부">
+  <div class="tag">6-W‴ ① · 데려가고 나서</div>
+  <h2 class="sm">돈을 <span style="color:var(--oxide)">걷었습니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:14.5px;line-height:1.9">
+      <span class="x">본부알선노동자 <b>국방헌금</b>에 관한 건</span> <span class="r">(1939)</span><br>
+      <span class="x">본부알선노동자 국방헌금 <b>갹출</b>에 관한 건</span> <span class="r">(1939)</span><br>
+      <span class="x">본부알선노동자의 <b>조위금 거출</b>에 관한 건</span> <span class="r">(1939)</span><br>
+      <span class="x">본부알선노동자의 <b>출정군인 유가족 위문금 헌납</b>에 관한 건</span> <span class="r">(1939)</span><br>
+      <span class="x">본부알선노동자의 <b>한해 이재민 구제 의연금 갹출</b>에 관한 건</span><br>
+      &nbsp;&nbsp;<span class="r">(1939, 전라남북도 · 함경남도)</span><br><br>
+      <span class="q">본부알선노동자 <b>수송비 예납</b>에 관한 건</span> <span class="r">(1942)</span><br>
+      <span class="q">소화18년 선내 본부알선노동자 <b>제1차 공출 할당</b>에 관한 건</span> <span class="r">(1942)</span>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>국방헌금 · 조위금 · 위문금 · 의연금.</b> <b>1939년 한 해에만 다섯 종류</b>입니다.<br>
+      <b>데려간 사람들에게서 돈을 걷었다는 기록</b>이죠.
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>「갹출」과 「거출」이 같은 뜻으로 섞여 쓰입니다.</b> <b>둘 다 넣어보셔야 합니다.</b><br>
+      그리고 <b>「공출 할당」</b>이라는 말이 <b>사람에게</b> 쓰였습니다.
+    </div>
+    <p class="src">근거 · <a class="rl" href="https://www.archives.go.kr/" target="_blank" rel="noopener">국가기록원</a> — 검색어 <span class="mono">본부알선</span> <b>14건</b> · 대부분 <b>1939년 단일 편철</b>(rc_rfile_no 200301016724) 소속 · <b>제목만 확인, 금액·강제성 여부 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-W 이름이 적힌 명부</span><span>59</span></div>
+  <aside class="nt"><b>「공출 할당이 사람에게 쓰였습니다」</b>에서 멈추십시오. 설명은 필요 없습니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 7층 귀속">
+  <div class="tag">7층 · 귀속 — 강연 준비 중 새로 찾은 것</div>
+  <h2 class="sm">한국이 중국·홋카이도와 한 묶음이었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:19px;line-height:1.7">
+      <span class="q">Analysis by Areas:</span><br>
+      <span class="x">Targets in China, Korea, Hokkaido and Northern Honshu</span>
+    </div>
+    <p class="sub" style="margin-top:22px;font-size:18px">
+      미군 폭격 목표 분석 자료입니다. <b>중국 · 한국 · 홋카이도 · 북부 혼슈</b>가 <b>하나의 분석 단위</b>로 묶였습니다.
+    </p>
+    <div class="note warn" style="margin-top:16px">
+      <b>왜 이렇게 묶였을까요.</b> 군사적 필요 때문입니다 — <b>비행 거리와 작전 반경</b>이 기준이었으니까요.<br>
+      정치도 역사도 아닌 <b>폭격기가 날아갈 수 있는 거리</b>가 한국의 위치를 정했습니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그래서 이 자료는 <span class="mono">Korea</span>로도 <span class="mono">China</span>로도 <span class="mono">Japan</span>으로도 걸립니다.</b> 어느 쪽으로 찾아도 나오지만, <b>어느 쪽으로도 ‘한국 자료’로 분류되지 않습니다.</b>
+    </div>
+    <p class="src">근거 · NARA <b>NAID <a class="rl" href="https://catalog.archives.gov/id/77811951" target="_blank" rel="noopener">77811951</a></b> Analysis by Areas: Targets in China, Korea, Hokkaido and Northern Honshu · 같은 시리즈 색인 <b><a class="rl" href="https://catalog.archives.gov/id/77811617" target="_blank" rel="noopener">77811617</a></b> · 지명 색인 <b><a class="rl" href="https://catalog.archives.gov/id/77815158" target="_blank" rel="noopener">77815158</a></b></p>
+  </div>
+  <div class="foot"><span>2부 · 7층 귀속</span><span>60</span></div>
+  <aside class="nt"><b>“폭격기가 날아갈 수 있는 거리가 한국의 위치를 정했다”</b> — 7층에서 가장 서늘한 한 줄입니다. 천천히.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 7층 귀속">
+  <div class="tag">7층 · 귀속 — 그리고 이것은 실수가 아닙니다</div>
+  <h2>출처주의</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <p class="sub" style="font-size:19px">아카이브는 주제가 아니라 <b style="color:#F1F1EC">만든 기관</b>을 기준으로 편철합니다. 주한 영국공사관은 처음엔 <b style="color:#F1F1EC">북경 주재 공사 관할</b>이었고, 1905년 이후 <b style="color:#F1F1EC">주일대사관 관할</b>로 넘어갔습니다. <b style="color:#F1F1EC">공관이 옮겨가면 기록도 따라갑니다.</b></p>
+    <div class="note" style="margin-top:24px">
+      그래서 <b>“고치면 되지 않느냐”가 답이 될 수 없습니다.</b> 출처를 바꾸면 기록의 맥락이 파괴되니까요.<br><br>
+      바로잡는 방법은 분류를 고치는 게 아니라 <b>대조표를 하나 더 만드는 것</b>입니다. 원래 자리는 그대로 두고, <b>찾아가는 길을 하나 더 놓는 것.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 7층 귀속</span><span>61</span></div>
+  <aside class="nt">이 슬라이드가 강연에서 가장 ‘전문가답게’ 들리는 대목입니다. 천천히.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 7층 귀속">
+  <div class="tag">7-A ⑦ · 그리고 또 흩어져 있습니다</div>
+  <h2 class="sm">같은 보고서가 <span style="color:var(--oxide-lt)">네 곳</span>에 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:15px;line-height:1.9">
+      <span class="r">1889년 캠벨 부영사의 북조선 여행 보고서 —</span><br><br>
+      <span class="q">FO 881/6089</span> <span class="r">외무부 기밀인쇄물</span> <span class="x">(1890.7.25)</span><br>
+      <span class="q">FO 405/48</span> <span class="r">외무부 기밀문서</span> <span class="x">(1890)</span><br>
+      <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=DMO/9/9" target="_blank" rel="noopener">DMO/9/9</a></span> <span class="r">군사작전국</span> <span class="x">(1891)</span><br>
+      <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=IOR/L/PS/20/G24" target="_blank" rel="noopener">IOR/L/PS/20/G24</a></span> <span class="r">인도청 정치국</span> <span class="x">(1891)</span><br>
+      <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=Mss%20Eur%20F278/72" target="_blank" rel="noopener">Mss Eur F278/72</a></span> <span class="r">유럽인 사문서 컬렉션</span> <span class="x">(1891.5)</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>한 사람이 쓴 한 편의 보고서가 다섯 곳에 있습니다.</b><br>
+      외무부 · 군사작전국 · <b>인도청</b> · 개인문서 컬렉션.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>왜 인도청에 있을까요.</b> 당시 영국의 아시아 정책은 <b>인도를 축으로</b> 돌아갔기 때문입니다. 조선 정보도 <b>인도 방위의 관점에서</b> 회람됐습니다.<br>
+      그리고 <span class="mono"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=IOR/L/PS/20/138" target="_blank" rel="noopener">IOR/L/PS/20/138</a></span>에는 <b>심라(Simla) 정보부</b>가 만든 조선 개황 보고서(1894)까지 있습니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>그래서 “이미 찾았다”고 끝내지 마십시오.</b> 같은 문서가 <b>다른 계열에 더 좋은 상태로</b> 남아 있을 수 있습니다.
+    </div>
+    <p class="src">근거 · TNA <b>FO 881/6089 · FO 405/48 · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=DMO/9/9" target="_blank" rel="noopener">DMO/9/9</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=IOR/L/PS/20/G24" target="_blank" rel="noopener">IOR/L/PS/20/G24</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=Mss%20Eur%20F278/72" target="_blank" rel="noopener">Mss Eur F278/72</a></b>(캠벨 보고서) · <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=IOR/L/PS/20/138" target="_blank" rel="noopener">IOR/L/PS/20/138</a></b>(McSwiney 대위, 심라 정보부, 1894)</p>
+  </div>
+  <div class="foot"><span>2부 · 7층 귀속</span><span>62</span></div>
+  <aside class="nt"><b>“인도청에 조선 보고서가 있다”</b>는 시민에게 가장 의외인 사실입니다. 제국의 정보망이 어떻게 돌아갔는지를 보여줍니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 8층 식별자 해부">
+  <div class="tag">8-A 실전</div>
+  <h2 class="sm">그래서 여러분은 이렇게 하시면 됩니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="step"><div class="n">01</div><div class="t"><h3>번호가 보이면 앞부분부터 읽습니다</h3>
+      <p><span class="mono">FO</span>면 영국 외무성, <span class="mono">895</span>면 미국 국무부의 한국 파일, <span class="mono">btv1b</span>면 프랑스의 지도나 필사본입니다.</p></div></div>
+    <div class="step"><div class="n">02</div><div class="t"><h3>번호를 그대로 검색창에 넣습니다</h3>
+      <p>제목이나 키워드보다 <b>번호가 훨씬 정확합니다.</b> 오늘 나온 모든 번호는 그대로 넣으면 재현됩니다.</p></div></div>
+    <div class="step"><div class="n">03</div><div class="t"><h3>인접 번호를 훑습니다</h3>
+      <p>서고는 물리적으로 붙어 있습니다. <b><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881" target="_blank" rel="noopener">FO 881</a>/7181을 찾았다면 7180과 7182도 보십시오.</b> 거문도 자료 열 건이 <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1280/A1" target="_blank" rel="noopener">OCB 1/1280/A1</a>~A10으로 <b>연속</b>이었던 것처럼요.</p></div></div>
+    <div class="note warn" style="margin-top:12px">
+      <b>세 번째가 발굴의 진짜 기술입니다.</b> 검색으로는 한 건만 나와도, 그 옆을 훑으면 열 건이 나옵니다.
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 8-A 식별자 해부</span><span>63</span></div>
+  <aside class="nt"><b>인접 번호 훑기</b>는 4부 시연에서 실제로 보여주시면 좋습니다. 시민이 가장 바로 써먹을 수 있는 기술입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 8층 식별자 해부">
+  <div class="tag">8-A · 그리고 NAID도 규칙적입니다</div>
+  <h2 class="sm">번호가 <span style="color:var(--mineral)">3씩</span> 올라갑니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16px;line-height:1.85">
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248016" target="_blank" rel="noopener">74248016</a></span> <span class="r">127-GR-223-530127</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248021" target="_blank" rel="noopener">74248021</a></span> <span class="r">127-GR-223-A1199</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248024" target="_blank" rel="noopener">74248024</a></span> <span class="r">127-GR-223-A2313</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248027" target="_blank" rel="noopener">74248027</a></span> <span class="r">127-GR-223-A2314</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248030" target="_blank" rel="noopener">74248030</a></span> <span class="r">127-GR-223-A2661</span><br>
+      <span class="r">… (3씩 증가) …</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248087" target="_blank" rel="noopener">74248087</a></span> <span class="r">127-GR-223-A345138</span> <span class="x">← 223 끝</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248090" target="_blank" rel="noopener">74248090</a></span> <span class="r">127-GR-<b>224</b>-A7881</span> <span class="x">← 224 시작</span><br>
+      <span class="q"><a class="rl" href="https://catalog.archives.gov/id/74248123" target="_blank" rel="noopener">74248123</a></span> <span class="r">127-GR-224-A161370</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>NAID가 3씩 올라가고, 223이 끝나는 자리에서 224가 바로 이어집니다.</b><br>
+      <b>74248016부터 74248123까지 — 한 덩어리입니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>왜 3씩일까요.</b> 확실하지 않습니다. 다만 <b>한 사진에 여러 형태(원판·인화·설명)가 딸려 번호를 나눠 쓴 것</b>으로 짐작됩니다.<br>
+      <b>이유는 몰라도 규칙은 쓸 수 있습니다.</b> — <b><a class="rl" href="https://catalog.archives.gov/id/74248126" target="_blank" rel="noopener">74248126</a> · 74248129를 넣어보시면 됩니다.</b>
+    </div>
+    <p class="src">관찰 · NARA <b>NAID <a class="rl" href="https://catalog.archives.gov/id/74248016" target="_blank" rel="noopener">74248016</a> ~ <a class="rl" href="https://catalog.archives.gov/id/74248123" target="_blank" rel="noopener">74248123</a></b> 구간에서 <b>3 간격</b> 확인(21건+12건) · <b>3 간격의 이유는 미확인</b></p>
+  </div>
+  <div class="foot"><span>2부 · 8층 식별자 해부</span><span>64</span></div>
+  <aside class="nt"><b>“이유는 몰라도 규칙은 쓸 수 있다”</b>가 이 슬라이드의 핵심입니다. 시민에게 완벽한 이해가 필요 없다는 걸 보여주십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 8층 식별자 해부">
+  <div class="tag">8-A · 예측하고 맞혀봤습니다</div>
+  <h2 class="big"><a class="rl" href="https://catalog.archives.gov/id/74248126" target="_blank" rel="noopener">74248126</a></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <p class="sub" style="font-size:19px">
+      앞 슬라이드에서 <b style="color:#F1F1EC">“74248126을 넣어보시면 됩니다”</b>라고 말씀드렸죠.<br>
+      <b style="color:#F1F1EC">직접 넣어봤습니다.</b>
+    </p>
+    <div class="screen" style="margin-top:22px;font-size:19px;line-height:1.8">
+      <span class="r">결과 —</span> <span class="q">NAID <a class="rl" href="https://catalog.archives.gov/id/74248126" target="_blank" rel="noopener">74248126</a></span><br>
+      &nbsp;&nbsp;Korea – Personalities &nbsp;|&nbsp; <span class="x">127-GR-<b>225</b>-9302</span>
+    </div>
+    <div class="note warn" style="margin-top:22px">
+      <b>있었습니다. 그리고 225로 넘어가 있었습니다.</b><br>
+      223 → 224 → <b>225</b> — <b>예측한 그대로입니다.</b>
+    </div>
+    <p class="src">검증 · 검색어 <span class="mono"><a class="rl" href="https://catalog.archives.gov/id/74248126" target="_blank" rel="noopener">74248126</a></span> → <b>총 1건</b> · NAID <b><a class="rl" href="https://catalog.archives.gov/id/74248126" target="_blank" rel="noopener">74248126</a></b> “Korea – Personalities” <span class="mono">127-GR-225-9302</span></p>
+  </div>
+  <div class="foot"><span>2부 · 8층 식별자 해부</span><span>65</span></div>
+  <aside class="nt"><b>4부 시연에서 이 장면을 실시간으로 하십시오.</b> 예측 → 입력 → 적중이 <b>10초 안에</b> 끝납니다. 오늘 강연에서 가장 극적인 순간이 될 수 있습니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 9층 기술심도">
+  <div class="tag">9층 · 기술 심도 — 한 줄이 하는 일</div>
+  <h2 class="sm">여러분이 적어둔 한 줄이 목록이 됩니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16px;line-height:1.95">
+      <span class="r">지금 목록에는</span><br>
+      &nbsp;&nbsp;<span class="x">Documents: 1782</span><br><br>
+      <span class="r">누군가 열어보고 적으면</span><br>
+      &nbsp;&nbsp;<span class="q">Documents: 1782 — 1946년 서울 시가 사진 12점 포함.</span><br>
+      &nbsp;&nbsp;<span class="q">명동·을지로 일대. 촬영자 미상. (2026-○-○ 확인, ○○○)</span><br><br>
+      <span class="r">그 다음 사람은</span> <span class="q">‘명동’으로 검색해서 찾습니다</span>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>이게 ‘기술(description)’이라고 부르는 일입니다.</b> 아카이브가 하는 가장 기본적인 업무이고, <b>동시에 가장 인력이 모자란 업무</b>입니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>여러분이 하는 일이 이것과 정확히 같습니다.</b> 자격이나 권한이 필요한 일이 아닙니다. <b>열어보고, 무엇이 들었는지 적고, 남기는 것.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 9층 기술 심도</span><span>66</span></div>
+  <aside class="nt"><b>“누구나 발굴자가 된다”의 가장 구체적인 정의입니다.</b> 5부의 3단계는 이 한 장을 실행 절차로 풀어놓은 것일 뿐이라고 말씀하시면 두 부가 단단히 묶입니다.</aside>
+</section>
+
+<section class="s" data-part="2부 · 9층 기술심도">
+  <div class="tag">9층 · 건물 기록 — 짝을 맞춰보면</div>
+  <h2 class="sm">영국이 조선에 지은 건물의 기록</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>참조코드</th><th>내용</th><th>연도</th><th>계열</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%2017/1634" target="_blank" rel="noopener">FO 17/1634</a></td><td><b>Legation House at Seoul. Corea</b><br><span style="font-size:13px;color:var(--ink-35)">서울 공사관 — <b>문서</b></span></td><td class="c">1902–03</td><td>외무부</td></tr>
+        <tr><td class="k"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=WORK%2055/5/133" target="_blank" rel="noopener">WORK 55/5/133</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=WORK%2055/5/134" target="_blank" rel="noopener">134</a></td><td>제물포 영사관 <b>남측·동측 입면도</b><br><span style="font-size:13px;color:var(--ink-35)">인천 — <b>도면</b></span></td><td class="c">1911</td><td>공공사업부</td></tr>
+        <tr><td class="k"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%2093/26/3" target="_blank" rel="noopener">FO 93/26/3</a></td><td>제물포 조계 <b>토지 규정</b></td><td class="c">1886</td><td>조약</td></tr>
+        <tr><td class="k"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20371/165064" target="_blank" rel="noopener">FO 371/165064</a></td><td>거문도 영국 해군 <b>묘지 사진 3장</b></td><td class="c">1962</td><td>외무부</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:18px">
+      <b>같은 나라가 조선에 지은 건물인데 기록이 세 부처에 흩어져 있습니다.</b><br>
+      <b>토지</b>는 조약(<a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%2093" target="_blank" rel="noopener">FO 93</a>) · <b>운영</b>은 외무부(FO 17) · <b>설계도면</b>은 공공사업부(WORK).
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>7층에서 배운 출처주의가 여기서 불편해집니다.</b> “서울 영국공사관”이라는 하나의 주제를 알고 싶어도, <b>만든 부처가 다르면 서랍이 갈립니다.</b><br>
+      <b>주제로 모으려면 사람이 세 서랍을 각각 열어야 합니다.</b>
+    </div>
+    <p class="src">확인 · 검색어 <span class="mono">Seoul legation Corea</span> 2건 · <span class="mono">Chemulpo</span> 79건 중 도면 계열 · <b>WORK 계열은 ‘Corea consulate building works’로는 0건</b> — <b>계열 번호를 알아야 도달</b></p>
+  </div>
+  <div class="foot"><span>2부 · 9층 기술심도</span><span>67</span></div>
+  <aside class="nt"><b>7층과 9층을 잇는 실용 슬라이드입니다.</b> “한 주제가 세 부처에 흩어진다”는 건 시민이 가장 자주 부딪히는 벽입니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 10층 결락">
+  <div class="tag">10층 · 결락 — 무엇이 사라졌나</div>
+  <h2 class="sm">사라진 것들의 목록을 읽어드리겠습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>연도</th><th>무엇이 사라졌나</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1886</td><td>제물포 조계 <b>토지 규정</b> — 외국인이 인천 땅을 어떻게 나눠 썼는지</td></tr>
+        <tr><td class="c">1887</td><td>청·조선·일본 <b>영사재판 수수료령</b> — 외국인 재판 제도가 어떻게 운영됐는지</td></tr>
+        <tr><td class="c">1889</td><td>Vebel 중령의 <b>조선 여행 보고</b> — 19세기 말 조선을 서양 군인이 어떻게 봤는지</td></tr>
+        <tr><td class="c">1899</td><td>공사관·영사관 <b>건물 보고</b> — 서울과 인천의 서양식 건물이 어땠는지</td></tr>
+        <tr><td class="c"><b>1910.8.29</b></td><td><b>한일병합에 관한 일본 측 선언문</b></td></tr>
+        <tr><td class="c">미상</td><td><b>Korea. Missing at transfer</b> — 무엇이었는지 아무도 모름</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:16px">
+      <b>제목이 남아 있어서, 무엇을 잃었는지는 압니다.</b> 그것마저 없었다면 우리는 <b>잃었다는 사실조차 몰랐을 것</b>입니다.
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 10층 결락</span><span>68</span></div>
+  <aside class="nt"><b>천천히 읽으십시오.</b> 목록을 소리 내어 읽는 것 자체가 이 슬라이드의 연출입니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 10층 결락">
+  <div class="tag">10층 · 결락 — 어디서 사라지나</div>
+  <h2 class="sm">기록은 만들어진 뒤에도 계속 사라집니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>단계</th><th>무슨 일이</th><th>오늘 본 사례</th></tr></thead>
+      <tbody>
+        <tr><td><b>생산</b></td><td>애초에 기록되지 않음</td><td>녹번의 어원 — <b>두 설만 남고 근거는 없음</b></td></tr>
+        <tr><td><b>보관</b></td><td>전쟁 · 화재 · 폐기</td><td>국내 기록의 대량 소실</td></tr>
+        <tr><td><b>이관</b></td><td><b>옮기는 과정에서 빠짐</b></td><td><b>Missing at transfer</b> — 오늘 본 6건</td></tr>
+        <tr><td><b>편철</b></td><td>원본이 쪼개져 흩어짐</td><td>영사 보고 부속문서 → <b>재무부로 이관</b></td></tr>
+        <tr><td><b>기술</b></td><td>목록에 안 올라감</td><td><b>Documents: 1782</b> — 9층</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:18px">
+      <b>다섯 단계 중 어느 하나만 실패해도 기록은 사라집니다.</b><br>
+      그리고 <b>세 번째, 이관</b>이 가장 아픕니다 — <b>지킬 수 있었던 것을 옮기다 잃은 것</b>이니까요.
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 10층 결락</span><span>69</span></div>
+  <aside class="nt"><b>기록관리 전문가로서 말할 수 있는 대목입니다.</b> 다섯 단계는 기록의 생애주기 그 자체입니다. 시민에게 “기록관리가 무슨 일을 하는가”를 설명하는 가장 자연스러운 자리이기도 합니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 10층 결락">
+  <div class="tag">10층 · 방금 겪은 일</div>
+  <h2 class="sm">그 일록이 <span style="color:var(--oxide-lt)">지금 어디 있는지 모릅니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="note warn">
+      <b>「병인양요 일록」의 현재 소장처를 찾아봤습니다.</b><br>
+      <b>1989년 방송 보도 하나 말고는, 아무것도 나오지 않았습니다.</b>
+    </div>
+    <table class="sm" style="margin-top:18px">
+      <thead><tr><th>확인한 것</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>1989년 발굴 보도</td><td style="color:var(--mineral-lt)"><b>남아 있음</b></td></tr>
+        <tr><td>국립중앙도서관 소장 여부</td><td class="no"><b>확인 안 됨</b></td></tr>
+        <tr><td>국가기록원 · 한국사DB</td><td class="no"><b>확인 안 됨</b></td></tr>
+        <tr><td>영인·번역·연구논문</td><td class="no"><b>확인 안 됨</b></td></tr>
+        <tr><td>현 소장처</td><td class="no"><b>모름</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:18px">
+      <b>개인이 발굴해 소장한 자료입니다.</b> 공공기관에 기증되지 않았다면 <b>목록에 오르지 않습니다.</b><br>
+      <b>목록에 없으면 우리는 찾을 수 없습니다.</b>
+    </div>
+    <p class="src">확인 · 1989년 방송 보도(서지학자 <b>선영길</b> 발굴·입수) 외 <b>후속 기록 미발견</b> — 국립중앙도서관·국가기록원·한국사DB·연구논문 검색 <b>전부 미확인</b>. <b>본 강연 조사 범위 내에서의 결과</b>이며 다른 경로로 확인될 수 있음</p>
+  </div>
+  <div class="foot"><span>2부 · 10층 결락</span><span>70</span></div>
+  <aside class="nt"><b>10층의 마지막 사례이자 가장 가까운 사례입니다.</b> “1866년 것도 아니고 1989년 것을 못 찾습니다”라고 말씀하십시오.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 10층 결락">
+  <div class="tag">10층 · 두 가지 사라짐</div>
+  <h2 class="sm">없어진 것과 <span style="color:var(--oxide-lt)">목록에 없는 것</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>① 없어진 것</h3><ul>
+        <li>FO 881/9951X 병합 선언</li>
+        <li class="mono">Missing at transfer</li>
+        <li>국공내전 소실분(대만 국사관)</li>
+        <li class="mono" style="margin-top:8px;color:var(--oxide-lt)">물리적으로 사라짐</li>
+      </ul></div>
+      <div class="card"><h3>② 목록에 없는 것</h3><ul>
+        <li><b>병인양요 일록</b></li>
+        <li>개인 소장 · 미기증</li>
+        <li>달레의 재료가 된 편지들</li>
+        <li class="mono" style="margin-top:8px;color:var(--oxide-lt)">있는데 못 찾음</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>둘 다 “없다”로 나타나지만 성질이 다릅니다.</b><br>
+      <b>①은 되찾을 수 없고, ②는 되찾을 수 있습니다.</b>
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>②를 되찾는 방법은 하나뿐입니다 — 목록에 올리는 것.</b><br>
+      6-B에서 본 그대로죠. <b>2001년 목록이 없었다면 2011년 환수도 없었습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>그리고 ②는 지금도 늘어나고 있습니다.</b> 누군가의 서랍에, 다락에, 창고에.<br>
+      <b>기증되지 않으면 다음 세대에게는 ①이 됩니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 10층 결락</span><span>71</span></div>
+  <aside class="nt"><b>10층에서 5부로 넘어가는 다리입니다.</b> “기증되지 않으면 ①이 된다”가 이 강연에서 가장 실천적인 문장일 수 있습니다.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-Y 한자 지명">
+  <div class="tag">6-Y′ ③ · 그런데 그 기사가</div>
+  <h2 class="sm">멕시코를 <span style="color:var(--oxide-lt)">영국 땅</span>이라고 적었습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16px;line-height:1.95">
+      <span class="x">墨西哥난 北米中에 <b>英領</b>이라</span><br>
+      <span class="x">然하나 아직 <b>未開國</b>의 事情이라</span><br><br>
+      <span class="r">— 멕시코는 북미 중에 <b>영국령</b>이라</span><br>
+      <span class="r">&nbsp;&nbsp;그러나 아직 <b>미개국</b>의 사정이라 (1896)</span>
+    </div>
+    <div class="note warn" style="margin-top:20px">
+      <b>멕시코는 영국령이었던 적이 없습니다.</b> 1821년에 스페인에서 독립했죠.<br>
+      <b>1896년 조선 신문이 틀리게 적은 겁니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>그리고 9년 뒤인 1905년, 그 나라로 이민선이 떠납니다.</b><br>
+      <b>애니깽</b>이라 불리게 될 사람들이죠.
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>「사정일반(事情一斑)」이라는 제목이 붙어 있습니다.</b> <b>「사정의 한 부분」</b>이라는 뜻이죠.<br>
+      <b>그 한 부분이 틀렸습니다.</b> 그 상태로 사람들이 갔습니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>기록이 남았다는 것이 그 기록이 옳다는 뜻은 아닙니다.</b><br>
+      <b>오늘 내내 자료를 찾았는데, 찾은 다음에는 이걸 물어야 합니다.</b>
+    </div>
+    <p class="src">확인 · 1896.6.16 기사 제목 전문 · <b>기사 본문은 미확인</b> — 제목에 요지가 실린 당시 형식으로 보이나 <b>전문 대조 필요</b> · 멕시코는 <b>1821년 스페인으로부터 독립</b>, 영국령이었던 적 없음</p>
+  </div>
+  <div class="foot"><span>2부 · 6-Y 한자 지명</span><span>72</span></div>
+  <aside class="nt"><b>오늘 강연에서 가장 조용한 한 장이 될 수 있습니다.</b> “기록이 남았다는 것이 옳다는 뜻은 아닙니다” — 천천히.</aside>
+</section>
+
+<section class="s dark" data-part="2부 · 6-Z 애니깽">
+  <div class="tag">6-Z ② · 그 한 단어로</div>
+  <h2 class="sm">한국인이 도착하기 <span style="color:var(--mineral-lt)">10년 전</span>부터</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>연도</th><th>자료</th><th>소장</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>1895</b></td><td><b>El henequen en Yucatan</b><br><span style="font-size:13px;color:var(--ink-35)">유카탄의 에네켄</span></td><td><b>스페인 국립도서관</b></td></tr>
+        <tr><td class="c">1912</td><td>Traduction d'un mémoire … sur la culture, le commerce<br><span style="font-size:13px;color:var(--ink-35)">라파엘 바르바 교수의 재배·교역 보고서 <b>프랑스어 번역</b></span></td><td>프랑스 국립도서관</td></tr>
+        <tr><td class="c">1918</td><td>El henequén en Yucatán</td><td>멕시코국립대(UNAM)</td></tr>
+        <tr><td class="c">1924</td><td><b>Production of henequen fiber in Yucatan and Campeche</b></td><td>미국 농무부</td></tr>
+        <tr><td class="c">—</td><td><b>Agave fourcroydes</b> 표본 다수</td><td>메이서 식물원 🇧🇪 · 네이처럴리스 🇳🇱 · 트리에스테대 🇮🇹</td></tr>
+        <tr><td class="c">—</td><td><b>sosquíl</b> 섬유 견본</td><td><b>스웨덴 민족학박물관</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:14px">
+      <b>1905년에 한국인 1,033명이 유카탄에 갑니다.</b> 그런데 <b>1895년 스페인 책이 먼저 있습니다.</b><br>
+      <b>그 농장이 어떤 곳인지 유럽은 십 년 전부터 알고 있었던 겁니다.</b>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>「sosquíl」은 에네켄에서 뽑은 섬유를 부르는 말</b>로 보입니다. <b>스웨덴 민족학박물관에 견본이 있고요.</b><br>
+      <b>앞에서 조선 사진을 찾았던 바로 그 박물관</b>입니다.
+    </div>
+    <p class="src">근거 · Europeana <span class="mono">henequen Yucatan</span> <b>15건</b> — <b>제목만 확인, 내용 미확인</b> · <b>한국인 관련 언급 여부는 확인하지 못했음</b> · 1905년 이민 규모는 <b>일반적으로 알려진 수치</b></p>
+  </div>
+  <div class="foot"><span>2부 · 6-Z 애니깽</span><span>73</span></div>
+  <aside class="nt"><b>「유럽은 십 년 전부터 알고 있었다」</b>가 이 구간의 힘입니다. 다만 한국인 언급은 미확인임을 반드시 붙이십시오.</aside>
+</section>
+
+<section class="s void" data-part="2부 · 6-Z 애니깽">
+  <div class="tag">6-Z′ ② · 두 낱말</div>
+  <div class="body">
+    <div class="say lg">
+      노동자와<br>
+      <span>관광객</span>이<br>
+      한 제목에 있습니다.
+    </div>
+    <p class="sub" style="margin-top:26px;font-size:19px">
+      <b style="color:#F1F1EC">Workers and tourists on a sugar cane plantation</b>
+    </p>
+    <div class="note warn" style="margin-top:24px">
+      <b>이 사진은 「세계여행」 계열로 보입니다.</b> <b>구경하러 간 사람이 찍은 겁니다.</b><br>
+      <b>농장은 볼거리였고, 일하는 사람은 풍경이었습니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>7층이 여기서도 나옵니다.</b> <b>찍은 사람이 서랍을 정합니다.</b><br>
+      <b>그래서 이 사진은 「하와이 여행」 서랍에 있지 「이민」 서랍에 있지 않습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>그래도 이건 남았습니다.</b> 이름은 없지만 <b>그 자리와 그 시간은 남았습니다.</b><br>
+      <b>다른 자료와 겹치면 누구였는지에 다가갈 수 있습니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>2부 · 6-Z 애니깽</span><span>74</span></div>
+  <aside class="nt"><b>「일하는 사람은 풍경이었습니다」</b>에서 한 박자 쉬십시오. 조용하게.</aside>
+</section>
+
+<section class="s" data-part="2부 · 닫으며">
+  <div class="tag">6-X ① · 마지막 시도</div>
+  <h2 class="sm">같은 조선소인데 <span style="color:var(--oxide)">만나지 않습니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>국내에서 찾은 것</h3><ul>
+        <li>삼릉중공업 <b>신호조선소</b></li>
+        <li><b>조선인노무자명부</b></li>
+        <li class="mono" style="color:var(--mineral-lt)">1,960명</li>
+        <li style="font-size:14px;margin-top:8px">1940년대</li>
+      </ul></div>
+      <div class="card"><h3>해외에서 나온 것</h3><ul>
+        <li>Mitsubishi <b>Kobe shipyard</b></li>
+        <li>그리스 선주 <b>진수식 사진</b></li>
+        <li class="mono" style="color:var(--oxide-lt)">「Nikitas Roussos」호</li>
+        <li style="font-size:14px;margin-top:8px"><b>1959년</b></li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>같은 조선소입니다.</b> 그런데 <b>이십 년이 어긋납니다.</b><br>
+      유럽에 남은 건 <b>1959년 배 만들어 받은 그리스 선주의 기념사진</b>이었습니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>1940년대 그 조선소에서 일한 1,960명은 유럽 목록에 없습니다.</b><br>
+      <b>당연합니다 — 유럽 사람이 찍을 일이 아니었으니까요.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>7층입니다.</b> <b>찍은 사람이 서랍을 정합니다.</b><br>
+      <b>배를 산 사람은 사진을 남겼고, 배를 만든 사람은 명부에만 남았습니다.</b>
+    </div>
+    <p class="src">실측 · <span class="mono">Mitsubishi Kobe shipyard</span> Europeana <b>64건</b> — 상위 전부 <b>1959년 그리스 베니젤로스 가문 선박 진수식</b>(엘레프테리오스 베니젤로스 국립연구재단 소장) · <b>강제동원기와 무관</b></p>
+  </div>
+  <div class="foot"><span>2부 · 닫으며</span><span>75</span></div>
+  <aside class="nt"><b>마지막 실패를 담담하게.</b> “배를 산 사람은 사진을, 배를 만든 사람은 명부에만”에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s dark div-s" data-part="3부 AI가 놓는 다리">
+  <div class="pnum">03</div>
+  <h2>AI가 놓는 다리</h2>
+  <p class="sub">여섯 겹은 기계가 풉니다. 나머지 넷은 못 풉니다. 무엇을 맡기고 무엇을 맡기지 않을지가 오늘의 실력입니다.</p>
+</section>
+
+<section class="s" data-part="3부 AI가 놓는 다리">
+  <div class="tag">3부 · AI 이전에는 어떻게 했나</div>
+  <h2 class="sm">지금까지는 이 일을 사람이 손으로 했습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>시기</th><th>누가</th><th>어떻게</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1940년대</td><td>미 육군지도국</td><td>지도 제목에 <b>세 이름을 병기</b> — <span class="mono">Kyongsong or Seoul (Keijo)</span></td></tr>
+        <tr><td class="c">1940년대</td><td>미군 정보부</td><td><b>지명 색인</b>을 따로 제작 — Key place names index, Far East</td></tr>
+        <tr><td class="c">1890년대</td><td>모리스 쿠랑</td><td>조선의 책을 <b>하나하나 손으로 목록화</b> — 『한국서지』</td></tr>
+        <tr><td class="c">지금까지</td><td>연구자</td><td>자기 노트에 <b>참조코드와 표기 변형을 적어둠.</b> 그 노트가 논문 각주가 됨</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:20px">
+      <b>AI가 새로 만든 건 없습니다.</b> 병기도, 색인도, 대조표도 <b>전부 이미 있던 방법</b>입니다.<br>
+      달라진 건 하나입니다 — <b>속도와 규모.</b> 쿠랑이 평생 한 일을, 지금은 몇 시간에 훑을 수 있습니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>그래서 AI를 못 쓰신다고 발굴을 못 하는 게 아닙니다.</b> 손으로도 됩니다. 오래 걸릴 뿐입니다. <b>중요한 건 도구가 아니라 “적어두는 습관”</b>입니다.
+    </div>
+  </div>
+  <div class="foot"><span>3부 · AI가 놓는 다리</span><span>76</span></div>
+  <aside class="nt"><b>AI에 거부감이 있는 청중을 위한 슬라이드입니다.</b> 시민 강연에는 반드시 계십니다. “AI 없이도 할 수 있다”고 명확히 말해주면 오히려 3부 전체의 설득력이 올라갑니다.</aside>
+</section>
+
+<section class="s" data-part="3부 AI가 놓는 다리">
+  <div class="tag">3부 · 그런데 이건 새로운 발상이 아닙니다</div>
+  <h2 class="sm">국가가 이미 “두 이름을 함께 쓰라”고 결정한 적이 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:34px;text-align:center;margin:8px 0 22px">
+      <span style="color:var(--mineral)">Goguryeo</span> <span style="color:var(--ink-35)">(</span><span style="color:var(--oxide)">Koguryo</span><span style="color:var(--ink-35)">)</span>
+    </div>
+    <div class="note">
+      국어심의회는 <b>‘고구려’를 로마자 표기법에 따라 Goguryeo로 적되, 국제 관계상 필요한 경우 괄호 안에 Koguryo를 병기</b>할 수 있도록 확정했습니다.
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>국가가 공식적으로 “한 이름으로는 안 된다”고 인정한 선례입니다.</b><br>
+      2000년 표기법을 만든 바로 그 기구가, <b>그 표기법만으로는 국제적으로 통하지 않는다</b>는 걸 스스로 인정한 셈이죠.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>그러니 AI의 ‘검색어 확장’은 특이한 기법이 아닙니다.</b> 국어심의회가 고구려 하나에 대해 손으로 한 일을, <b>수만 개 지명과 인명에 대해 자동으로 하는 것</b>뿐입니다.
+    </div>
+  </div>
+  <div class="foot"><span>3부 · AI가 놓는 다리</span><span>77</span></div>
+  <aside class="nt"><b>3부에서 가장 설득력 있는 논거입니다.</b> “AI가 마음대로 이름을 늘리는 게 아니라, 국가도 인정한 원리를 자동화한 것”이라고 말할 수 있게 해줍니다. 앞서 본 <span class="mono">Kyongsong or Seoul (Keijo)</span> 지도와 짝을 이룹니다.</aside>
+</section>
+
+<section class="s dark div-s" data-part="3부 AI가 놓는 다리">
+  <div class="pnum" style="font-size:56px">3-A</div>
+  <h2>AI가 못 하는 것도 보여드리겠습니다</h2>
+  <p class="sub">앞에서 AI가 번역으로 다리를 놓는다고 말씀드렸습니다. 그런데 <b>강연을 준비하며 직접 실험해보니 그렇게 간단하지 않았습니다.</b></p>
+</section>
+
+<section class="s dark div-s" data-part="4부 함께 발굴">
+  <div class="pnum">04</div>
+  <h2>함께 발굴합니다</h2>
+  <p class="sub">실패를 먼저 보여드리고, 한 단계 올라갔다가, 원문으로 내려갑니다.</p>
+</section>
+
+<section class="s" data-part="4부 함께 발굴">
+  <div class="tag">시연 ④ · 객석 요청</div>
+  <h2 class="big">찾아보고 싶은 것,<br>말씀해 주십시오</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>이렇게 말씀해 주시면 됩니다</h3><ul>
+        <li>“<b>1950년대 우리 동네</b> 사진이 있을까요”</li>
+        <li>“<b>할아버지가 하와이로 가셨는데</b> 명부가 있나요”</li>
+        <li>“<b>제가 다닌 학교</b>가 나오는 자료가 있을까요”</li>
+      </ul></div>
+      <div class="card"><h3>같이 할 일</h3><ul>
+        <li>이름을 <b>세 가지로</b> 바꿔 넣어봅니다</li>
+        <li><b>국가 필터를 끕니다</b></li>
+        <li>나오면 <b>링크를 열어 확인</b>합니다</li>
+        <li>안 나오면 — <b>그것도 오늘의 결과</b>입니다</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>4부 · 시연</span><span>78</span></div>
+  <aside class="nt"><b>강연에서 가장 강력한 순간.</b> 실패해도 “이게 발굴의 실제 모습”으로 회수 가능합니다.</aside>
+</section>
+
+<section class="s" data-part="4부 함께 발굴">
+  <div class="tag">시연 ⑥ · 교차 발굴</div>
+  <h2 class="sm">같은 해, 같은 도시, 두 개의 지도, 두 개의 이름</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>서울에서 만든 것</h3><ul>
+        <li><b>『대경성정도(大京城精圖)』</b> 1936</li>
+        <li>지성당 발행 · <b>경성부 교열</b></li>
+        <li>17장 구성 지번도 · 일람도 1:25,000</li>
+        <li>관할구역 확장과 도시계획 확정 직후</li>
+        <li>서울역사박물관 소장</li>
+      </ul></div>
+      <div class="card"><h3>워싱턴에 있는 것</h3><ul>
+        <li><b>Keijo, Japan — 1st / 2nd Edition</b></li>
+        <li class="mono">NAID <a class="rl" href="https://catalog.archives.gov/id/220870222" target="_blank" rel="noopener">220870222</a> · 226 · 218</li>
+        <li>나라 표시가 <b>Japan</b></li>
+        <li><span class="mono">Seoul</span>로도 <span class="mono">Korea</span>로도 안 나옴</li>
+      </ul></div>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>같은 해에 만들어진 같은 도시의 지도가, 한쪽은 ‘대경성’이고 한쪽은 ‘일본의 게이조’입니다.</b> 두 장을 나란히 놓는 것 — 그게 오늘 여러분이 배우신 일입니다.
+    </div>
+  </div>
+  <div class="foot"><span>4부 · 함께 발굴</span><span>79</span></div>
+  <aside class="nt">가능하면 두 지도 이미지를 실제로 나란히 띄우십시오. 서울기록원 강연에서 가장 반응이 큰 장면이 될 겁니다.</aside>
+</section>
+
+<section class="s" data-part="4부 함께 발굴">
+  <div class="tag">시연 ⑦ · 옆을 훑기</div>
+  <h2 class="sm">한 건이 열 건이 되는 순간</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:16.5px;line-height:1.95">
+      <span class="r">1. 검색으로 한 건을 찾습니다</span><br>
+      &nbsp;&nbsp;&nbsp;<span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1280/A1" target="_blank" rel="noopener">OCB 1/1280/A1</a></span> <span class="r">— China – Korea Peninsula – Port Hamilton</span><br><br>
+      <span class="r">2. 마지막 마디를 바꿔가며 넣습니다</span><br>
+      &nbsp;&nbsp;&nbsp;<span class="q">A2 · A3 · A4 · A5 · A6 · A7 · A8 · A9 · A10</span><br><br>
+      <span class="r">3. 결과 —</span> <span class="q">1846년부터 1915년까지, 열 건 연속</span>
+    </div>
+    <div class="note" style="margin-top:20px">
+      <b>이건 검색이 아니라 서가를 걷는 일입니다.</b> 서고는 물리적으로 붙어 있어서, 같은 주제는 번호가 이어집니다. <b>검색어를 모르는 자료를 찾는 유일한 방법</b>이기도 합니다.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>다른 사례</b> — <span class="mono"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881/7181" target="_blank" rel="noopener">FO 881/7181</a></span>(군산·마산포·성진 조계) 옆에는 <span class="mono"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881/7136X" target="_blank" rel="noopener">FO 881/7136X</a></span>(진남포·목포 조계)가 있었습니다. <b>검색으로는 한 건씩만 나왔습니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>4부 · 함께 발굴</span><span>80</span></div>
+  <aside class="nt"><b>실시간으로 해 보이십시오.</b> A1을 열고, 주소창의 마지막 글자만 A2로 바꾸는 동작을 보여주는 게 핵심입니다. 시민이 그날 바로 따라 할 수 있습니다.</aside>
+</section>
+
+<section class="s dark div-s" data-part="5부 누구나 발굴자">
+  <div class="pnum">05</div>
+  <h2>누구나 발굴자가 된다</h2>
+  <p class="sub">낭만적인 말이 아닙니다. 아카이브가 인력이 없어서 못 한 일을 시민이 대신하는 것입니다.</p>
+</section>
+
+<section class="s" data-part="5부 누구나 발굴자">
+  <div class="tag">기록을 남기는 법 ②</div>
+  <h2 class="sm">한 건을 찾았으면, 반드시 옆을 보십시오</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="screen" style="font-size:17px;line-height:1.9">
+      <span class="r">검색으로 찾은 것 →</span> <span class="q"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=OCB%201/1280/A1" target="_blank" rel="noopener">OCB 1/1280/A1</a></span><br>
+      <span class="r">옆을 훑었더니 →</span> <span class="q">A2 · A3 · A4 · A5 · A6 · A7 · A8 · A9 · A10</span> <span class="r">— 열 건 연속</span>
+    </div>
+    <div class="note" style="margin-top:22px">
+      <b>서고는 물리적으로 붙어 있습니다.</b> 같은 주제의 자료는 대체로 번호가 이어집니다.<br>
+      <span class="mono"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881/7181" target="_blank" rel="noopener">FO 881/7181</a></span>을 찾으셨다면 <b>7180과 7182도</b> 보십시오. <span class="mono"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=CN%201/14/7" target="_blank" rel="noopener">CN 1/14/7</a></span>이 나왔다면 <b>1/14/1부터 1/14/20까지</b> 훑어보십시오.
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>이게 발굴의 진짜 기술입니다.</b> 검색으로는 한 건만 나와도, 그 옆을 훑으면 열 건이 나옵니다. <b>검색어를 모르는 자료를 찾는 유일한 방법</b>이기도 합니다.
+    </div>
+  </div>
+  <div class="foot"><span>5부 · 누구나 발굴자</span><span>81</span></div>
+  <aside class="nt">4부 시연에서 실제로 해 보이시면 가장 강한 장면이 됩니다. 시민이 그날 바로 써먹을 수 있는 기술입니다.</aside>
+</section>
+
+<section class="s" data-part="5부 함께 이어갈 목록">
+  <div class="tag">5-D ① · 가장 중요한 것부터</div>
+  <h2 class="sm">내놓지 않아도 <span style="color:var(--mineral)">목록에 오를 수 있습니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:22px;line-height:1.6;margin:6px 0 20px">
+      <span style="color:var(--mineral)">사본수집</span><br>
+      <span style="font-size:15px;color:var(--ink-35)">— 기증이 어려운 경우, 사본을 제작하거나 디지털화하여 보존</span>
+    </div>
+    <div class="note warn">
+      <b>집안 대대로 내려온 것을 내놓기 어려우실 수 있습니다.</b> 당연한 마음이죠.<br>
+      <b>그래도 목록에는 올릴 수 있습니다.</b> <b>사본만 만들고 원본은 그대로 두시면 됩니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>이게 왜 중요하냐면</b> — 앞에서 본 「병인양요 일록」이 <b>바로 이 경우</b>였을 겁니다.<br>
+      <b>개인이 소장했고, 기증되지 않았고, 그래서 지금 어디 있는지 모릅니다.</b><br>
+      <b>사본 한 부만 남았어도 우리는 읽을 수 있었습니다.</b>
+    </div>
+    <p class="src">근거 · 국가기록원 민간기록물 수집 — <b>기증 · 구입 · 사본수집</b> 세 방식 · <b>「기증이 어려운 경우, 중요 기록물은 사본을 제작하거나 디지털화하여 보존」</b> · 법적 근거 <b>공공기록물 관리에 관한 법률 제46조</b></p>
+  </div>
+  <div class="foot"><span>5부 함께 이어갈 목록</span><span>82</span></div>
+  <aside class="nt"><b>강연자 본인의 소속 기관 업무입니다.</b> 여기서만큼은 자신 있게, 구체적으로 말씀하십시오. 청중이 가장 실질적으로 얻어 갈 대목입니다.</aside>
+</section>
+
+<section class="s" data-part="5부 함께 이어갈 목록">
+  <div class="tag">5-D ③ · 어디로 연락하나</div>
+  <h2 class="sm">두 곳을 기억하십시오</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>기관</th><th>무엇을</th><th>어떻게</th></tr></thead>
+      <tbody>
+        <tr><td><b>국가기록원</b><br><span style="font-size:13px;color:var(--ink-35)">민간기록물 수집</span></td><td>근·현대 기록<br>편지·일기·수첩·사진<br><b>해외 동포 기록</b></td><td>기증 · 구입 · <b>사본수집</b></td></tr>
+        <tr><td><b>국립중앙도서관</b><br><span style="font-size:13px;color:var(--ink-35)">책다모아</span></td><td><b>고문헌 필사본</b><br>저서·편지·일기<br>단체 문서자료</td><td>방문 · 우편 · <b>택배(착불)</b><br><span class="mono" style="font-size:13px">02-590-0700 (교환 4)</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:16px">
+      <b>「우체국 택배 착불」입니다.</b> <b>보내는 쪽이 돈을 안 냅니다.</b><br>
+      그리고 <b>등록될 때 기증자 이름을 표시</b>해 줍니다.
+    </div>
+    <div class="note" style="margin-top:14px">
+      <b>고문헌 필사본의 수집 기준은 「연구적 또는 심미적 중요성과 역사적 가치」</b>입니다.<br>
+      <b>「일기」가 명시돼 있습니다.</b> — 병인양요 일록 같은 것이 <b>정확히 여기 해당합니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>판단은 기관이 합니다. 우리는 연락만 하면 됩니다.</b><br>
+      <b>「이게 가치가 있을까」를 혼자 고민하지 마십시오.</b>
+    </div>
+    <p class="src">근거 · 국립중앙도서관 <a class="rl" href="https://www.nl.go.kr/NL/contents/N30401020000.do" target="_blank" rel="noopener"><b>책다모아</b></a> 기증안내(방문 평일 10:00~18:00 · 우편 · <b>우체국 택배 착불</b> · 전화 <b>02-590-0700</b> 교환4 · <b>기증자명 표시</b>) · <b>장서개발 기본지침</b>(고문헌 필사본 = 저서·편지·일기 등, <b>연구적·심미적 중요성과 역사적 가치</b> 기준)</p>
+  </div>
+  <div class="foot"><span>5부 함께 이어갈 목록</span><span>83</span></div>
+  <aside class="nt"><b>전화번호를 화면에 크게 띄우십시오.</b> 이 한 줄이 오늘 강연에서 실제로 무언가를 바꿀 수 있는 유일한 부분일지 모릅니다.</aside>
+</section>
+
+<section class="s dark" data-part="5부 함께 이어갈 목록">
+  <div class="tag">5-D ④ · 그리고 이 목록</div>
+  <h2 class="sm">한국고문헌종합목록</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="note">
+      <b>전국의 고전적 소장처를 연계한 통합 목록</b>입니다. 목록 · 해제 · 원문을 제공하죠.<br>
+      <b>오늘 「목록에 올리는 것」을 여러 번 말씀드렸는데, 우리 고문헌은 여기로 모입니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>그래서 두 가지로 쓰실 수 있습니다.</b><br>
+      <b>①</b> 집에 있는 옛 책이 <b>이미 알려진 것인지</b> 확인 — 같은 판본이 있는지 보십시오.<br>
+      <b>②</b> 없으면 <b>알려지지 않은 것</b>입니다. 연락하실 이유가 생긴 거죠.
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>6-B에서 본 그 구조입니다.</b> 2001년 목록이 만들어졌기에 2011년 환수가 가능했죠.<br>
+      <b>목록은 되찾기의 앞단계입니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:16px">
+      <b>오늘 제가 해외 목록을 뒤진 것도 같은 일입니다.</b><br>
+      <b>다른 나라 목록에서 우리 것을 찾는 일과, 우리 목록에 우리 것을 올리는 일은 한 가지입니다.</b>
+    </div>
+    <p class="src">참고 · 국립중앙도서관 <b>한국고문헌종합목록</b> — 전국 고전적 소장처 연계, 목록·해제·원문 제공 · <b>국가자료종합목록</b>(전국 공공도서관 통합 DB) · <b>온나루 통합검색</b></p>
+  </div>
+  <div class="foot"><span>5부 함께 이어갈 목록</span><span>84</span></div>
+  <aside class="nt"><b>5부의 착지입니다.</b> 마지막 문장 — “찾는 일과 올리는 일은 한 가지”가 강연 전체를 하나로 묶습니다.</aside>
+</section>
+
+<section class="s dark div-s" data-part="5부 함께 이어갈 목록">
+  <div class="pnum" style="font-size:56px">5-D</div>
+  <h2>목록에 올리는 방법</h2>
+  <p class="sub">「기증되지 않으면 ①이 된다」고 말씀드렸죠. <b>그럼 어떻게 해야 하는지</b> 알아봤습니다.</p>
+</section>
+
+<section class="s" data-part="5부 함께 이어갈 목록">
+  <div class="tag">5-D ① · 가장 중요한 것부터</div>
+  <h2 class="sm">내놓지 않아도 <span style="color:var(--mineral)">목록에 오를 수 있습니다</span></h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="say" style="font-size:22px;line-height:1.6;margin:6px 0 20px">
+      <span style="color:var(--mineral)">사본수집</span><br>
+      <span style="font-size:15px;color:var(--ink-35)">— 기증이 어려운 경우, 사본을 제작하거나 디지털화하여 보존</span>
+    </div>
+    <div class="note warn">
+      <b>집안 대대로 내려온 것을 내놓기 어려우실 수 있습니다.</b> 당연한 마음이죠.<br>
+      <b>그래도 목록에는 올릴 수 있습니다.</b> <b>사본만 만들고 원본은 그대로 두시면 됩니다.</b>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <b>이게 왜 중요하냐면</b> — 앞에서 본 「병인양요 일록」이 <b>바로 이 경우</b>였을 겁니다.<br>
+      <b>개인이 소장했고, 기증되지 않았고, 그래서 지금 어디 있는지 모릅니다.</b><br>
+      <b>사본 한 부만 남았어도 우리는 읽을 수 있었습니다.</b>
+    </div>
+    <p class="src">근거 · 국가기록원 민간기록물 수집 — <b>기증 · 구입 · 사본수집</b> 세 방식 · <b>「기증이 어려운 경우, 중요 기록물은 사본을 제작하거나 디지털화하여 보존」</b> · 법적 근거 <b>공공기록물 관리에 관한 법률 제46조</b></p>
+  </div>
+  <div class="foot"><span>5부 함께 이어갈 목록</span><span>85</span></div>
+  <aside class="nt"><b>강연자 본인의 소속 기관 업무입니다.</b> 여기서만큼은 자신 있게, 구체적으로 말씀하십시오. 청중이 가장 실질적으로 얻어 갈 대목입니다.</aside>
+</section>
+
+<section class="s dark div-s" data-part="5부 함께 이어갈 목록">
+  <div class="pnum" style="font-size:56px">5-E</div>
+  <h2>방법을 물려주는 실험</h2>
+  <p class="sub">오늘 쓴 방법을 <b>스킬로 묶어</b> 손대지 않은 주제에 그대로 적용해봤습니다. <b>신미양요</b>입니다.</p>
+</section>
+
+<section class="s void" data-part="5부 함께 이어갈 목록">
+  <div class="tag">5-E ③ · 그래서</div>
+  <div class="body">
+    <div class="say lg">
+      제가 찾은 것보다<br>
+      <span>찾는 방법</span>이<br>
+      더 오래 남습니다.
+    </div>
+    <p class="sub" style="margin-top:30px;font-size:19px">
+      오늘 보여드린 것은 자료 목록이 아니라 <b style="color:#F1F1EC">순서와 요령</b>입니다.<br>
+      <b style="color:#F1F1EC">국내 먼저 · 짧게 · 하나씩 · 사람 이름으로 · 번호 앞뒤를 훑고 · 양쪽을 겹쳐서.</b>
+    </p>
+    <p class="sub" style="margin-top:22px;font-size:18px">
+      이걸 문서로 묶어 공개해 두었습니다.<br>
+      <b style="color:#F1F1EC">고쳐 쓰셔도 되고, 틀린 곳을 알려주셔도 됩니다.</b>
+    </p>
+  </div>
+  <div class="foot"><span>5부 함께 이어갈 목록</span><span>86</span></div>
+  <aside class="nt"><b>5부의 착지이자 강연 전체의 착지입니다.</b> 천천히. “제가 찾은 것보다 찾는 방법이”에서 한 박자 쉬십시오.</aside>
+</section>
+
+<section class="s" data-part="맺음">
+  <div class="tag">오늘 확인한 것</div>
+  <h2>숫자로 정리하면</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="numrow n4">
+      <div class="num"><div class="v">8</div><div class="l">아카이브</div></div>
+      <div class="num"><div class="v">200+</div><div class="l">참조코드까지 확인한 기록</div></div>
+      <div class="num"><div class="v">10</div><div class="l">검색을 가로막는 층위</div></div>
+      <div class="num"><div class="v">7</div><div class="l">조선의 철자</div></div>
+    </div>
+    <div class="numrow n4" style="margin-top:18px">
+      <div class="num"><div class="v">13</div><div class="l">서울의 이름</div></div>
+      <div class="num"><div class="v">20+</div><div class="l">확인된 도시명 변형</div></div>
+      <div class="num"><div class="v">3</div><div class="l">국가기록원 소장 원본</div></div>
+      <div class="num no"><div class="v">6</div><div class="l"><b>사라진 문서</b><br>— 셀 수 있었던 것만</div></div>
+    </div>
+    <div class="note" style="margin-top:22px">
+      <b>앞의 일곱 칸은 “찾아냈다”는 숫자입니다. 마지막 한 칸만 “잃었다”는 숫자고요.</b><br>
+      그런데 오늘 강연에서 가장 오래 기억에 남는 건 <b>아마 그 마지막 칸일 겁니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>87</span></div>
+  <aside class="nt">맺음의 무거운 구간으로 넘어가기 직전, <b>한 번 숨을 고르는 자리</b>입니다. 숫자를 빠르게 읽고 마지막 칸에서 멈추십시오.</aside>
+</section>
+
+<section class="s dark" data-part="맺음">
+  <div class="tag">오늘 우리가 내려간 길</div>
+  <h2>열 겹, 다시 한 번</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="strata">
+      <div class="st ai"><span class="d">01</span><span class="nm">독음 — Fusan · Heijo · Jinsen</span><span class="who">기계 ○</span></div>
+      <div class="st ai"><span class="d">02</span><span class="nm">로마자 체계 — Chosŏn에서 Joseon으로</span><span class="who">기계 ○</span></div>
+      <div class="st mid"><span class="d">03</span><span class="nm">개명 — 경성이 서울이 되기까지</span><span class="who">역사 △</span></div>
+      <div class="st hu"><span class="d">04</span><span class="nm">외래 명명 — 거문도는 Port Hamilton</span><span class="who">기록 ✕</span></div>
+      <div class="st hu"><span class="d">05</span><span class="nm">인명 — 장면 총리는 알파벳 M에</span><span class="who">기록 ✕</span></div>
+      <div class="st ai"><span class="d">06</span><span class="nm">언어 — 파리에 있는 조선</span><span class="who">번역 ○</span></div>
+      <div class="st hu"><span class="d">07</span><span class="nm">귀속 — 서울이 ‘일본’ 서랍에</span><span class="who">관점 ✕</span></div>
+      <div class="st mid"><span class="d">08</span><span class="nm">코드 — 895 · FK · bpt6k · BA</span><span class="who">지식 △</span></div>
+      <div class="st hu"><span class="d">09</span><span class="nm">기술 심도 — Documents: 1782</span><span class="who">사람만</span></div>
+      <div class="st none"><span class="d">10</span><span class="nm">결락 — 1910년 8월 29일</span><span class="who">아무도</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>88</span></div>
+  <aside class="nt"><b>빠르게 훑으십시오.</b> 각 층의 이름과 대표 사례만 짚고 넘어가면 됩니다. 청중이 “아 저걸 다 배웠구나” 하고 느끼는 순간입니다.</aside>
+</section>
+
+<section class="s dark" data-part="맺음">
+  <div class="tag">그리고 서고는 열세 곳</div>
+  <h2 class="sm">알파벳 세 가지를 건넜습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c3">
+      <div class="card"><h3>로마자</h3><ul>
+        <li>미국 <b>Chosen · Keijo</b></li>
+        <li>영국 <b>Corea · Chemulpo</b></li>
+        <li>프랑스 <b>Corée</b></li>
+        <li>스웨덴 <b>gata · byggnad</b></li>
+      </ul></div>
+      <div class="card"><h3>한자</h3><ul>
+        <li>일본 <b>朝鮮 · 京城</b></li>
+        <li>일본 <b>不逞團關係雜件</b></li>
+        <li>중국 <b>大韓民國臨時政府</b></li>
+      </ul></div>
+      <div class="card"><h3>키릴</h3><ul>
+        <li>러시아 <b>Корея</b></li>
+        <li>중앙아시아 <b>Корё сарам</b></li>
+        <li>몽골 <b>Ли Тэ Жүн</b></li>
+      </ul></div>
+    </div>
+    <div class="note" style="margin-top:22px">
+      <b>어느 것도 한글이 아닙니다.</b> 우리 기록을 찾으려면, 우리가 쓰지 않는 글자를 건너야 합니다.<br>
+      <b>그게 오늘 배우신 일의 전부입니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>89</span></div>
+  <aside class="nt">맺음의 무거운 구간(<a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881/9951X" target="_blank" rel="noopener">FO 881/9951X</a>)으로 들어가기 직전, <b>오늘의 지리적 확장을 한 번 정리</b>하는 자리입니다.</aside>
+</section>
+
+<section class="s void" data-part="맺음">
+  <div class="tag">사라진 쪽</div>
+  <div class="body">
+    <div class="redact">
+      <span class="bar"></span>
+      <div class="cap"><a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881/9951X" target="_blank" rel="noopener">FO 881/9951X</a> · <a class="rl" href="https://discovery.nationalarchives.gov.uk/results/r?_q=FO%20881%2F1910" target="_blank" rel="noopener">1910</a> Aug 29 · Missing at transfer</div>
+    </div>
+    <p class="sub" style="margin-top:30px;font-size:19px;text-align:center">목록에만 남았습니다.</p>
+  </div>
+  <div class="foot"><span>맺음</span><span>90</span></div>
+</section>
+
+<section class="s dark" data-part="맺음">
+  <div class="tag">지켜진 쪽</div>
+  <h2 class="sm">JANIS 75 — 문서도 남고, 그 문서를 다룬 기록까지 남았습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <div class="cols c2">
+      <div class="card"><h3>문서</h3><ul>
+        <li>1945년 4월 작성</li>
+        <li><b>72년간 비밀</b></li>
+        <li>2017년 3월 22일 <b>비밀해제</b></li>
+        <li>지금 누구나 무료로 열람</li>
+      </ul></div>
+      <div class="card"><h3>그 문서를 다룬 기록</h3><ul>
+        <li><b>CHANGE OF CLASSIFICATION</b></li>
+        <li>언제 · 누가 · 왜 등급을 바꿨는지</li>
+        <li>결재 문서까지 남아 있음</li>
+      </ul></div>
+    </div>
+    <div class="note" style="margin-top:22px">
+      한쪽은 문서가 사라졌고, 한쪽은 문서도 남고 그 문서를 다룬 기록까지 남았습니다.<br><b>이 차이를 만드는 게 기록관리입니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>91</span></div>
+</section>
+
+<section class="s" data-part="맺음">
+  <div class="tag">그리고 이 건물</div>
+  <h2 class="sm">병을 관리하던 자리에, 지금은 기억을 관리하는 기관이 서 있습니다</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <tbody>
+        <tr><td class="c">~2011</td><td>국립보건원 → <b>질병관리본부</b> (녹번동 7번지 일대 61,221.4㎡)</td></tr>
+        <tr><td class="c">2011.3</td><td>질병관리본부 오송 이전, 서울시가 인수</td></tr>
+        <tr><td class="c">2013.5</td><td>서울혁신파크 조성 계획 발표</td></tr>
+        <tr><td class="c"><b>2019.5</b></td><td><b>서울기록원 정식 개원</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:22px">
+      이 건물 지을 때 반대가 있었습니다. <b>“금싸라기 땅에 웬 문서 창고냐”</b>고요.<br><br>
+      오늘 제가 보여드린 게 그 질문에 대한 답입니다 — 워싱턴에 있는 서울 사진, 런던에 있는 인천 사진, 파리에 있는 조선 지도, 그리고 <b>영영 사라진 1910년 8월 29일의 문서.</b>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>92</span></div>
+</section>
+
+<section class="s dark" data-part="맺음">
+  <div class="body">
+    <div class="say lg">
+      기록은 만들어질 때 지키지 않으면,<br>
+      백 년 뒤에 남의 나라 서고에서<br>
+      <span>다른 이름으로 찾아야 합니다.</span><br><br>
+      그리고 어떤 것은 <span>영영 못 찾습니다.</span>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>93</span></div>
+</section>
+
+<section class="s" data-part="맺음">
+  <div class="tag">처음으로 돌아가겠습니다</div>
+  <div class="body">
+    <div class="say lg light" style="color:var(--ink)">
+      녹번.<br>
+      푸른 광물이냐, 버려둔 녹봉이냐.<br>
+      <span style="color:var(--mineral)">아직도 두 갈래입니다.</span>
+    </div>
+    <p class="sub" style="margin-top:32px;font-size:19px">그런데 이제 여러분은 아십니다. 이 자리의 기록을 찾으려면 <b>한성부 · 고양군 · 서울시 — 서랍 세 개를 열어야 한다</b>는 걸요.</p>
+  </div>
+  <div class="foot"><span>맺음</span><span>94</span></div>
+</section>
+
+<section class="s dark" data-part="맺음">
+  <div class="body">
+    <div class="say lg">
+      어쩌면 워싱턴이나 런던의 어느 상자 안에,<br>
+      1945년에 이 고개를 지나간 누군가가 남긴 한 줄이<br>
+      <span>아직 목록에 오르지 못한 채</span> 들어 있을지도 모릅니다.<br><br>
+      <span>그 한 줄을 찾아서 적어두는 사람이,<br>오늘 이후로 여러분입니다.</span>
+    </div>
+  </div>
+  <div class="foot"><span>맺음</span><span>95</span></div>
+  <aside class="nt"><b>화면을 보지 말고 청중을 보며.</b> 마지막 두 문장은 외우십시오.</aside>
+</section>
+
+<section class="s dark" data-part="출처 일람">
+  <div class="tag">부록 · 그래서 배운 것</div>
+  <h2 class="sm">실패한 넷이 가르쳐준 것</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>실패</th><th>왜 안 나왔나</th><th>교훈</th></tr></thead>
+      <tbody>
+        <tr><td><b>Deer Island</b></td><td>제가 <b>추정으로 만든 검색어</b>였습니다</td><td><b>추정과 확인은 다릅니다</b></td></tr>
+        <tr><td><b>Taikyu</b></td><td>음독 규칙은 맞지만 <b>카탈로그가 그 표기를 쓰지 않았습니다</b></td><td>규칙이 <b>실제 용례를 보장하지 않습니다</b></td></tr>
+        <tr><td><b>Chemulpo harbour chart</b></td><td>제물포는 <b>별도 해도 서랍이 없습니다</b></td><td><b>서랍이 없는 곳도 있습니다</b></td></tr>
+        <tr><td><b>Mongolia Korea Urga</b></td><td>몽골 기록은 <b>영어로 기술되지 않았습니다</b></td><td><b>6층은 아직 안 뚫렸습니다</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:20px">
+      <b>마지막 줄이 오늘 강연의 한계입니다.</b><br>
+      저는 몽골·중국·중앙아시아 기록을 <b>기관 단위로만</b> 말씀드렸습니다. <b>개별 기록에는 아직 닿지 못했습니다.</b>
+    </div>
+    <div class="note warn" style="margin-top:14px">
+      <b>그래서 이 셋은 여러분께 숙제로 드립니다.</b> 현지어를 하시는 분, 그 나라에 연이 닿는 분이 계시다면 — <b>오늘 이 강연에서 가장 멀리 갈 사람은 제가 아니라 그분입니다.</b>
+    </div>
+  </div>
+  <div class="foot"><span>출처 일람</span><span>부록 8-A</span></div>
+  <aside class="nt"><b>강연을 닫는 가장 좋은 방식입니다.</b> 한계를 밝히고 넘기면, 5부 「누구나 발굴자」가 수사가 아니라 <b>실제 부탁</b>이 됩니다.</aside>
+</section>
+
+<section class="s" data-part="질의응답">
+  <div class="tag">예상 질문 ①</div>
+  <h2 class="sm">자주 나오는 네 가지</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>질문</th><th>답</th></tr></thead>
+      <tbody>
+        <tr><td><b>“AI가 틀린 걸 알려주면 어떡하나요?”</b></td><td>틀립니다. 그래서 <b>마지막 단계가 원본 링크 열기</b>입니다. AI는 <b>어디를 볼지</b>만 알려주고, <b>거기 있는지</b>는 사람이 확인합니다</td></tr>
+        <tr><td><b>“한자를 모르는데요”</b></td><td>1층만 못 씁니다. <b>나머지 아홉 층은 그대로 쓰실 수 있습니다.</b> 그리고 오늘 드린 대조표에 주요 도시는 다 적혀 있습니다</td></tr>
+        <tr><td><b>“찾은 사진, 블로그에 올려도 되나요?”</b></td><td><b>누가 언제 만들었는지</b> 보십시오. 미국 연방정부 제작물은 대체로 자유롭습니다. <b>출처는 반드시 밝히시고</b>, 애매하면 소장기관에 물어보십시오</td></tr>
+        <tr><td><b>“북한 지역 자료도 찾을 수 있나요?”</b></td><td>있습니다. 오늘 <b>Heijo(평양)·Genzan(원산)·Seishin(청진)·Chinnampo(진남포)</b> 다 나왔습니다. 다만 <b>지금 이름과 다른 경우가 많습니다</b> — 성진은 김책, 진남포는 남포입니다</td></tr>
+      <tr><td><b>“중국·러시아 자료는 어떻게 접근하나요?”</b></td><td>온라인 공개 범위가 서구보다 좁습니다. <b>일본(JACAR)이 가장 열려 있고 한국어 화면도 있습니다.</b> 중국·러시아는 <b>국내 연구자가 이미 인용한 참조코드</b>를 논문 각주에서 얻는 것이 현실적인 출발점입니다</td></tr>
+        <tr><td><b>“한자·키릴을 못 쓰는데요”</b></td><td>배포자료의 검색어를 <b>복사해서 붙여넣기</b> 하시면 됩니다. <span class="mono">朝鮮</span> <span class="mono">Корё сарам</span> — <b>타이핑할 필요가 없습니다</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>질의응답</span><span>96</span></div>
+  <aside class="nt">화면에 띄우지 않고 <b>손에만 들고 계셔도</b> 됩니다. 질문이 나오면 그때 띄우십시오.</aside>
+</section>
+
+<section class="s" data-part="질의응답">
+  <div class="tag">예상 질문 ②</div>
+  <h2 class="sm">답하기 조심스러운 세 가지</h2>
+  <div class="rule"></div>
+  <div class="body top">
+    <table class="sm">
+      <thead><tr><th>질문</th><th>어떻게 답할까</th></tr></thead>
+      <tbody>
+        <tr><td><b>“일제가 Corea를 Korea로 바꿨다면서요?”</b></td><td><b>본문에서 이미 다뤘습니다.</b> 1895년 우표에 이미 Korea가 있었습니다. <b>“일제가 바꾼 건 C를 K로가 아니라 Korea를 Chosen으로”</b>로 정리하십시오</td></tr>
+        <tr><td><b>“독도는 왜 안 다루셨나요?”</b></td><td>“<b>카탈로그 용어가 Liancourt Rocks인 건 사실</b>이고, 그건 검색 기법의 문제입니다. 영유권 문제는 제 강연 범위를 넘습니다” — <b>여기서 멈추십시오</b></td></tr>
+        <tr><td><b>“아카이브가 일부러 숨긴 건 아닌가요?”</b></td><td><b>아닙니다.</b> 출처주의라는 원칙을 지킨 결과입니다. 그리고 인력이 모자란 것이지 감춘 게 아닙니다. <b>7층·9층을 다시 짚어주십시오</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:20px">
+      <b>공통 원칙 — 모르면 모른다고 하십시오.</b> 오늘 「확인하지 못한 것들」 슬라이드를 만든 이유가 그것이고, 그 태도가 이 강연의 신뢰를 지탱합니다.
+    </div>
+  </div>
+  <div class="foot"><span>질의응답</span><span>97</span></div>
+</section>
+
+<section class="s dark cover" data-part="질의응답">
+  <div class="tag">감사합니다</div>
+  <h1>Chosen과 Joseon 사이<br><em>누구나 발굴자가 된다</em></h1>
+  <p class="lead">질문 받겠습니다.</p>
+  <div class="meta">
+    <div>배포자료<b>검색어 사전 · 3단계 발굴법</b></div>
+    <div>전체 대장<b>10층 · 200여 건 · 참조코드 포함</b></div>
+  </div>
+  <aside class="nt"><b>반드시 나올 질문:</b> “일제가 Corea를 Korea로 바꿨다는 게 사실인가요?” → 근거가 약합니다. <b>1895년 7월 22일 발행 5푼 우표에 이미 Korea</b>가 쓰여 있고, 19~20세기에 두 철자가 함께 쓰였습니다. 당시 주한 미국공사 알렌도 Korea를 썼습니다.</aside>
+</section>
+
+</div>
+
+<div id="notes"><h4>발표 노트</h4><div id="nbody"></div></div>
+
+<div id="ui">
+  <span id="part">여는 장면</span>
+  <button id="prev">◀</button>
+  <span id="count">1 / 1</span>
+  <button id="next">▶</button>
+  <button id="ntoggle">노트 N</button>
+  <button id="print">인쇄</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.s'));
+  var stage=document.getElementById('stage'),count=document.getElementById('count'),
+      partEl=document.getElementById('part'),bar=document.getElementById('bar'),
+      notes=document.getElementById('notes'),nbody=document.getElementById('nbody');
+  var i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    count.textContent=(i+1)+' / '+slides.length;
+    partEl.textContent=slides[i].dataset.part||'';
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    var a=slides[i].querySelector('.nt');
+    nbody.innerHTML=a?a.innerHTML:'<span style="color:#5E656C">이 슬라이드에는 노트가 없습니다.</span>';
+    location.hash='p'+(i+1);
+  }
+  function fit(){
+    var s=Math.min((window.innerWidth-(notes.classList.contains('on')?440:56))/1280,
+                   (window.innerHeight-96)/720);
+    stage.style.transform='scale('+s+')';
+  }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.getElementById('print').onclick=function(){window.print();};
+  document.getElementById('ntoggle').onclick=function(){notes.classList.toggle('on');fit();};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');fit();}
+  });
+  stage.addEventListener('click',function(e){
+    if(e.clientX<window.innerWidth/2)show(i-1);else show(i+1);
+  });
+  window.addEventListener('resize',fit);fit();
+  var m=/^#p(\d+)$/.exec(location.hash);
+  show(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>
