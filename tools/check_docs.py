@@ -9,6 +9,7 @@
   4) 안쪽 앵커(#id)가 모두 존재하는가
   5) ZIP 2종이 열리고 항목이 비어 있지 않은가
   6) 바깥에서 받아 오는 것은 웹폰트뿐인가 (오프라인 발표 전제)
+  7) KO/EN 문구 사전의 키가 같은가 (언어 전환 시 다른 언어가 남지 않도록)
 
 사용:  python tools/check_docs.py
 """
@@ -51,6 +52,20 @@ def parse(path: Path) -> Links:
     p = Links()
     p.feed(path.read_text(encoding="utf-8"))
     return p
+
+
+def object_block(text: str, marker: str) -> str:
+    """`"ko": {` 부터 짝이 맞는 `}` 까지 잘라낸다."""
+    i = text.index(marker)
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[i:j + 1]
+    raise ValueError("unbalanced object")
 
 
 def main():
@@ -109,6 +124,20 @@ def main():
         for tag in re.findall(r'<(?:script[^>]*src|link[^>]*href)="(http[^"]+)"', text):
             hosts.add(urlparse(tag).netloc)
     check("바깥 의존은 웹폰트뿐", hosts <= {"fonts.googleapis.com", "fonts.gstatic.com"}, str(sorted(hosts)))
+
+    # 7) KO/EN i18n 키 패리티
+    text = index.read_text(encoding="utf-8")
+    ko = object_block(text, '"ko": {')
+    en = object_block(text, '"en": {')
+    ko_keys = set(re.findall(r'"([A-Za-z0-9_.]+)"\s*:', ko)) - {"ko"}
+    en_keys = set(re.findall(r'"([A-Za-z0-9_.]+)"\s*:', en)) - {"en"}
+    check(f"KO/EN 문구 키가 같음 ({len(ko_keys)} / {len(en_keys)})", ko_keys == en_keys,
+          f"KO만 {sorted(ko_keys - en_keys)[:3]} · EN만 {sorted(en_keys - ko_keys)[:3]}"
+          if ko_keys != en_keys else "")
+    used = set(re.findall(r'data-i18n(?:-html)?="([^"]+)"', text))
+    missing_keys = sorted(k for k in used if k not in ko_keys or k not in en_keys)
+    check(f"HTML이 쓰는 문구 키가 사전에 있음 ({len(used)}개)", not missing_keys,
+          ", ".join(missing_keys[:5]))
 
     print("─" * 66)
     print(f" 결과: {PASS} PASS / {FAIL} FAIL")
