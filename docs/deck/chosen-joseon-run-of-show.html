@@ -4,21 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>진행 대본 — Chosen과 Joseon 사이</title>
+<meta name="description" content="90분 강연 진행 대본 — 타이밍·정적 지점·압축 순서·시연 대본·사고 대응. 488장 전체 덱과 107장 실연본을 같은 순서로 묶은 8구간 진행표.">
+<meta name="theme-color" content="#1F262D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#E4E4DE; --ground-2:#DBDBD3; --card:#F1F1EC;
-  --ink:#16191C; --ink-60:#5A6068; --ink-35:#8E949B;
+  --ink:#16191C; --ink-60:#5A6068; --ink-35:#555D64;
   --rule:#C4C5BC; --vault:#1F262D; --vault-2:#161C22;
-  --mineral:#2E6A63; --mineral-lt:#4C8F86; --oxide:#7A2B20;
+  --mineral:#2E6A63; --mineral-ink:#265C56; --mineral-lt:#6FB3A8; --oxide:#7A2B20;
   --maxw:1080px;
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
+html,body{touch-action:manipulation;}
 body{margin:0;background:var(--ground);color:var(--ink);
   font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:16px;line-height:1.7;
+  overflow-wrap:anywhere;
   -webkit-font-smoothing:antialiased;}
 h1,h2,h3,h4{font-family:'Song Myung',serif;font-weight:400;margin:0;letter-spacing:-.01em;}
 .mono,code{font-family:'IBM Plex Mono',monospace;}
@@ -37,8 +41,9 @@ nav.top{position:sticky;top:0;z-index:50;background:rgba(228,228,222,.95);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:0 28px;}
 nav.top .in{max-width:var(--maxw);margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}
 nav.top .in::-webkit-scrollbar{display:none;}
-nav.top a{flex:0 0 auto;padding:13px 13px 11px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;
-  color:var(--ink-60);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;}
+nav.top a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:13px 13px 11px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+  color:var(--ink-60);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:color .18s,border-color .18s;}
 nav.top a:hover,nav.top a:focus-visible{color:var(--mineral);border-bottom-color:var(--mineral);}
 
 main{max-width:var(--maxw);margin:0 auto;padding:0 28px 110px;}
@@ -49,7 +54,7 @@ section{padding-top:66px;}
 .sec-head h2{font-size:clamp(22px,3vw,31px);margin-top:8px;line-height:1.34;}
 .sec-head .lede{margin-top:12px;color:var(--ink-60);max-width:70ch;font-size:15px;}
 
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;}
 caption{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-35);padding-bottom:9px;}
 th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
@@ -61,21 +66,22 @@ td.t{font-family:'IBM Plex Mono',monospace;color:var(--mineral);font-weight:500;
 .scroll{overflow-x:auto;}
 
 .note{border-left:3px solid var(--mineral);background:rgba(46,106,99,.06);
-  padding:15px 20px;margin:18px 0;font-size:14.5px;line-height:1.68;}
-.note b{color:var(--mineral);}
+  padding:15px 20px;margin:18px 0;font-size:15px;line-height:1.68;}
+.note b{color:var(--mineral-ink);}
 .warn{border-left-color:var(--oxide);background:rgba(122,43,32,.06);}
 .warn b{color:var(--oxide);}
 .say{font-family:'Song Myung',serif;font-size:17px;line-height:1.78;padding:19px 23px;
   background:var(--vault);color:#E7E7E1;margin:20px 0;}
 .say span{color:var(--mineral-lt);}
 .say .tag{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;
-  color:#767D84;margin-bottom:10px;text-transform:uppercase;}
+  color:#A7AEB4;margin-bottom:10px;text-transform:uppercase;}
 
 .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:16px 0;}
 .card{background:var(--card);border:1px solid var(--rule);padding:18px 20px;}
-.card h4{font-size:17px;margin-bottom:8px;}
+.card h3{font-size:17px;margin-bottom:8px;}
 .card ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.65;color:var(--ink-60);}
 .card li b{color:var(--ink);}
+h3{font-size:17px;margin:26px 0 4px;}
 h4{font-size:17px;margin:26px 0 4px;}
 p{margin:10px 0;}
 ul{margin:10px 0;padding-left:20px;}li{margin:5px 0;}
@@ -90,15 +96,22 @@ ul{margin:10px 0;padding-left:20px;}li{margin:5px 0;}
 .bar{display:flex;height:26px;margin:6px 0 18px;border:1px solid var(--rule);}
 .bar div{display:flex;align-items:center;justify-content:center;
   font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#fff;overflow:hidden;}
-.b1{background:#3E6B63;} .b2{background:#2E6A63;} .b3{background:#4C8F86;}
-.b4{background:#9A8455;} .b5{background:#7A2B20;} .b6{background:#1F262D;}
+.b1{background:#3E6B63;} .b2{background:#2E6A63;} .b3{background:#3F7D75;}
+.b4{background:#8A7444;} .b5{background:#7A2B20;} .b6{background:#1F262D;}
 
-footer{background:var(--vault);color:#8B9299;padding:40px 28px;border-top:6px solid var(--mineral);}
-footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.9;}
+footer{background:var(--vault);color:#A8B0B6;padding:40px 28px 34px;border-top:6px solid var(--mineral);}
+footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.85;}
+footer .lede{color:#F1F1EC;font-size:13px;letter-spacing:.04em;margin:0 0 6px;}
+footer p{margin:0 0 6px;}
+footer .links{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:12px 0 0;padding:0;}
+footer .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#E4E4DE;
+  text-decoration:none;border:1px solid #3E474F;transition:border-color .15s,color .15s;}
+footer .links a:hover,footer .links a:focus-visible{color:var(--mineral-lt);border-color:var(--mineral-lt);}
+footer .meta{width:100%;margin-top:12px;padding-top:12px;border-top:1px solid #333B43;font-size:11.5px;color:#B7BEC4;}
 
 @media print{nav.top{display:none;}body{background:#fff;}.card,.say,table{break-inside:avoid;}}
 @media(max-width:640px){main{padding:0 20px 70px;}.mast{padding:48px 20px 40px;}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;animation:none!important;}}
 </style>
 </head>
 <body>
@@ -170,7 +183,7 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
       <tr><td><b>4부 함께 발굴</b></td><td class="c">12</td><td class="c"><b>5</b></td><td class="t">7분</td><td class="t">1:35</td><td>객석 참여. <b>안 되면 통째로 생략</b></td></tr>
       <tr><td><b>5부 누구나 발굴자</b></td><td class="c">23</td><td class="c"><b>8</b></td><td class="t">10분</td><td class="t">1:45</td><td><b>사본수집 · 02-590-0700</b> 반드시. <b>절대 압축 금지</b></td></tr>
       <tr><td><b>맺음</b></td><td class="c">9</td><td class="c"><b>4</b></td><td class="t">5분</td><td class="t">1:50</td><td>「찾는 방법이 더 오래 남습니다」</td></tr>
-      <tr style="border-top:2px solid var(--oxide)"><td><b>합계</b></td><td class="c"><b>488</b></td><td class="c"><b>106</b></td><td class="t"><b>110분</b></td><td class="t">—</td><td><b>질의응답 10분 별도 → 총 120분</b></td></tr>
+      <tr style="border-top:2px solid var(--oxide)"><td><b>합계</b></td><td class="c"><b>488</b></td><td class="c"><b>107</b></td><td class="t"><b>110분</b></td><td class="t">—</td><td><b>질의응답 10분 별도 → 총 120분</b></td></tr>
     </tbody>
   </table>
   <div class="note warn" style="margin-top:16px">
@@ -179,7 +192,7 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
     <b>덱을 다 넘기려 하면 반드시 실패합니다.</b>
   </div>
   <div class="note" style="margin-top:14px">
-    <b>실연본을 미리 표시해 두십시오.</b> 발표 프로그램에서 <b>「건너뛰기」로 지정</b>하거나, <b>실연본 파일을 이미 만들어 두었습니다 — <span class="mono">chosen-joseon-stage-deck.html</span>(106장)</b>.<br>
+    <b>실연본을 미리 표시해 두십시오.</b> 발표 프로그램에서 <b>「건너뛰기」로 지정</b>하거나, <b>실연본 파일을 이미 만들어 두었습니다 — <span class="mono">chosen-joseon-stage-deck.html</span>(107장)</b>.<br>
     <b>강연자 노트에 「반드시·천천히·가장·핵심」이 적힌 슬라이드가 86장</b>입니다 — <b>그것이 실연본의 뼈대</b>입니다.
   </div>
   </div>
@@ -295,18 +308,18 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
   </table>
   </div>
 
-  <h4>3중 백업</h4>
+  <h3>3중 백업</h3>
   <div class="cards">
-    <div class="card"><h4>1차 · 실시간</h4><ul>
+    <div class="card"><h3>1차 · 실시간</h3><ul>
       <li>현장 네트워크로 직접 검색</li>
       <li><b>가장 좋지만 가장 불안정</b></li>
     </ul></div>
-    <div class="card"><h4>2차 · 녹화 영상</h4><ul>
+    <div class="card"><h3>2차 · 녹화 영상</h3><ul>
       <li>①②⑦을 미리 화면 녹화</li>
       <li>각 30~60초</li>
       <li><b>“어제 해본 화면입니다”</b>로 자연스럽게</li>
     </ul></div>
-    <div class="card"><h4>3차 · 스크린샷</h4><ul>
+    <div class="card"><h3>3차 · 스크린샷</h3><ul>
       <li>모든 단계의 결과 화면 캡처</li>
       <li><b>PPT 안에 미리 삽입</b></li>
       <li>네트워크가 완전히 끊겨도 진행</li>
@@ -330,7 +343,7 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
     <p class="lede">붉은 표시는 <b>빠지면 강연이 무너지는 항목</b>입니다.</p>
   </div>
 
-  <h4>전날까지</h4>
+  <h3>전날까지</h3>
   <ul class="chk">
     <li class="key"><b>JANIS 75 PDF 다운로드</b> — archive.org, 1.3MB. 네트워크가 끊겨도 ③이 진행됩니다</li>
     <li class="key"><b>시연 10단계 전부 미리 실행</b>하고 결과 스크린샷 저장</li>
@@ -355,7 +368,7 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
     <li>덱을 <b>노트북에 로컬 파일로</b> 저장 (인터넷 없이 열리는지 확인)</li>
   </ul>
 
-  <h4>당일 · 시작 30분 전</h4>
+  <h3>당일 · 시작 30분 전</h3>
   <ul class="chk">
     <li class="key"><b>프로젝터에서 어두운 슬라이드가 제대로 보이는지</b> 확인 — 먹칠 슬라이드가 핵심입니다</li>
     <li class="key">현장 네트워크로 <b>NARA·TNA 접속 테스트</b></li>
@@ -365,7 +378,7 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
     <li>물 · 시계 (스마트폰 말고 <b>보이는 시계</b>)</li>
   </ul>
 
-  <h4>시작 직전</h4>
+  <h3>시작 직전</h3>
   <ul class="chk">
     <li class="key"><b>화면을 켜지 말 것</b> — 첫 1분은 말만 합니다</li>
     <li>맺음 마지막 두 문장을 한 번 되뇌기</li>
@@ -446,8 +459,16 @@ footer .in{max-width:var(--maxw);margin:0 auto;font-family:'IBM Plex Mono',monos
 
 <footer>
   <div class="in">
-    진행 대본 · 2026 서울기록페어 「Chosen과 Joseon 사이 누구나 발굴자가 된다」<br>
-    함께 쓰는 문서 — <b style="color:#E4E4DE">완전판 덱</b>(488장) · <b style="color:#E4E4DE">조사 대장</b>(11개 장) · <b style="color:#E4E4DE">배포자료</b>(103장)
+    <p class="lede">진행 대본 · 2026 서울기록페어 「Chosen과 Joseon 사이 — 누구나 발굴자가 된다」</p>
+    <p>함께 쓰는 문서 — 완전판 덱(488장) · 실연본(107장) · 조사 대장(11개 장) · 배포자료(103장)</p>
+    <ul class="links">
+      <li><a href="../index.html">강연 안내</a></li>
+      <li><a href="chosen-joseon-full-deck.html">전체 덱 488장</a></li>
+      <li><a href="chosen-joseon-stage-deck.html">실연본 107장</a></li>
+      <li><a href="chosen-joseon-dossier.html">조사 대장</a></li>
+      <li><a href="https://github.com/changgi/chosen-joseon-lecture">GitHub 저장소</a></li>
+    </ul>
+    <p class="meta">© 2026 송창기 · 강연 당일 손에 들고 계시는 문서입니다 · v1.0 · 최종 갱신 2026-12-07</p>
   </div>
 </footer>
 

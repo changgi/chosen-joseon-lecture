@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>해외 아카이브에서 한국 기록 찾는 법 — 배포자료</title>
+<title>해외 아카이브에서 한국 기록 찾는 법 — 배포자료 103장</title>
+<meta name="description" content="해외 아카이브에서 한국 기록 찾는 법 — 여덟 개 아카이브에서 확인한 검색어 사전과 발굴 3단계, 배포자료 103장. 2026 서울기록페어.">
+<meta name="theme-color" content="#0C1014">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#E4E4DE; --ground-2:#DBDBD3; --card:#F1F1EC;
-  --ink:#16191C; --ink-60:#5A6068; --ink-35:#8E949B;
+  --ink:#16191C; --ink-60:#5A6068; --ink-35:#555D64;
   --rule:#C4C5BC; --vault:#1F262D; --vault-2:#12181D;
-  --mineral:#2E6A63; --mineral-lt:#5AA096; --oxide:#7A2B20; --oxide-lt:#D9705E;
+  --mineral:#265C56; --mineral-ink:#265C56; --mineral-lt:#6FB3A8; --oxide:#7A2B20; --oxide-lt:#D9705E;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;height:100%;}
+html,body{margin:0;padding:0;height:100%;touch-action:manipulation;}
 body{
   background:#0C1014; font-family:'IBM Plex Sans KR',system-ui,sans-serif;
   color:var(--ink); overflow:hidden;
@@ -49,20 +51,21 @@ h1,h2,h3{font-family:'Song Myung',serif;font-weight:400;margin:0;letter-spacing:
 .foot{
   position:absolute;left:68px;right:68px;bottom:24px;
   display:flex;justify-content:space-between;align-items:center;
-  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-35);
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:#575F66;
   border-top:1px solid var(--rule);padding-top:10px;
 }
-.dark .foot{color:#6E757C;border-top-color:#333B43;}
+.dark .foot,.void .foot{color:#9AA3AA;border-top-color:#333B43;}
 
 /* ---------- cover ---------- */
 .cover{justify-content:center;padding-left:88px;padding-right:88px;}
 .cover h1{font-size:62px;line-height:1.22;margin-bottom:20px;}
 .cover h1 em{font-style:normal;color:var(--mineral-lt);}
-.cover .lead{font-size:21px;color:#B9BEC2;font-weight:300;max-width:62ch;line-height:1.62;}
+.cover .lead{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:21px;color:#BEC4C9;font-weight:300;max-width:62ch;line-height:1.62;margin:0;}
 .cover .meta{
   margin-top:44px;padding-top:22px;border-top:1px solid #384049;
-  display:flex;gap:56px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8B9299;
+  display:flex;gap:56px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#A8B0B6;
 }
+.cover .meta h3{font:inherit;margin:0;color:inherit;letter-spacing:0;}
 .cover .meta b{display:block;color:#E4E4DE;font-weight:500;margin-top:6px;}
 
 /* ---------- grids ---------- */
@@ -92,7 +95,7 @@ td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:mid
 tr:last-child td{border-bottom:none;}
 td.k{font-family:'IBM Plex Mono',monospace;color:var(--mineral);font-weight:500;}
 td.big{font-size:22px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
-.dark th{color:#7E858C;border-bottom-color:var(--mineral);}
+.dark th,.void th{color:#9AA1A8;border-bottom-color:var(--mineral);}
 .dark td{border-bottom-color:#333B43;}
 .dark td.k{color:var(--mineral-lt);}
 
@@ -120,28 +123,39 @@ td.big{font-size:22px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
   border-left:4px solid var(--mineral);background:rgba(46,106,99,.08);
   padding:16px 22px;font-size:17px;line-height:1.62;margin-top:6px;
 }
-.note b{color:var(--mineral);}
+.note b{color:var(--mineral-ink);}
 .note.warn{border-left-color:var(--oxide);background:rgba(122,43,32,.07);}
 .note.warn b{color:var(--oxide);}
 .dark .note{background:rgba(90,160,150,.12);border-left-color:var(--mineral-lt);color:#DDE1E3;}
 .dark .note b{color:var(--mineral-lt);}
 
 .slide.void{background:#14161A;color:#E4E4DE;}
+/* 어두운 슬라이드에서는 글자 토큰을 밝게 — 인라인 style="color:var(--x)" 까지 함께 바뀐다 */
+.slide.dark,.slide.void{
+  --ink:#E7E7E1; --ink-60:#B0B8BE; --ink-35:#9AA1A8;
+  --mineral:#6FB3A8; --mineral-lt:#6FB3A8; --mineral-ink:#6FB3A8;
+  --oxide:#EFA093; --oxide-lt:#EFA093;
+}
 .slide.void .note{background:rgba(255,255,255,.05);}
 /* ---------- misc ---------- */
 .card{background:var(--card);border:1px solid var(--rule);padding:22px 24px;height:100%;}
+.slide.dark .card,.slide.void .card{background:#2A323A;border-color:#3D454D;}
+.slide.dark .card ul,.slide.void .card ul{color:#A6ADB3;}
+.slide.dark .card li b,.slide.void .card li b{color:#F1F1EC;}
 .card h3{font-size:22px;margin-bottom:10px;}
 .card ul{margin:0;padding-left:18px;font-size:16.5px;line-height:1.7;color:var(--ink-60);}
 .card li{margin:4px 0;}
 .card li b{color:var(--ink);}
 .big-say{font-family:'Song Myung',serif;font-size:34px;line-height:1.55;}
-.big-say span{color:var(--mineral-lt);}
+.big-say span{color:var(--mineral-ink);}
+.slide.dark .big-say span,.slide.void .big-say span{color:var(--mineral-lt);}
 .memo{border:1px dashed var(--rule);height:96px;margin-top:14px;}
 .memo-l{font-size:13px;color:var(--ink-35);font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;}
 
 
 /* record links */
-a.rl{color:inherit;text-decoration:none;border-bottom:1px solid rgba(46,106,99,.45);}
+a.rl{color:inherit;text-decoration:none;border-bottom:1px solid rgba(46,106,99,.45);
+  transition:border-color .15s,color .15s;}
 a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--mineral);
   background:rgba(46,106,99,.10);outline:none;}
 .dark a.rl{border-bottom-color:rgba(90,160,150,.5);}
@@ -152,21 +166,37 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
 .src{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-35);
   margin:16px 0 0;border-top:1px solid var(--rule);padding-top:9px;line-height:1.6;}
 .src b{color:var(--mineral);font-weight:500;}
-.dark .src{color:#6E757C;border-top-color:#333B43;}
+.dark .src,.void .src{color:#9AA3AA;border-top-color:#333B43;}
 .dark .src b{color:var(--mineral-lt);}
 
 /* ---------- controls ---------- */
 #ui{
-  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:14px;z-index:99;
-  background:rgba(18,24,29,.9);padding:8px 16px;border:1px solid #333B43;
+  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+  width:min(1200px,calc(100vw - 20px));
+  z-index:99;background:rgba(18,24,29,.94);padding:6px 12px;border:1px solid #333B43;
+  font-family:'IBM Plex Mono',monospace;
 }
+#ui .ui-l{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;}
+#ui .ui-r{display:flex;align-items:center;gap:8px;margin-left:auto;}
+#ui .ui-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+  color:#C9CDD1;text-decoration:none;border:1px solid transparent;font-size:12.5px;}
+#ui .ui-l a:hover,#ui .ui-l a:focus-visible{border-color:var(--mineral-lt);color:var(--mineral-lt);}
+#ui .ui-credit{font-size:11px;color:#9AA3AA;padding:0 8px;}
 #ui button{
   background:none;border:1px solid #4A525A;color:#C9CDD1;cursor:pointer;
   font-family:'IBM Plex Mono',monospace;font-size:13px;padding:5px 12px;
+  min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color .15s,color .15s;
 }
 #ui button:hover,#ui button:focus-visible{border-color:var(--mineral-lt);color:var(--mineral-lt);}
-#count{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8B9299;min-width:56px;text-align:center;}
+#count{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#AEB5BB;min-width:56px;text-align:center;}
+@media(max-width:720px){
+  #ui{gap:2px;padding:5px 8px;}
+  #ui .ui-credit{display:none;}
+  #ui .ui-l a{font-size:12px;padding:0 8px;}
+  #ui .ui-r{gap:6px;margin:0 auto;}
+}
 
 /* ---------- print: one slide per landscape page ---------- */
 @media print{
@@ -176,7 +206,7 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
   #stage{transform:none!important;width:1280px;height:auto;}
   .slide{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;page-break-after:always;}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 </head>
 <body>
@@ -187,11 +217,11 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
 <section class="slide dark cover on">
   <div class="tag">2026 서울기록페어 · 배포자료</div>
   <h1>해외 아카이브에서<br>한국 기록 찾는 법<br><em>— 이름이 다르면 못 찾습니다</em></h1>
-  <p class="lead">여덟 개 아카이브에서 확인한 검색어 사전과, 발굴 3단계.</p>
+  <h2 class="lead">여덟 개 아카이브에서 확인한 검색어 사전과, 발굴 3단계.</h2>
   <div class="meta">
-    <div>강연<b>Chosen과 Joseon 사이</b></div>
-    <div>장소<b><a class="rl" href="https://archives.seoul.go.kr/" target="_blank" rel="noopener">서울기록원</a></b></div>
-    <div>구성<b>검색어 사전 + 3단계 발굴법</b></div>
+    <div><h3>강연</h3><b>Chosen과 Joseon 사이</b></div>
+    <div><h3>장소</h3><b>서울기록원</b></div>
+    <div><h3>구성</h3><b>검색어 사전 + 3단계 발굴법</b></div>
   </div>
 </section>
 
@@ -1373,7 +1403,7 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
     <table>
       <thead><tr><th>체계</th><th>예시</th><th>읽어낼 수 있는 것</th></tr></thead>
       <tbody>
-        <tr><td>미국 NAID</td><td class="k">348549250</td><td style="color:#C4693F"><b>없음</b></td></tr>
+        <tr><td>미국 NAID</td><td class="k">348549250</td><td style="color:#E8977E"><b>없음</b></td></tr>
         <tr><td>미국 참조코드</td><td class="k">127-GR-223-A164360</td><td>기관·시리즈·<b>주제</b></td></tr>
         <tr><td>미국 십진분류</td><td class="k">895.00/625-711</td><td><b>나라·주제·구간</b></td></tr>
         <tr><td>영국</td><td class="k">FO 881/9951X</td><td>부처·<b>결락 여부</b></td></tr>
@@ -3236,12 +3266,21 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
 
 </div>
 
-<div id="ui">
-  <button id="prev" aria-label="이전 슬라이드">◀ 이전</button>
-  <span id="count">1 / 14</span>
-  <button id="next" aria-label="다음 슬라이드">다음 ▶</button>
-  <button id="print" aria-label="인쇄 또는 PDF 저장">인쇄 · PDF</button>
-</div>
+<footer id="ui" aria-label="슬라이드 조작과 자료 안내">
+  <div class="ui-l">
+    <a href="../index.html">강연 안내</a>
+    <a href="chosen-joseon-dossier.html">조사 대장</a>
+    <a href="chosen-joseon-run-of-show.html">진행 대본</a>
+    <a href="https://archives.seoul.go.kr/" target="_blank" rel="noopener">서울기록원</a>
+    <span class="ui-credit">© 2026 송창기 · 2026 서울기록페어 · 출처: 각 기관 공개 API 실측 · v1.0</span>
+  </div>
+  <div class="ui-r">
+    <button id="prev" aria-label="이전 슬라이드">◀ 이전</button>
+    <span id="count" role="status">1 / 103</span>
+    <button id="next" aria-label="다음 슬라이드">다음 ▶</button>
+    <button id="print" aria-label="인쇄 또는 PDF 저장">인쇄 · PDF</button>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -3259,7 +3298,7 @@ a.rl:hover,a.rl:focus-visible{color:var(--mineral);border-bottom-color:var(--min
 
   function fit(){
     var pad = 56;
-    var s = Math.min((window.innerWidth - pad) / 1280, (window.innerHeight - pad - 40) / 720);
+    var s = Math.min((window.innerWidth - pad) / 1280, (window.innerHeight - pad - 68) / 720);
     stage.style.transform = 'scale(' + s + ')';
   }
 

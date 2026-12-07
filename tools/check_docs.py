@@ -4,7 +4,7 @@
 
 검사 항목
   1) index.html의 다운로드 링크가 실제 파일을 가리키는가 (망가진 링크 0)
-  2) 덱의 장 수가 페이지·README가 말하는 수와 같은가 (488 · 106 · 103)
+  2) 덱의 장 수가 페이지·README가 말하는 수와 같은가 (488 · 107 · 103)
   3) 전체 덱의 원문 링크 수 (978)
   4) 안쪽 앵커(#id)가 모두 존재하는가
   5) ZIP 2종이 열리고 항목이 비어 있지 않은가
@@ -85,7 +85,7 @@ def main():
     # 2) 덱 장 수
     expected = {
         "deck/chosen-joseon-full-deck.html": 488,
-        "deck/chosen-joseon-stage-deck.html": 106,
+        "deck/chosen-joseon-stage-deck.html": 107,
         "deck/chosen-joseon-handout-slides.html": 103,
     }
     for rel, n in expected.items():

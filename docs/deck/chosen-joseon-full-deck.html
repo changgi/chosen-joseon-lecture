@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chosen과 Joseon 사이 — 완전판 강연 덱</title>
+<meta name="description" content="해외 소장 한국 기록을 가로막는 열 겹의 벽 — 488장·27구간(약 285분) 완전판 강연 덱. 2026 서울기록페어 발표 원본.">
+<meta name="theme-color" content="#0A0E11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#E4E4DE; --ground-2:#DBDBD3; --card:#F1F1EC;
-  --ink:#16191C; --ink-60:#5A6068; --ink-35:#8E949B;
+  --ink:#16191C; --ink-60:#5A6068; --ink-35:#555D64;
   --rule:#C4C5BC; --vault:#1F262D; --vault-2:#12181D;
-  --mineral:#2E6A63; --mineral-lt:#5AA096; --oxide:#7A2B20; --oxide-lt:#D9705E;
+  --mineral:#265C56; --mineral-ink:#265C56; --mineral-lt:#6FB3A8; --oxide:#7A2B20; --oxide-lt:#D9705E;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;height:100%;}
+html,body{margin:0;padding:0;height:100%;touch-action:manipulation;}
 body{
   background:#0A0E11;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);
   overflow:hidden;display:flex;align-items:center;justify-content:center;
@@ -29,6 +31,18 @@ h1,h2,h3{font-family:'Song Myung',serif;font-weight:400;margin:0;letter-spacing:
 .s.dark{background:var(--vault);color:#E7E7E1;}
 .s.dark h1,.s.dark h2,.s.dark h3{color:#F3F3EE;}
 .s.void{background:#0D1216;color:#D6D8D6;}
+/* 어두운 슬라이드에서는 글자 토큰을 밝게 — 인라인 style="color:var(--x)" 까지 함께 바뀐다 */
+.s.dark,.s.void{
+  --ink:#E7E7E1; --ink-60:#B0B8BE; --ink-35:#9AA1A8;
+  --mineral:#6FB3A8; --mineral-lt:#6FB3A8; --mineral-ink:#6FB3A8;
+  --oxide:#EFA093; --oxide-lt:#EFA093;
+}
+/* 다크 슬라이드 위의 밝은 카드는 다시 어두운 글자 */
+.s.dark .st,.s.void .st{
+  --ink:#16191C; --ink-60:#5A6068; --ink-35:#555D64;
+  --mineral:#265C56; --mineral-lt:#265C56; --mineral-ink:#265C56;
+  --oxide:#7A2B20; --oxide-lt:#B4483C;
+}
 
 /* furniture */
 .tag{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mineral);margin-bottom:13px;}
@@ -45,17 +59,21 @@ h1,h2,h3{font-family:'Song Myung',serif;font-weight:400;margin:0;letter-spacing:
 .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
 .body.top{justify-content:flex-start;}
 .foot{position:absolute;left:66px;right:66px;bottom:22px;display:flex;justify-content:space-between;
-  font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-35);border-top:1px solid var(--rule);padding-top:9px;}
-.dark .foot,.void .foot{color:#6E757C;border-top-color:#333B43;}
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#575F66;border-top:1px solid var(--rule);padding-top:9px;}
+.dark .foot,.void .foot{color:#9AA3AA;border-top-color:#333B43;}
 
 /* cover + dividers */
 .cover{justify-content:center;padding:0 92px;}
 .cover h1{font-size:60px;line-height:1.2;margin-bottom:18px;}
 .cover h1 em{font-style:normal;color:var(--mineral-lt);}
-.cover .lead{font-size:20px;color:#B9BEC2;font-weight:300;line-height:1.6;max-width:60ch;}
+.cover .lead{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:20px;font-weight:300;
+  color:#BEC4C9;line-height:1.6;max-width:60ch;margin:0;}
 .cover .meta{margin-top:40px;padding-top:20px;border-top:1px solid #384049;display:flex;gap:52px;
-  font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8B9299;}
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#A8B0B6;}
+.cover .meta h3{font:inherit;margin:0;color:inherit;letter-spacing:0;}
 .cover .meta b{display:block;color:#E4E4DE;font-weight:500;margin-top:5px;}
+.cover h2.title{font-size:60px;line-height:1.2;margin-bottom:18px;}
+.cover h2.title em{font-style:normal;color:var(--mineral-lt);}
 .div-s{justify-content:center;padding-left:92px;}
 .div-s .pnum{font-family:'IBM Plex Mono',monospace;font-size:88px;color:var(--mineral-lt);line-height:1;margin-bottom:18px;}
 .div-s h2{font-size:52px;line-height:1.2;}
@@ -78,7 +96,7 @@ tr:last-child td{border-bottom:none;}
 td.k{font-family:'IBM Plex Mono',monospace;color:var(--mineral);font-weight:500;}
 td.big{font-size:21px;font-family:'IBM Plex Mono',monospace;font-weight:500;}
 td.c{white-space:nowrap;}
-.dark th,.void th{color:#7E858C;border-bottom-color:var(--mineral);}
+.dark th,.void th{color:#9AA1A8;border-bottom-color:var(--mineral);}
 .dark td,.void td{border-bottom-color:#333B43;}
 .dark td.k,.void td.k{color:var(--mineral-lt);}
 
@@ -88,7 +106,7 @@ td.c{white-space:nowrap;}
 .chip.sm{font-size:15px;padding:5px 11px;}
 .chip.hit{border-color:var(--mineral);color:var(--mineral);border-width:2px;font-weight:600;}
 .chip.miss{border-color:var(--oxide);color:var(--oxide);text-decoration:line-through;opacity:.75;}
-.dark .chip{background:#2A323A;border-color:#3D454D;color:#DDE1E3;}
+.dark .chip,.void .chip{background:#2A323A;border-color:#3D454D;color:#DDE1E3;}
 
 /* numbers */
 .numrow{display:grid;gap:18px;}
@@ -100,20 +118,20 @@ td.c{white-space:nowrap;}
 .num .v{font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:500;color:var(--mineral);line-height:1;}
 .num.no .v{color:var(--oxide);}
 .num .l{font-size:14px;color:var(--ink-60);margin-top:9px;line-height:1.45;}
-.dark .num{background:#2A323A;border-color:#3D454D;}
+.dark .num,.void .num{background:#2A323A;border-color:#3D454D;}
 .dark .num .v{color:var(--mineral-lt);}
-.dark .num .l{color:#A6ADB3;}
+.dark .num .l,.void .num .l{color:#A6ADB3;}
 
 /* cards, notes */
 .card{background:var(--card);border:1px solid var(--rule);padding:20px 22px;}
 .card h3{font-size:21px;margin-bottom:9px;}
 .card ul{margin:0;padding-left:18px;font-size:16px;line-height:1.68;color:var(--ink-60);}
 .card li b{color:var(--ink);}
-.dark .card{background:#2A323A;border-color:#3D454D;}
-.dark .card ul{color:#A6ADB3;}
-.dark .card li b{color:#F1F1EC;}
+.dark .card,.void .card{background:#2A323A;border-color:#3D454D;}
+.dark .card ul,.void .card ul{color:#A6ADB3;}
+.dark .card li b,.void .card li b{color:#F1F1EC;}
 .note{border-left:4px solid var(--mineral);background:rgba(46,106,99,.08);padding:15px 21px;font-size:17px;line-height:1.6;}
-.note b{color:var(--mineral);}
+.note b{color:var(--mineral-ink);}
 .note.warn{border-left-color:var(--oxide);background:rgba(122,43,32,.07);}
 .note.warn b{color:var(--oxide);}
 .dark .note,.void .note{background:rgba(90,160,150,.13);border-left-color:var(--mineral-lt);color:#DDE1E3;}
@@ -136,7 +154,7 @@ td.c{white-space:nowrap;}
 .dark .idx .g2,.void .idx .g2{color:var(--oxide-lt);border-bottom-color:var(--oxide-lt);}
 .dark .idx .g3{color:#C4A96A;border-bottom-color:#C4A96A;}
 .dark .idx .g4{color:#7FA3CC;border-bottom-color:#7FA3CC;}
-.dark .idx .g0{color:#7E858C;}
+.dark .idx .g0{color:#9AA1A8;}
 .legend{display:grid;gap:8px;font-size:15.5px;line-height:1.5;}
 .legend .row{display:flex;gap:12px;align-items:flex-start;}
 .legend .sw{width:14px;height:14px;flex:0 0 14px;margin-top:5px;}
@@ -165,15 +183,16 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 /* source line */
 .src{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-35);
   margin:14px 0 0;border-top:1px solid var(--rule);padding-top:8px;line-height:1.65;}
-.src b{color:var(--mineral);font-weight:500;}
-.dark .src,.void .src{color:#6E757C;border-top-color:#333B43;}
+.src b{color:var(--mineral-ink);font-weight:500;}
+.dark .src,.void .src{color:#9AA3AA;border-top-color:#333B43;}
 .dark .src b,.void .src b{color:var(--mineral-lt);}
 
 /* quote */
 .say{font-family:'Song Myung',serif;font-size:33px;line-height:1.56;}
 .say.lg{font-size:42px;}
-.say span{color:var(--mineral-lt);}
-.light .say span{color:var(--mineral);}
+.say span{color:var(--mineral-ink);}
+.s.dark .say span,.s.void .say span{color:var(--mineral-lt);}
+.light .say span{color:var(--mineral-ink);}
 
 /* code screen */
 .screen{background:var(--vault-2);border:1px solid #333B43;padding:24px 26px;font-family:'IBM Plex Mono',monospace;
@@ -183,7 +202,8 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 .screen .x{color:var(--oxide-lt);}
 .redact{display:block;background:#0A0E11;border:1px solid #3A424A;padding:38px 26px;text-align:center;}
 .redact .bar{display:inline-block;background:var(--oxide);height:26px;width:min(500px,72%);}
-.redact .cap{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;color:#7E858C;margin-top:18px;}
+.redact .cap{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.16em;color:#575F66;margin-top:18px;}
+.dark .redact .cap,.void .redact .cap{color:#9AA1A8;}
 
 /* ladder */
 .ladder{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule);font-size:15px;}
@@ -197,23 +217,23 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 
 /* strata bars */
 .strata{display:flex;flex-direction:column;gap:5px;}
-.st{display:flex;align-items:center;gap:14px;padding:7px 14px;background:var(--card);border-left:4px solid var(--rule);font-size:15px;}
+.st{display:flex;align-items:center;gap:14px;padding:7px 14px;background:var(--card);border-left:4px solid var(--rule);font-size:15px;color:var(--ink);}
 .st .d{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink-35);min-width:22px;}
 .st .nm{flex:1;font-weight:500;}
 .st .who{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;}
 .st.ai{border-left-color:var(--mineral);}
-.st.ai .who{color:var(--mineral);}
+.st.ai .who{color:var(--mineral-ink);}
 .st.mid{border-left-color:#9A8455;}
-.st.mid .who{color:#8A7448;}
+.st.mid .who{color:#6E5A30;}
 .st.hu{border-left-color:var(--oxide);}
 .st.hu .who{color:var(--oxide);}
 .st.none{background:var(--vault);border-left-color:#000;color:#D6D8D6;}
 .st.none .who{color:#9AA1A8;}
-.st.none .d{color:#6E757C;}
+.st.none .d{color:#9AA1A8;}
 
 /* steps */
 .step{display:flex;gap:18px;align-items:flex-start;margin-bottom:16px;}
-.step .n{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#fff;background:var(--mineral);
+.step .n{font-family:'IBM Plex Mono',monospace;font-size:14px;color:#fff;background:#2E6A63;
   width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:0 0 32px;}
 .step h3{font-size:21px;margin-bottom:4px;}
 .step p{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink-60);}
@@ -231,15 +251,34 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 #notes b{color:#F1F1EC;}
 .nt{display:none;}
 
-/* ui */
-#ui{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
-  z-index:99;background:rgba(12,16,20,.92);padding:7px 14px;border:1px solid #333B43;}
+/* ui + footer */
+#ui{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+  width:min(1200px,calc(100vw - 20px));
+  z-index:99;background:rgba(12,16,20,.94);padding:6px 12px;border:1px solid #333B43;
+  font-family:'IBM Plex Mono',monospace;}
+#ui .ui-l{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;}
+#ui .ui-r{display:flex;align-items:center;gap:8px;margin-left:auto;}
+#ui .ui-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+  color:#C9CDD1;text-decoration:none;border:1px solid transparent;font-size:12.5px;}
+#ui .ui-l a:hover,#ui .ui-l a:focus-visible{border-color:var(--mineral-lt);color:var(--mineral-lt);}
+#ui .ui-credit{font-size:11px;color:#9AA3AA;padding:0 8px;}
 #ui button{background:none;border:1px solid #4A525A;color:#C9CDD1;cursor:pointer;
-  font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:5px 11px;}
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:5px 11px;
+  min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color .15s,color .15s;}
 #ui button:hover,#ui button:focus-visible{border-color:var(--mineral-lt);color:var(--mineral-lt);}
-#count{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8B9299;min-width:64px;text-align:center;}
+#count{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#AEB5BB;min-width:64px;text-align:center;}
 #part{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--mineral-lt);min-width:120px;}
-#bar{position:fixed;left:0;top:0;height:3px;background:var(--mineral);z-index:100;transition:width .2s;}
+#bar{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--mineral);z-index:100;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .2s;}
+@media(max-width:720px){
+  #ui{gap:2px;padding:5px 8px;}
+  #part{display:none;}
+  #ui .ui-credit{display:none;}
+  #ui .ui-l a{font-size:12px;padding:0 8px;}
+  #ui .ui-r{gap:6px;margin:0 auto;}
+}
 
 @media print{
   @page{size:1280px 720px;margin:0;}
@@ -248,7 +287,7 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
   #stage{transform:none!important;width:1280px;height:auto;}
   .s{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;page-break-after:always;}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 </head>
 <body>
@@ -259,11 +298,11 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 <section class="s dark cover on" data-part="여는 장면">
   <div class="tag">2026 서울기록페어 · 서울기록원</div>
   <h1>Chosen과 Joseon 사이<br><em>누구나 발굴자가 된다</em></h1>
-  <p class="lead">AI로 찾는 해외 소장 한국 기록</p>
+  <h2 class="lead">AI로 찾는 해외 소장 한국 기록</h2>
   <div class="meta">
-    <div>구성<b>여는 장면 + 5부 + 맺음</b></div>
-    <div>조사<b>8개 아카이브 · 200여 건</b></div>
-    <div>주제<b>열 겹의 벽</b></div>
+    <div><h3>구성</h3><b>여는 장면 + 5부 + 맺음</b></div>
+    <div><h3>조사</h3><b>8개 아카이브 · 200여 건</b></div>
+    <div><h3>주제</h3><b>열 겹의 벽</b></div>
   </div>
   <aside class="nt"><b>화면을 켜기 전 1분간 말만 하십시오.</b><br>“오늘 제목에 ‘해외 소장 한국 기록’이라고 되어 있죠. 워싱턴이나 런던 이야기부터 시작할 줄 아셨을 겁니다. 그런데 그 전에, 여러분이 지금 앉아 계신 이 자리 이야기부터 하겠습니다.”</aside>
 </section>
@@ -1463,7 +1502,7 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
   <div class="body top">
     <div class="cols c2">
       <div class="card"><h3>후보 — 확인 필요</h3><ul>
-        <li>원산 = <b>Port Lazareff</b> — <b style="color:var(--mineral-lt)">확인됨</b> · TNA <a class="rl" href="https://discovery.nationalarchives.gov.uk/details/r/C8955514" target="_blank" rel="noopener">MFQ 1/1100/3-4</a>(1888)</li>
+        <li>원산 = <b>Port Lazareff</b> — <b style="color:var(--mineral-ink)">확인됨</b> · TNA <a class="rl" href="https://discovery.nationalarchives.gov.uk/details/r/C8955514" target="_blank" rel="noopener">MFQ 1/1100/3-4</a>(1888)</li>
         <li>영흥만 = <b>Broughton Bay</b> (1797 브로턴 함장) — 별도 확인 필요</li>
         <li>영도 = <b>Deer Island</b></li>
         <li>작약도 = <b>Boisée Island</b> (1866 프랑스)</li>
@@ -9882,13 +9921,13 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
       <div class="card"><h3>국내에서 찾은 것</h3><ul>
         <li>삼릉중공업 <b>신호조선소</b></li>
         <li><b>조선인노무자명부</b></li>
-        <li class="mono" style="color:var(--mineral-lt)">1,960명</li>
+        <li class="mono" style="color:var(--mineral-ink)">1,960명</li>
         <li style="font-size:14px;margin-top:8px">1940년대</li>
       </ul></div>
       <div class="card"><h3>해외에서 나온 것</h3><ul>
         <li>Mitsubishi <b>Kobe shipyard</b></li>
         <li>그리스 선주 <b>진수식 사진</b></li>
-        <li class="mono" style="color:var(--oxide-lt)">「Nikitas Roussos」호</li>
+        <li class="mono" style="color:var(--oxide)">「Nikitas Roussos」호</li>
         <li style="font-size:14px;margin-top:8px"><b>1959년</b></li>
       </ul></div>
     </div>
@@ -10408,7 +10447,7 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
   <div class="body">
     <div class="say lg">72년간 비밀이었습니다.<br><span>2017년 3월 22일에 풀렸습니다.</span></div>
     <p class="sub" style="margin-top:30px;font-size:19px">그런데 제가 더 놀란 건 이겁니다 — <b style="color:#F1F1EC">그 등급을 바꾼 결재 문서까지 함께 남아 있습니다.</b><br>언제, 누가, 왜 비밀을 풀었는지가 기록으로 남은 겁니다.</p>
-    <p class="mono" style="font-size:13px;color:#6E757C;margin-top:16px">CHANGE OF CLASSIFICATION, JANIS 70, 72, 75 — <a class="rl" href="https://archive.org/details/cia-rdp79-01147a000400030044-4" target="_blank" rel="noopener">cia-rdp79-01147a000400030044-4</a></p>
+    <p class="mono" style="font-size:13px;color:#9AA3AA;margin-top:16px">CHANGE OF CLASSIFICATION, JANIS 70, 72, 75 — <a class="rl" href="https://archive.org/details/cia-rdp79-01147a000400030044-4" target="_blank" rel="noopener">cia-rdp79-01147a000400030044-4</a></p>
   </div>
   <div class="foot"><span>4부 · 시연</span><span>381</span></div>
 </section>
@@ -11637,8 +11676,8 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 
 <section class="s dark cover" data-part="질의응답">
   <div class="tag">감사합니다</div>
-  <h1>Chosen과 Joseon 사이<br><em>누구나 발굴자가 된다</em></h1>
-  <p class="lead">질문 받겠습니다.</p>
+  <h2 class="title">Chosen과 Joseon 사이<br><em>누구나 발굴자가 된다</em></h2>
+  <h2 class="lead">질문 받겠습니다.</h2>
   <div class="meta">
     <div>배포자료<b>검색어 사전 · 3단계 발굴법</b></div>
     <div>전체 대장<b>10층 · 200여 건 · 참조코드 포함</b></div>
@@ -11650,14 +11689,22 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
 
 <div id="notes"><h4>발표 노트</h4><div id="nbody"></div></div>
 
-<div id="ui">
-  <span id="part">여는 장면</span>
-  <button id="prev">◀</button>
-  <span id="count">1 / 1</span>
-  <button id="next">▶</button>
-  <button id="ntoggle">노트 N</button>
-  <button id="print">인쇄</button>
-</div>
+<footer id="ui" aria-label="슬라이드 조작과 자료 안내">
+  <div class="ui-l">
+    <a href="../index.html">강연 안내</a>
+    <a href="chosen-joseon-dossier.html">조사 대장</a>
+    <a href="chosen-joseon-run-of-show.html">진행 대본</a>
+    <span class="ui-credit">© 2026 송창기 · 2026 서울기록페어 · 출처: 각 기관 공개 API 실측 · v1.0</span>
+  </div>
+  <div class="ui-r">
+    <span id="part">여는 장면</span>
+    <button id="prev" aria-label="이전 슬라이드">◀</button>
+    <span id="count" role="status">1 / 1</span>
+    <button id="next" aria-label="다음 슬라이드">▶</button>
+    <button id="ntoggle" aria-pressed="false">노트 N</button>
+    <button id="print">인쇄</button>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -11671,26 +11718,29 @@ td.k a.rl,.ref a.rl{border-bottom-color:rgba(46,106,99,.35);}
     slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
     count.textContent=(i+1)+' / '+slides.length;
     partEl.textContent=slides[i].dataset.part||'';
-    bar.style.width=((i+1)/slides.length*100)+'%';
+    bar.style.transform='scaleX('+((i+1)/slides.length)+')';
     var a=slides[i].querySelector('.nt');
     nbody.innerHTML=a?a.innerHTML:'<span style="color:#5E656C">이 슬라이드에는 노트가 없습니다.</span>';
     location.hash='p'+(i+1);
   }
   function fit(){
     var s=Math.min((window.innerWidth-(notes.classList.contains('on')?440:56))/1280,
-                   (window.innerHeight-96)/720);
+                   (window.innerHeight-124)/720);
     stage.style.transform='scale('+s+')';
   }
   document.getElementById('next').onclick=function(){show(i+1);};
   document.getElementById('prev').onclick=function(){show(i-1);};
   document.getElementById('print').onclick=function(){window.print();};
-  document.getElementById('ntoggle').onclick=function(){notes.classList.toggle('on');fit();};
+  var ntBtn=document.getElementById('ntoggle');
+  function toggleNotes(){notes.classList.toggle('on');
+    ntBtn.setAttribute('aria-pressed',notes.classList.contains('on')?'true':'false');fit();}
+  ntBtn.onclick=toggleNotes;;
   document.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
     else if(e.key==='Home')show(0);
     else if(e.key==='End')show(slides.length-1);
-    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');fit();}
+    else if(e.key==='n'||e.key==='N'){toggleNotes();}
   });
   stage.addEventListener('click',function(e){
     if(e.clientX<window.innerWidth/2)show(i-1);else show(i+1);
