@@ -198,6 +198,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
   transition:background-color var(--t) ease,border-color var(--t) ease}
 .deck:hover .go{border-color:var(--accent);background:rgba(227,182,114,.12)}
 .deck .sz{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.deck-more{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
+.deck-more a{color:#fff;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px;min-height:44px;display:inline-flex;align-items:center}
+.deck-more a:hover{border-bottom-color:var(--accent)}
+.deck-more a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .tree{font-size:14px;line-height:2;color:var(--fg2)}
 .tree .dir{color:#fff;font-weight:700}
 .tree .cm{color:var(--muted)}
@@ -299,7 +303,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 <section id="decks">
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">01</span><h2 data-i18n="s1.h">여섯 가지로 열립니다</h2><p data-i18n="s1.sub">모두 브라우저에서 바로 도는 단일 HTML</p></div>
-    <p data-i18n="s1.lead">강연 하나를 남기려면 덱만으로는 부족했습니다. 강연장에서 넘길 것, 나눠 줄 것, 무대 뒤에서 볼 것, 강연이 끝난 뒤에도 남을 것을 따로 만들어 두었습니다. 여섯 파일 모두 외부 서버 없이 열립니다.</p>
+    <p data-i18n="s1.lead">강연 하나를 남기려면 덱만으로는 부족했습니다. 강연장에서 넘길 것, 나눠 줄 것, 무대 뒤에서 볼 것, 강연이 끝난 뒤에도 남을 것을 따로 만들어 두었습니다. 여섯 파일 모두 외부 스크립트·서버 없이 열립니다(웹폰트만 바깥에서 받아 오고, 없으면 대체 글꼴로 표시됩니다).</p>
     <div class="deck-grid">
       <a class="deck" href="deck/chosen-joseon-full-deck.html">
         <span class="sz" data-i18n="d1.sz">488장 · 27구간 · 링크 978</span>
@@ -338,6 +342,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
         <span class="go" data-i18n="d6.go">스킬 내려받기 →</span>
       </a>
     </div>
+    <p class="deck-more" data-i18n-html="s1.more">위 압축본(v2.4.1) 안에 든 스킬 중 <a href="skills/korea-archive-discovery-v2.zip">korea-archive-discovery v2</a> 는 단독으로도 받을 수 있습니다 — 검색·식별자·교차검증 참조 + MCP 도구 1종.</p>
   </div>
 </section>
 
@@ -448,7 +453,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
             <tr><td class="num">deck/chosen-joseon-handout-slides.html</td><td data-i18n="s5.f3">유인물 103장</td></tr>
             <tr><td class="num">deck/chosen-joseon-dossier.html</td><td data-i18n="s5.f4">조사 대장</td></tr>
             <tr><td class="num">deck/chosen-joseon-run-of-show.html</td><td data-i18n="s5.f5">진행 대본 8구간</td></tr>
-            <tr><td class="num">skills/…-v2.4.1.zip</td><td data-i18n="s5.f6">조사 스킬 모음</td></tr>
+            <tr><td class="num">skills/…-v2.4.1.zip</td><td data-i18n="s5.f6">조사 스킬 모음 (3종)</td></tr>
+            <tr><td class="num"><a href="skills/korea-archive-discovery-v2.zip">skills/korea-archive-discovery-v2.zip</a></td><td data-i18n="s5.f7">단독 스킬판 — 검색·식별자·교차검증 참조 + MCP</td></tr>
           </tbody>
         </table>
       </div>
@@ -548,7 +554,8 @@ window.I18N_DATA = {
     "kpi4": "조사한 해외 아카이브",
     "s1.h": "여섯 가지로 열립니다",
     "s1.sub": "모두 브라우저에서 바로 도는 단일 HTML",
-    "s1.lead": "강연 하나를 남기려면 덱만으로는 부족했습니다. 강연장에서 넘길 것, 나눠 줄 것, 무대 뒤에서 볼 것, 강연이 끝난 뒤에도 남을 것을 따로 만들어 두었습니다. 여섯 파일 모두 외부 서버 없이 열립니다.",
+    "s1.lead": "강연 하나를 남기려면 덱만으로는 부족했습니다. 강연장에서 넘길 것, 나눠 줄 것, 무대 뒤에서 볼 것, 강연이 끝난 뒤에도 남을 것을 따로 만들어 두었습니다. 여섯 파일 모두 외부 스크립트·서버 없이 열립니다(웹폰트만 바깥에서 받아 오고, 없으면 대체 글꼴로 표시됩니다).",
+    "s1.more": "위 압축본(v2.4.1) 안에 든 스킬 중 <a href=\"skills/korea-archive-discovery-v2.zip\">korea-archive-discovery v2</a> 는 단독으로도 받을 수 있습니다 — 검색·식별자·교차검증 참조 + MCP 도구 1종.",
     "d1.sz": "488장 · 27구간 · 링크 978",
     "d1.t": "전체 덱",
     "d1.p": "강연의 전부. 285분 분량을 담은 원본으로, 10개 층위와 나라별 발굴 사례가 모두 들어 있습니다.",
@@ -638,7 +645,8 @@ window.I18N_DATA = {
     "s5.li3": "덱 488장에 원문 링크 978개 · 조사 대장에 실증 목록 200여 건",
     "s5.th1": "파일", "s5.th2": "역할",
     "s5.f1": "전체 덱 488장", "s5.f2": "실연본 106장", "s5.f3": "유인물 103장",
-    "s5.f4": "조사 대장", "s5.f5": "진행 대본 8구간", "s5.f6": "조사 스킬 모음",
+    "s5.f4": "조사 대장", "s5.f5": "진행 대본 8구간", "s5.f6": "조사 스킬 모음 (3종)",
+    "s5.f7": "단독 스킬판 — 검색·식별자·교차검증 참조 + MCP",
     "s6.h": "공개 범위",
     "s6.sub": "원본 그대로, 비밀 없이",
     "s6.c1t": "원본", "s6.c1h": "가공하지 않았습니다", "s6.c1p": "덱·대본·조사 대장은 발표 당시 파일을 그대로 올렸습니다. 슬라이드 수, 링크 수, 구간 수는 파일에서 센 값입니다.",
@@ -695,7 +703,8 @@ window.I18N_DATA = {
     "kpi4": "foreign archives surveyed",
     "s1.h": "It opens in six ways",
     "s1.sub": "Every one a single HTML file that runs in the browser",
-    "s1.lead": "A deck alone cannot keep a lecture alive. So the parts were made separately: what gets shown on stage, what gets handed out, what the speaker reads backstage, and what survives after the room empties. All six files open without a server.",
+    "s1.lead": "A deck alone cannot keep a lecture alive. So the parts were made separately: what gets shown on stage, what gets handed out, what the speaker reads backstage, and what survives after the room empties. All six files open without a script or server — only the web fonts come from outside, and they fall back to system fonts when offline.",
+    "s1.more": "One of the skills inside that ZIP — <a href=\"skills/korea-archive-discovery-v2.zip\">korea-archive-discovery v2</a> — is also available on its own: search, identifier and cross-check references plus one MCP tool.",
     "d1.sz": "488 slides · 27 segments · 978 links",
     "d1.t": "The full deck",
     "d1.p": "All of it: 285 minutes of material, with all ten layers and the country-by-country discoveries.",
@@ -785,7 +794,8 @@ window.I18N_DATA = {
     "s5.li3": "978 source links across 488 slides · 200+ documented findings in the dossier",
     "s5.th1": "File", "s5.th2": "Role",
     "s5.f1": "Full deck, 488 slides", "s5.f2": "Stage cut, 106 slides", "s5.f3": "Handout, 103 slides",
-    "s5.f4": "Research dossier", "s5.f5": "Run-of-show, 8 segments", "s5.f6": "Research skills",
+    "s5.f4": "Research dossier", "s5.f5": "Run-of-show, 8 segments", "s5.f6": "Research skills (3)",
+    "s5.f7": "Standalone skill — search, identifier and cross-check references + MCP",
     "s6.h": "What is public",
     "s6.sub": "The originals as they were, no secrets",
     "s6.c1t": "Original", "s6.c1h": "Nothing was edited", "s6.c1p": "Decks, script and dossier are the files as presented. Slide, link and segment counts were counted from the files themselves.",

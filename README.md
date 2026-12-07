@@ -35,10 +35,11 @@
 | `docs/deck/chosen-joseon-handout-slides.html` | 유인물 103장 |
 | `docs/deck/chosen-joseon-dossier.html` | 조사 대장 — 아카이브 8곳 · 실증 목록 200여 건 |
 | `docs/deck/chosen-joseon-run-of-show.html` | 진행 대본 8구간 · 시연 3회 · 사고 대응 |
-| `docs/skills/archive-research-skills-v2.4.1.zip` | 해외 기록 조사 스킬 모음 |
-| `docs/skills/korea-archive-discovery-v2.zip` | 검색·식별자·교차검증 참조 |
+| `docs/skills/archive-research-skills-v2.4.1.zip` | 해외 기록 조사 스킬 모음 (3종) |
+| `docs/skills/korea-archive-discovery-v2.zip` | 단독 스킬판 — 검색·식별자·교차검증 참조 + MCP 도구 |
 
-모든 HTML은 외부 서버 없이 브라우저에서 바로 열립니다. 내려받아 오프라인에서도 발표할 수 있습니다.
+모든 HTML은 외부 스크립트·서버 없이 브라우저에서 바로 열립니다. 웹폰트만 Google Fonts에서 받아 오고,
+오프라인이면 대체 글꼴로 표시되므로 내려받아 발표해도 무리가 없습니다.
 
 ## 488장을 106장으로
 
@@ -54,6 +55,18 @@
 - 아카이브 8곳을 43개 채널 교차 검색으로 조사 — 검색 145회(성공 80 · 부분 18 · 실패 38)
 - 실패 38회도 지우지 않고 조사 대장에 남겼습니다. "여기서는 안 나온다"가 논지이기 때문입니다.
 - 유카탄 한인 표기 `애니깽`·`에네켕`·`에네껜`·`Henequen` 4종과 멕시코 4종 — 한 주제에 표기 8가지
+
+## 자체 점검 (reproducible)
+
+```bash
+python tools/check_docs.py     # 링크·장 수·앵커·ZIP 무결성·외부 의존 9항
+```
+
+- 다운로드 링크 7개(덱 5 · ZIP 2)가 모두 실제 파일을 가리키는지, 덱 장 수가 488·106·103인지,
+  전체 덱 원문 링크가 978개인지, 문서 안 `#앵커`가 모두 있는지, ZIP이 열리는지, 바깥 의존이
+  웹폰트뿐인지 확인합니다 (2026-12-07: 9 PASS / 0 FAIL).
+- 덱의 원문 링크 434개(고유) 중 40개를 표본 확인했습니다 — 200/202 응답 37개, Gallica 3개는
+  봇 차단(403)이고 404는 없었습니다.
 
 ## 공개 범위
 
