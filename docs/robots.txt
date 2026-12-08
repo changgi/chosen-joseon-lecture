@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chosen-joseon-lecture.archives.ai.kr/sitemap.xml
