@@ -1212,7 +1212,17 @@ window.PKG_FILES = function (lang) {
     if (dlg) dlg.textContent = t('__pkgHint');
   }
 
-  var initial = paramLang() || storedLang() || 'ko';
+  /* 접속 위치·브라우저 언어 자동 판별 — URL(?lang) > 저장된 선택 > Asia/Seoul·ko 로케일이면 ko, 그 외 en */
+  function autoLang() {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+      var nl = String(navigator.language || navigator.userLanguage || '').toLowerCase();
+      if (tz === 'Asia/Seoul' || nl.indexOf('ko') === 0) return 'ko';
+    } catch (e) {}
+    return 'en';
+  }
+
+  var initial = paramLang() || storedLang() || autoLang();
   apply(initial, { push: !!paramLang() });
 
   document.addEventListener('click', function (ev) {
