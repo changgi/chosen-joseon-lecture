@@ -1,0 +1,10 @@
+/* 자체 호스팅 — 외부 CDN 요청 0. 원본: Google Fonts / Pretendard (SIL OFL 1.1) */
+@font-face{font-family:"Song Myung";font-style:normal;font-weight:400;font-display:swap;src:url("song-myung-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:300;font-display:swap;src:url("ibm-plex-sans-kr-300.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url("ibm-plex-sans-kr-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:500;font-display:swap;src:url("ibm-plex-sans-kr-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url("ibm-plex-sans-kr-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:700;font-display:swap;src:url("ibm-plex-sans-kr-700.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("ibm-plex-mono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("ibm-plex-mono-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("ibm-plex-mono-600.woff2") format("woff2")}
